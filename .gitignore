@@ -1,5 +1,14 @@
 # License/redistribution rights have not been verified.
 /data/
+# Version weekly Markdown reports; keep non-Markdown report artifacts local.
+/reports/*
+!/reports/week3/
+!/reports/week4/
+/reports/week3/*
+!/reports/week3/*.md
+/reports/week4/*
+!/reports/week4/*.md
+!/reports/week4/.gitkeep
 /results/
 /checkpoints/
 /.runtime/

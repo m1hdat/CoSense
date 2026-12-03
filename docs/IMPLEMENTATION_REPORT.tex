@@ -5,9 +5,9 @@
 
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
-\setmainfont{Times New Roman}
-\setsansfont{Arial}
-\setmonofont{Consolas}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
 \usepackage[a4paper,margin=2.3cm]{geometry}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -31,6 +31,7 @@
 \setlist{nosep,leftmargin=1.5em}
 \renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \urlstyle{tt}
 \newcommand{\code}[1]{\nolinkurl{#1}}
 \newcommand{\statusok}{\textcolor{green!45!black}{Hoàn thành}}
@@ -41,23 +42,23 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.5.0}
+\rhead{Implementation Report v0.10.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.6.0 --- Cập nhật lần cuối: 13/11/2026}
+\date{Phiên bản 0.10.0 --- Cập nhật lần cuối: 25/11/2026}
 
 \begin{document}
 \maketitle
-\tableofcontents
+{\small\tableofcontents}
 \newpage
 
 \section{Tóm tắt điều hành}
 
 Repository hiện có frozen target-disjoint splits cho English noun compounds (NN) và particle verbs (PV), Kaggle data bundle có thể tái tạo, notebook độc lập cho B1/B2, validation cho submission ZIP và đủ bốn pilot full seed 42: NN/PV $\times$ B1/B2. Trên dev NN gồm 505 instances, B2 cải thiện Spearman so với B1 ở cả ModAvg và HeadAvg; B2 giảm RMSE cho ModAvg nhưng tăng nhẹ RMSE cho HeadAvg, đồng thời delta MAE xấu hơn ở cả hai output. Trên dev PV gồm 236 instances, B2 cải thiện đồng thời Spearman, RMSE, delta MAE và có variance correlation dương so với B1. Đây vẫn là bằng chứng một seed; chưa chứng minh lợi ích ổn định qua training seeds.
 
-Checkpoint load/inference của artifact NN và PV training smoke test đã PASS cho cả B1 và B2 trong WSL/Linux CPU bằng PyTorch 2.15.0. Hai saved PV versions trên Kaggle đều chạy thành công và có manifest, history/metrics CSV, model ZIP cùng results ZIP; artifact PV chưa được tải về workspace để strict-load lại. Remote \code{main} đã có handoff 12 run seed 42/43/44 trên split cũ 504 NN dev và 231 PV dev; báo cáo này dùng frozen bundle hiện hành 505/236, nên chưa gộp các số đó vào cùng thống kê. Seeds 43/44 tương thích với bundle hiện hành, phân tích lỗi có hệ thống, final internal-test evaluation và official scorer parity chưa hoàn tất. Internal test tiếp tục được giữ ngoài quá trình chọn recipe. Streamlit chạy local vẫn có hai tests bị Windows Application Control chặn khi import PyArrow.
+Checkpoint load/inference của artifact NN và PV training smoke test đã PASS cho cả B1 và B2 trong WSL/Linux CPU bằng PyTorch 2.15.0. Hai saved PV versions trên Kaggle đều chạy thành công; results ZIP đã được tải, đối chiếu cùng manifest/236 dev IDs và dùng cho paired error analysis 20 dòng. B2 cải thiện MAE trên 204 non-fallback rows nhưng xấu hơn B1 trên cả ambiguous và missing slices; đây là bằng chứng exploratory của một seed, không phải kết luận recipe. Remote \code{main} đã có handoff 12 run seed 42/43/44 trên split cũ 504 NN dev và 231 PV dev; báo cáo này dùng frozen bundle hiện hành 505/236, nên không gộp các số đó vào cùng thống kê. Ba PV RoBERTa runs seeds 42/43/44 đã hoàn tất trên Kaggle và sáu results ZIP B1/B2 đã được kiểm tra cùng frozen manifest, cùng 236 dev IDs, cùng non-seed config. Qua ba seed, B2 đạt Spearman $0.6481\pm0.0265$ so với B1 $0.2584\pm0.0291$, đồng thời giảm RMSE, delta MAE và prediction MAE ở cả ba paired runs. Internal test vẫn khóa; đây là kết quả frozen dev với ba seed, không phải official-test evidence. Full suite trong Linux venv đạt 18 passed, 2 skipped; hai skip là notebook-output tests cần PyTorch, không phải lỗi Streamlit/PyArrow. Final inference và official scorer parity chưa hoàn tất.
 
 \section{Mục đích và phạm vi}
 
@@ -67,7 +68,7 @@ Phạm vi triển khai hiện tại là pipeline English noun compounds (NN) và
 
 \section{Câu hỏi nghiên cứu và mô hình đối chứng}
 
-Ba câu hỏi định hướng là: (RQ1) thêm context có cải thiện dự đoán so với chỉ đọc expression hay không; (RQ2) mô hình hoạt động thế nào trên expressions không xuất hiện trong task training; và (RQ3) context giúp hoặc gây lỗi ở những nhóm trường hợp nào. Frozen split hiện tại trả lời RQ1 trên unseen task targets; RQ3 cần thêm phân tích theo alignment, fallback, độ dài và annotation uncertainty. Thiết kế này không chứng minh BERT chưa từng gặp expression trong pretraining và không tự tạo đối chứng seen/unseen.
+Ba câu hỏi định hướng là: (RQ1) thêm context có cải thiện dự đoán so với chỉ đọc expression hay không; (RQ2) mô hình hoạt động thế nào trên expressions không xuất hiện trong task training; và (RQ3) context giúp hoặc gây lỗi ở những nhóm trường hợp nào. Frozen split hiện tại trả lời RQ1 trên unseen task targets; paired PV error analysis bước đầu trả lời RQ3 theo alignment/fallback, còn độ dài và annotation uncertainty chưa được phân tích đầy đủ. Thiết kế này không chứng minh BERT chưa từng gặp expression trong pretraining và không tự tạo đối chứng seen/unseen.
 
 \begin{table}[htbp]
 \centering
@@ -313,7 +314,7 @@ Run hoàn tất trong 9 phút 14 giây. History có 5 epochs, index 0 đến 4, 
 \centering
 \caption{B2 NN seed 42 --- dev metrics tại best checkpoint}
 \small
-\begin{tabularx}{\textwidth}{@{}lrrrrr@{}}
+\begin{tabularx}{\textwidth}{@{}lRRRRR@{}}
 \toprule
 Output & $N$ & Spearman & RMSE & Delta MAE & Variance correlation \\
 \midrule
@@ -408,7 +409,50 @@ Tab Output của đúng saved version đã được kiểm tra. Mỗi run có đ
   \item \code{PV_B1_seed42_full_ARTIFACTS.json}, \code{history.csv}, \code{metrics.csv}, \code{model.zip} và \code{results.zip};
   \item \code{PV_B2_seed42_full_ARTIFACTS.json}, \code{history.csv}, \code{metrics.csv}, \code{model.zip} và \code{results.zip}.
 \end{itemize}
-Manifest của cả hai ghi \code{OUTPUTS_READY}, đúng model/task/seed, \code{smoke=false}. Giao diện hiển thị manifest 619 bytes cho mỗi run, metrics CSV 168 bytes cho B1 và 185 bytes cho B2. Kích thước history/model/results ZIP chưa được ghi lại; các archive PV cũng chưa được tải về workspace để kiểm tra member layout và strict-load checkpoint. Vì vậy trạng thái hiện tại chứng minh saved run và outputs tồn tại, nhưng chưa tương đương mức artifact verification offline đã thực hiện cho NN.
+Manifest của cả hai ghi \code{OUTPUTS_READY}, đúng model/task/seed, \code{smoke=false}. Giao diện hiển thị manifest 619 bytes cho mỗi run, metrics CSV 168 bytes cho B1 và 185 bytes cho B2. Results ZIP B1 56,725 bytes và B2 61,702 bytes đã được tải, kiểm tra đủ tám members, đối chiếu cùng split manifest, cùng 236 ID, gold và context. Model ZIP PV chưa được tải/strict-load offline, nên mức xác minh checkpoint vẫn thấp hơn NN.
+
+\subsection{Paired PV error analysis}
+
+Error audit dùng toàn bộ 236 paired dev rows nhưng chỉ giữ 20 rows để đọc tay: năm B2 cải thiện, năm B2 suy giảm, năm ambiguous và năm missing-inflection. Bảng chứa context nằm dưới \code{results/analysis/} và bị Git ignore; report chỉ ghi ID. B2 giảm absolute error ở 133 rows và tăng ở 103 rows. Coverage gồm 96 exact, 108 inflection, 16 ambiguous và 16 missing; 32 ambiguous/missing rows đều dùng expression fallback (13.56\%).
+
+\begin{table}[htbp]
+\centering
+\caption{PV MAE theo fallback slice, seed 42 exploratory}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrY@{}}
+\toprule
+Slice & Rows & B1 MAE & B2 MAE & Diễn giải \\
+\midrule
+Non-fallback & 204 & 0.8913 & 0.7210 & Context B2 có lợi trên aggregate slice \\
+Ambiguous & 16 & 1.0531 & 1.1047 & B2 fallback xấu hơn B1 \\
+Missing & 16 & 0.7476 & 0.8086 & B2 fallback xấu hơn B1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ba giả thuyết exploratory được khóa cho bước tiếp theo: H1 disambiguate candidate pair tại tokenize khi có unique minimum theo thứ tự/khoảng cách; H2 thêm lemma/irregular lookup chỉ cho missing rows tại tokenize; H3 thử một learned scalar gate giữa canonical-expression và contextual representations. H1/H2 không sửa gold, \code{align} hoặc bảng \code{IRREGULAR}; preprocessing gate phải pass trước train. H3 chỉ được giữ sau so sánh cùng seeds theo quy tắc mean/SD của plan. Pilot RoBERTa là thí nghiệm backbone riêng, không trộn H1/H2/H3: notebook chạy PV B1 rồi B2 với \code{FacebookAI/roberta-base} đã pin revision, cùng split/head/loss/budget. Seed 42 đã hoàn tất và paired decision là \code{inconclusive}, vì vậy gate cho seeds 43/44 được mở. Hai extension run dùng training seed 43 và 44 nhưng tiếp tục giữ frozen split seed 42; cả hai đã hoàn tất thành công.
+
+\subsection{RoBERTa multi-seed trên frozen dev}
+
+Sáu results ZIP B1/B2 cho training seeds 42, 43 và 44 đã được tải và kiểm tra bằng \code{scripts/aggregate_pv_roberta_multiseed.py}. Validation yêu cầu đúng filename identity, \code{task=pv}, \code{smoke=false}, backbone, cùng split-manifest bytes, cùng thứ tự 236 dev IDs, cùng non-seed config, đúng model/seed ở từng prediction row và metric coverage khớp predictions. Cả sáu bundles đều PASS; internal test không được đọc hoặc đánh giá.
+
+\begin{table}[htbp]
+\centering
+\caption{PV RoBERTa frozen-dev mean $\pm$ sample SD qua seeds 42/43/44}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrr@{}}
+\toprule
+Model & Spearman $\uparrow$ & RMSE $\downarrow$ & Delta MAE $\downarrow$ & Prediction MAE $\downarrow$ \\
+\midrule
+B1 & $0.2584\pm0.0291$ & $1.1277\pm0.0139$ & $0.9010\pm0.0000$ & $0.9291\pm0.0173$ \\
+B2 & $0.6481\pm0.0265$ & $0.8629\pm0.0199$ & $0.8312\pm0.0163$ & $0.7047\pm0.0213$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Paired gain trung bình của B2 là $+0.3897\pm0.0474$ Spearman; RMSE giảm $0.2647\pm0.0338$; delta MAE giảm $0.0698\pm0.0163$; prediction MAE giảm $0.2244\pm0.0384$. Dấu cải thiện nhất quán ở cả ba seeds. B1 có context-variance correlation không xác định vì prediction hằng trong mỗi expression; B2 đạt $0.2162\pm0.0895$. Kaggle wall-clock runtime lần lượt là 8 phút 20 giây, 9 phút 54 giây và 6 phút 11 giây cho seeds 42, 43 và 44. Runtime trong run metadata được báo riêng theo B1/B2 và không thay thế wall-clock runtime của notebook.
+
+Kết quả multi-seed làm bằng chứng cho lợi ích của contextual B2 trên frozen dev mạnh hơn kết luận một seed, nhưng ba seed vẫn là mẫu nhỏ. Model ZIP RoBERTa chưa được strict-load offline, không có official-test result và không dùng internal test để chọn seed hoặc recipe.
 
 \section{Khả năng tái lập và kiểm tra artifact}
 
@@ -468,21 +512,29 @@ File & Vai trò thay đổi \\
 \code{AGENTS.md} & Quy định cập nhật báo cáo này cho các thay đổi tương lai. \\
 \code{notebooks/verify_artifacts_kaggle.ipynb} & CPU smoke test: load checkpoint/tokenizer B1/B2 offline từ saved notebook outputs và chạy một forward pass. \\
 \code{scripts/verify_saved_artifacts.py} & Local/WSL CPU smoke test cho hai model directories đã giải nén; ghi \code{ARTIFACT_SMOKE_TEST.json}. \\
+\code{notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb} & Pilot standalone PV B1/B2 RoBERTa seed 42; preprocessing gate trước train và decision artifact cho seed 43/44. \\
+\code{scripts/build_pv_roberta_notebook.py} & Tái sinh notebook RoBERTa từ helper standalone hiện hành và gắn identity/output prefix riêng. \\
+\code{scripts/build_pv_roberta_extension_notebooks.py} & Sinh hai notebook extension seeds 43/44 từ source seed 42 đã sửa, giữ frozen split và đổi training seed/output identity. \\
+\code{notebooks/PV_RoBERTa_B1_B2_seed43_kaggle.ipynb} & Full PV B1/B2 RoBERTa training seed 43, preprocessing gate và internal-test lock. \\
+\code{notebooks/PV_RoBERTa_B1_B2_seed44_kaggle.ipynb} & Full PV B1/B2 RoBERTa training seed 44, preprocessing gate và internal-test lock. \\
+\code{tests/test_notebooks.py} & Kiểm tra notebook RoBERTa standalone, extension seed/split identity, config khóa, gate, internal-test lock và code cell syntax/import contract. \\
+\code{docs/RUN_GUIDE.md} & Hướng dẫn import, preprocessing gate, outputs và điều kiện mở/dừng seed 43/44 cho pilot RoBERTa. \\
+\code{scripts/aggregate_pv_roberta_multiseed.py} & Xác minh sáu results ZIP, frozen identity/config/dev order và tổng hợp mean, sample SD cùng paired gain. \\
+\code{tests/test_roberta_multiseed.py} & Synthetic regression tests cho phép tổng hợp và từ chối prediction order sai. \\
+\code{reports/week4/Phat.md} & Cập nhật kết quả RoBERTa ba seed, runtime, giới hạn và hướng G2. \\
 \bottomrule
 \end{longtable}
 \normalsize
 
 \section{Kiểm thử và bằng chứng}
 
-\begin{table}[htbp]
-\centering
-\caption{Trạng thái validation cập nhật ngày 13/11/2026}
 \small
-\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}Yp{0.16\textwidth}@{}}
+\begin{longtable}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}p{0.16\textwidth}@{}}
+\caption{Trạng thái validation cập nhật ngày 25/11/2026}\\
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Core pytest & 12 core tests đã pass trong lần xác minh 12/11; thay đổi v0.4.0 chỉ tác động tài liệu & \statusok \\
+Core pytest & Toàn bộ suite đạt 18 passed, 2 skipped trong Linux venv ngày 25/11; hai skip do không cài PyTorch & \statusok \\
 Python compile & \code{python -m compileall -q src scripts tests} & \statusok \\
 Whitespace/diff & \code{git diff --check} không báo lỗi & \statusok \\
 Kaggle ZIP & Đúng 6 root members; split summary được xác minh lại & \statusok \\
@@ -497,23 +549,27 @@ Kaggle B2 PV full & Version~\#2 thành công trong 4 phút 05 giây; đủ năm 
 PV artifact reload & Saved outputs đã hiện diện trên Kaggle nhưng model/results ZIP chưa tải về để strict-load/reopen offline & \statuspartial \\
 Multi-seed parity & Remote có handoff 12 run trên split cũ 504/231; chưa xác minh tương thích với frozen bundle hiện hành 505/236 & \statuspartial \\
 B0 recomputation & Train means và dev metrics được tái tính trên frozen split 2,483/505 & \statusok \\
-Streamlit tests & 2 tests bị Windows Application Control chặn DLL \code{pyarrow.lib} & \statuspartial \\
-LaTeX build & Dùng LuaLaTeX trong trình soạn thảo tích hợp; compile lại sau thay đổi v0.4.0 & \statusok \\
+Streamlit tests & Import và test logic PASS trong Linux venv với Linux PyArrow; không còn blocker native DLL trong WSL & \statusok \\
+RoBERTa seed 42 & Version~\#3 thành công trong 8 phút 20 giây; decision JSON hiện diện, paired classification \code{inconclusive} và \code{seed_43_44_allowed=true} & \statusok \\
+RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP qua ba seed đã tải và kiểm tra & \statusok \\
+RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
+LaTeX build & v0.10.0 compile hai lần bằng LuaLaTeX trên WSL; log cuối được kiểm tra overflow, underfull và missing glyph & \statusok \\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+\normalsize
 
-Hai Streamlit failures xảy ra khi import native DLL của PyArrow, trước khi assertion logic ứng dụng hoàn tất. Đây là blocker môi trường cần được xử lý hoặc xác minh trên máy/Kaggle không áp dụng chính sách chặn tương tự; không được báo cáo là Streamlit đã pass đầy đủ.
+Hai tests bị skip thuộc \code{test_notebook_outputs.py} vì Linux venv nhẹ không cài PyTorch. Các test Streamlit/PyArrow đã chạy qua trong WSL; Windows Application Control vẫn có thể chặn Python native DLL ở Windows venv nhưng không còn là blocker cho validation Linux hiện tại.
 
 \section{Trạng thái hiện tại và bước tiếp theo}
 
 \begin{enumerate}
-  \item Tải hai saved PV outputs về workspace riêng tư; ghi kích thước artifact, kiểm tra archive layout, strict-load checkpoint và chạy một forward pass offline như quy trình NN.
-  \item Đọc có hệ thống 10--20 dev examples gồm B2 giúp, B2 làm tệ và fallback/ambiguous; dùng kết quả để chốt hoặc bác bỏ từng thay đổi recipe. Đây là bước nghiên cứu tiếp theo, không phải điều kiện để xác nhận pilot PV đã chạy xong.
-  \item Đối chiếu handoff multi-seed trên remote với bundle hiện hành. Không gộp run split cũ 504/231 với pilot split mới 505/236; nếu không thể tái tạo cùng identity/config thì chạy lại tám run seeds 43/44 trên frozen bundle hiện hành. Sau đó báo mean $\pm$ sample SD và paired gain; nếu bootstrap thì resample theo expression.
+  \item Tải hai PV model ZIP về workspace riêng tư, strict-load checkpoint và chạy một forward pass offline như quy trình NN; results ZIP và paired identity đã được xác minh.
+  \item Thực hiện H1 và H2 theo thứ tự trên bản copy notebook, chạy preprocessing gate trước GPU. Không sửa \code{align}, gold hoặc \code{IRREGULAR}; không gộp nhiều thay đổi trong một run.
+  \item Nếu cần xác minh checkpoint, tải model ZIP RoBERTa về workspace riêng tư, strict-load từng B1/B2 và chạy forward pass offline; không commit model ZIP.
+  \item Đối chiếu handoff multi-seed trên remote với bundle hiện hành. Không gộp run split cũ 504/231 với RoBERTa split mới 236 dev rows. Multi-seed aggregate hiện đã hoàn tất; nếu bổ sung bootstrap phải resample theo expression, không theo row độc lập.
   \item Chỉ sau khi khóa thiết kế mới mở internal test. Không chọn seed hoặc recipe dựa trên internal-test result.
   \item Dùng trial data để kiểm tra inference, scorer và Practice submission format; không train trên trial và không dùng trial để chọn model.
-  \item Xử lý hoặc xác minh PyArrow trên môi trường cho phép để chạy lại hai test Streamlit.
+  \item Khi cần chạy notebook-output tests trong cùng môi trường, cài PyTorch Linux tương thích hoặc tiếp tục dùng artifact smoke-test environment đã có PyTorch; không cài chỉ để loại bỏ skip nếu không kiểm checkpoint.
   \item Hoàn thành pipeline nạp checkpoint và tạo prediction cho official test khi phát hành; tiếp tục theo dõi submission quota, Terms và scorer trên CodaBench.
 \end{enumerate}
 
@@ -672,6 +728,104 @@ Hai Streamlit failures xảy ra khi import native DLL của PyArrow, trước kh
 \textbf{Known limitations.} Trên frozen bundle hiện hành mới có một training seed; chưa phân tích 10--20 dev examples; chưa tải artifact PV về để strict-load/reopen offline; chưa chạy official scorer hoặc internal test. Remote có multi-seed results trên split cũ 504/231, không được gộp trực tiếp với pilot 505/236. B2 tốt hơn B1 trên toàn bộ metric PV được báo, nhưng chưa có bằng chứng seed variability dưới cùng protocol hiện hành.
 
 \textbf{Next action.} Tải và xác minh offline hai artifact PV, đối chiếu identity với handoff multi-seed trên remote, sau đó thực hiện error analysis trên dev trước khi quyết định tái sử dụng hay chạy lại seeds 43/44.
+
+\subsection*{2026-11-23 --- v0.7.0 --- Paired PV error analysis và giả thuyết G2}
+
+\textbf{Scope.} Tải hai PV results ZIP seed 42, xác minh paired identity trên frozen dev 236 rows, tạo audit 20 rows và khóa ba giả thuyết exploratory có metric cùng điều kiện giữ/bỏ. Không mở internal test và không chạy GPU.
+
+\textbf{Files.} Thêm \code{scripts/build_pv_error_audit.py} và \code{reports/week4/Phat.md}; cập nhật \code{.gitignore} để version Markdown tuần 3/4 và cập nhật \code{docs/IMPLEMENTATION_REPORT.tex}. TSV/JSON có context hoặc đường dẫn cục bộ nằm dưới \code{results/analysis/} và không được Git theo dõi.
+
+\textbf{Evidence.} Hai ZIP có cùng split manifest, 236 ID, gold/context, task PV, seed 42 và package snapshot. B2 tốt hơn ở 133 rows, tệ hơn ở 103 rows. Non-fallback MAE giảm 0.8913 xuống 0.7210; ambiguous tăng 1.0531 lên 1.1047 và missing tăng 0.7476 lên 0.8086. Audit chọn đúng 5 rows cho mỗi nhóm B2-help/B2-hurt/ambiguous/missing; TSV có 20 rows, 19 columns và không có lỗi cấu trúc khi import kiểm tra. Python syntax check pass; toàn bộ test suite đạt 14 passed, 1 skipped; \code{git diff --check} pass.
+
+\textbf{Artifact.} \code{PV_B1_seed42_full_results.zip} 56,725 bytes; \code{PV_B2_seed42_full_results.zip} 61,702 bytes; \code{scripts/build_pv_error_audit.py} 12,474 bytes; local \code{pv_errors.tsv} 7,537 bytes và \code{pv_errors.summary.json} 3,960 bytes tại lần sinh trước kiểm tra cuối.
+
+\textbf{Known limitations.} Phân tích chỉ có một seed và chọn extreme/diagnostic examples, không phải mẫu ngẫu nhiên. Không gộp với handoff cũ 231 rows. H1--H3 chưa được chạy; model ZIP PV chưa strict-load; không có artifact RoBERTa seed 42 để quyết định seeds 43/44. Build v0.7.0 chưa hoàn tất vì WSL LuaLaTeX thiếu \code{luaotfload-main}/font metrics và Windows không có TeX engine native; không khẳng định PDF/layout đã pass.
+
+\textbf{Next action.} Review TSV bằng người, sau đó thử H1 và H2 riêng biệt qua preprocessing gate; chỉ train khi gate pass. Thu thập RoBERTa seed-42 evidence trước mọi run thêm seed.
+
+\subsection*{2026-11-23 --- v0.7.1 --- Khôi phục PDF Unicode và kiểm tra Kaggle RoBERTa}
+
+\textbf{Scope.} Khôi phục chuỗi build PDF trên WSL, dùng bộ font Liberation có coverage tiếng Việt và hành vi nhất quán giữa LuaLaTeX/XeLaTeX, sửa bảng B2 để không tạo cảnh báo dàn trang, đồng thời kiểm tra private Kaggle Work cho các run RoBERTa/seed 43/44.
+
+\textbf{Files.} Cập nhật \code{docs/IMPLEMENTATION_REPORT.tex}; PDF đầu ra được đặt tại \code{output/pdf/CoSense_Implementation_Report_v0.7.1.pdf}. Cài bổ sung \code{texlive-luatex}, \code{texlive-xetex}, \code{fonts-liberation} và \code{poppler-utils} trong Ubuntu WSL; đây là thay đổi môi trường cục bộ, không phải file repository.
+
+\textbf{Evidence.} LuaLaTeX và XeLaTeX đều compile hai pass thành công trên A4. Log build cuối không có \code{Overfull}, \code{Underfull}, missing glyph hay LaTeX/package warning. Private Kaggle Work có đúng hai notebook khớp \code{CoSense}: B1 PV seed 42 và B2 PV seed 42; tìm \code{roberta}, \code{seed43} và \code{seed44} đều trả về không có kết quả.
+
+\textbf{Artifact.} \code{CoSense_Implementation_Report_v0.7.1.pdf}, 205,278 bytes, 16 trang A4.
+
+\textbf{Known limitations.} Kết quả Kaggle chỉ phản ánh tài khoản/workspace đang đăng nhập và notebook title có thể tìm kiếm, không chứng minh một thành viên khác chưa chạy trên tài khoản khác. Streamlit/PyArrow vẫn bị Windows Application Control chặn; chưa có RoBERTa seed 42 artifact để mở gate seed 43/44.
+
+\textbf{Next action.} Thu thập hoặc chạy RoBERTa seed 42 trên frozen bundle hiện hành, rồi áp dụng decision rule của plan trước khi chạy seed 43/44; tiếp tục xử lý Streamlit/PyArrow riêng.
+
+\subsection*{2026-11-23 --- v0.8.0 --- Notebook PV RoBERTa B1/B2 seed 42}
+
+\textbf{Scope.} Tạo notebook Kaggle standalone cho pilot PV RoBERTa seed 42, chạy B1 rồi B2 bằng hai khởi tạo độc lập và chỉ thay backbone/tokenizer. Thêm preprocessing gate toàn bộ dữ liệu trước train, khóa internal test, giữ H1/H2/H3 ngoài pilot và mã hóa decision gate cho seeds 43/44.
+
+\textbf{Files.} Thêm \code{notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb} và \code{scripts/build_pv_roberta_notebook.py}; cập nhật \code{tests/test_notebooks.py}, \code{docs/RUN_GUIDE.md} và báo cáo này.
+
+\textbf{Evidence.} Notebook pin immutable revision của \code{FacebookAI/roberta-base} trong metadata máy đọc được, dùng frozen split/training seed 42, giữ BERT reference PV 236 rows cho decision rule và không evaluate internal test. Gate được chạy thật bằng fast tokenizer trên 1,557 rows: B1 fallback 0; B2 fallback 174/32/25 trên train/dev/test; mọi split có 0 truncation và constituent masks khác rỗng. Test notebook riêng đạt 2 passed; toàn suite đạt 15 passed, 1 skipped.
+
+\textbf{Artifact.} \code{PV_RoBERTa_B1_B2_seed42_kaggle.ipynb} 84,540 bytes; builder 13,667 bytes; gate JSON local 1,501 bytes. Gate JSON local chỉ là preprocessing evidence; notebook chưa tạo training artifact.
+
+\textbf{Known limitations.} Chưa chạy GPU hoặc Save Version trên Kaggle, nên chưa có metrics, checkpoint, results ZIP hay runtime RoBERTa. Directional decision rule của một seed không phải kiểm định thống kê. BERT reference và RoBERTa run chỉ được so khi cùng frozen 236-row dev identity; seed 43/44 vẫn đóng đến khi artifact seed 42 được xác minh.
+
+\textbf{Next action.} Upload notebook lên Kaggle, gắn frozen Dataset, chạy Save \& Run All và tải gate/decision/manifests về. Nếu B2 được phân loại \code{better} hoặc \code{inconclusive}, tạo notebook multi-seed riêng; nếu \code{worse}, ghi nhận negative result và dừng nhánh RoBERTa.
+
+\subsection*{2026-11-23 --- v0.8.1 --- Sửa schema ở cell quyết định RoBERTa}
+
+\textbf{Scope.} Sửa lỗi runtime ở cell tổng hợp cuối: dữ liệu nguồn dùng \code{ContextID}, nhưng results bundle chuẩn hóa prediction identity thành \code{context_id}. Cell quyết định nay so sánh đúng cột artifact trước paired bootstrap.
+
+\textbf{Files.} Cập nhật \code{scripts/build_pv_roberta_notebook.py}, tái sinh \code{notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb}, thêm regression assertions trong \code{tests/test_notebooks.py} và cập nhật báo cáo.
+
+\textbf{Evidence.} Đối chiếu contract trong \code{prediction_frame}, \code{read_bundle} và \code{compare_predictions}; toàn bộ test suite đạt 15 passed, 1 skipped trong WSL. Lỗi nằm sau khi cả hai bundle đã được đọc nên không làm mất checkpoint và không yêu cầu train lại.
+
+\textbf{Artifact.} Notebook đã sửa 84,542 bytes; builder 13,669 bytes. PDF báo cáo v0.8.1 được build từ source này.
+
+\textbf{Known limitations.} Cell sửa chưa được chạy lại trong Kaggle session; chưa xác minh decision JSON, bảng metrics cuối và giá trị \code{seed_43_44_allowed}. Nếu session bị reset và artifacts chỉ còn trong \code{/kaggle/working}, cần khôi phục chúng từ saved output trước khi chạy cell.
+
+\textbf{Next action.} Chạy lại riêng cell tổng hợp cuối trong session còn giữ artifacts, tải decision JSON và ghi metrics/classification vào báo cáo; không mở seeds 43/44 trước bước này.
+
+\subsection*{2026-11-24 --- v0.8.2 --- Sửa JSON serialization của decision artifact}
+
+\textbf{Scope.} Sửa lỗi \code{TypeError: DataFrame is not JSON serializable} trong cell quyết định RoBERTa. Hàm paired comparison trả về cả summary dictionary và merged DataFrame; notebook nay unpack hai giá trị và chỉ ghi dictionary vào decision JSON.
+
+\textbf{Files.} Cập nhật \code{scripts/build_pv_roberta_notebook.py}, tái sinh \code{notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb}, bổ sung regression assertions trong \code{tests/test_notebooks.py} và cập nhật báo cáo.
+
+\textbf{Evidence.} Kaggle traceback xác nhận identity check đã qua và lỗi phát sinh đúng tại \code{dump(summary_path, SUMMARY)}. Contract của \code{compare_predictions} trả tuple \code{(out, frame)}; bản sửa lưu \code{out} và giữ DataFrame ngoài JSON. Full test suite đạt 15 passed, 1 skipped sau khi tái sinh notebook.
+
+\textbf{Artifact.} Notebook đã sửa 84,597 bytes; builder 13,706 bytes. PDF báo cáo v0.8.2 được build từ source này.
+
+\textbf{Known limitations.} Decision cell v0.8.2 chưa được chạy lại trên Kaggle nên chưa xác minh file JSON cuối, bảng metrics và \code{seed_43_44_allowed}. Không có lý do kỹ thuật để train lại hai model đã export.
+
+\textbf{Next action.} Chạy lại riêng cell cuối, tải decision JSON và cập nhật metrics/classification; chỉ sau đó mới quyết định seed 43/44.
+
+\subsection*{2026-11-24 --- v0.9.0 --- Mở rộng RoBERTa seeds 43/44}
+
+\textbf{Scope.} Ghi nhận decision artifact seed 42 đã mở gate và tạo hai notebook full-run cho training seeds 43/44. Giữ nguyên frozen split seed 42, backbone/revision, head, loss, budget và preprocessing gate; chỉ thay training seed cùng output identity. Khởi chạy tuần tự hai saved versions trên Kaggle.
+
+\textbf{Files.} Thêm \code{scripts/build_pv_roberta_extension_notebooks.py}, \code{notebooks/PV_RoBERTa_B1_B2_seed43_kaggle.ipynb} và \code{notebooks/PV_RoBERTa_B1_B2_seed44_kaggle.ipynb}; cập nhật \code{tests/test_notebooks.py} và báo cáo này.
+
+\textbf{Evidence.} Seed 42 Version~\#3 thành công trong 8 phút 20 giây, decision JSON 1.05~kB ghi paired classification \code{inconclusive} và cho phép seeds 43/44. Notebook-specific tests đạt 3 passed; full suite đạt 16 passed, 1 skipped. Trên Kaggle, Version~\#4 seed 43 hiển thị \code{Running} và Version~\#5 seed 44 hiển thị \code{Queued}, tổng cộng hai active events trên GPU T4~x2.
+
+\textbf{Artifact.} Builder extension 4,225 bytes; notebook seed 43 và seed 44 cùng 84,577 bytes. PDF báo cáo v0.9.0 có 17 trang A4.
+
+\textbf{Known limitations.} Chưa run nào trong seeds 43/44 được xác nhận hoàn tất tại thời điểm chốt báo cáo; chưa có metrics, runtime cuối, decision artifact hoặc ZIP để aggregate. Trạng thái Kaggle đang chạy/chờ không bảo đảm thành công. Notebook title trên Kaggle là thuộc tính toàn cục của draft nên title hiện tại không được dùng thay cho version source/seed identity.
+
+\textbf{Next action.} Chờ cả hai saved versions kết thúc, xác minh artifact và dev identity cho từng seed, tải results ZIP, rồi tổng hợp seeds 42/43/44 bằng mean $\pm$ sample SD và paired gain. Không mở internal test trong bước này.
+
+\subsection*{2026-11-25 --- v0.10.0 --- Tổng hợp PV RoBERTa ba seed}
+
+\textbf{Scope.} Hoàn tất hậu kiểm sáu results ZIP PV RoBERTa B1/B2 cho seeds 42/43/44, khóa điều kiện so sánh cùng frozen manifest/config/dev order, tổng hợp mean $\pm$ sample SD và paired gain, đồng thời cập nhật report tuần 4. Internal test tiếp tục đóng.
+
+\textbf{Files.} Thêm \code{scripts/aggregate_pv_roberta_multiseed.py} và \code{tests/test_roberta_multiseed.py}; cập nhật \code{reports/week4/Phat.md} và báo cáo này. Raw ZIP cùng CSV/JSON sinh ra nằm dưới \code{results/} và bị Git ignore.
+
+\textbf{Evidence.} Sáu bundles PASS identity, manifest, non-seed config, 236 dev IDs theo đúng thứ tự và metric coverage. B2 đạt mean Spearman 0.6481 so với B1 0.2584; paired Spearman gain $0.3897\pm0.0474$, RMSE gain $0.2647\pm0.0338$, delta-MAE gain $0.0698\pm0.0163$ và prediction-MAE gain $0.2244\pm0.0384$. Hai regression tests mới PASS; full suite trong Linux venv đạt 18 passed, 2 skipped.
+
+\textbf{Artifact.} Script 10,594 bytes; regression test 3,400 bytes; local runs CSV 845 bytes và summary JSON 5,468 bytes. Sáu input ZIP chỉ được giữ local, không đưa vào Git.
+
+\textbf{Known limitations.} Chỉ có ba training seed nên sample SD còn bất định. Model ZIP RoBERTa chưa strict-load offline; chưa có official-test result hoặc official scorer parity. Hai notebook-output tests bị skip vì Linux venv nhẹ không cài PyTorch; Streamlit/PyArrow đã được xác minh trong WSL.
+
+\textbf{Next action.} Thực hiện H1 rồi H2 qua preprocessing gate; chỉ khóa recipe sau đánh giá dev đã định trước. Giữ internal test đóng, dùng trial chỉ cho inference/scorer/submission-format rehearsal và không train trên trial.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
