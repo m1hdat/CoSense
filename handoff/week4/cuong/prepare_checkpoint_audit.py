@@ -4,7 +4,7 @@ import ast
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SETUP = '''    if resume or final: raise ValueError('Checkpoint audit requires a fresh non-final run')
     audit_best_rmse=float('inf'); audit_best_epoch=None; audit_epochs=[]
     audit_directory=output/'rmse_checkpoint'; audit_directory.mkdir(parents=True,exist_ok=True)

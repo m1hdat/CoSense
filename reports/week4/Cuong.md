@@ -78,7 +78,7 @@ RMSE tính độc lập từ predictions khớp số lưu; qua rà mã chưa th�
 | Metrics, chênh lệch và verification NN43/44 | `results/nn/week4_cuong_seed43/`, `results/nn/week4_cuong_seed44/` |
 | Metrics và verification PV43 | `results/pv/week4_cuong_seed43/` |
 | Bảng gộp và đối chiếu giữa run NN | `results/week4_cuong/combined_metrics.csv`, `verification_summary.json` cùng thư mục |
-| Scripts tái lập và registry Kaggle | [handoff/week4_cuong](../../handoff/week4_cuong/README.md) |
+| Scripts tái lập và registry Kaggle | [handoff/week4/cuong](../../handoff/week4/cuong/README.md) |
 
 CSV/JSON chi tiết và model ZIP giữ ngoài Git; report không chép câu nguồn. Ba URL saved version đã đủ, do người dùng cung cấp; chưa xác minh từ xa vì công cụ không truy cập được Kaggle.
 

@@ -106,4 +106,4 @@ Weights chỉ giữ trong `complete.zip` để tránh thêm bản giải nén l�
 - Results cũ trước khi sắp xếp nằm tại `archive/results-before-update-20261027/`. B0 NN/PV được chuyển sang cấu trúc mới, giữ nguyên files.
 - Downloads được giữ nguyên. Raw data, outputs notebook, predictions và checkpoint tiếp tục nằm ngoài Git.
 
-Việc tiếp theo của pilot seed42 được mở rộng ở phần cập nhật ba seed đầu trang. Xem [bàn giao tuần 3](../handoff/week3_dat/README.md) để đối chiếu trạng thái hiện tại.
+Việc tiếp theo của pilot seed42 được mở rộng ở phần cập nhật ba seed đầu trang. Xem [bàn giao tuần 3](../handoff/week3/dat/README.md) để đối chiếu trạng thái hiện tại.
