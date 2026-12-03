@@ -1,4 +1,4 @@
-"""Tuần 4 (Khang): oracle type-level, phân rã phương sai, SD(dự đoán)/SD(gold).
+"""Tuần 4 (Khang): oracle type-level, phân rã phương sai, SD(dự đoán)/SD(gold), Pearson, bias.
 
 Đọc mọi run dev trong results/{nn,pv}/<Model>_seed<N>/. Cần đứng ở nhánh main (có src/compartment).
 Chạy: .\\.venv\\Scripts\\python.exe scripts\\week4\\khang\\week4_khang.py
@@ -30,10 +30,13 @@ def read_run(folder):
 
 def scores(frame, task, run):
     for output, m in evaluate(frame, task)[0]['outputs'].items():
+        pred, gold = frame['pred_' + output], frame['gold_' + output]
         yield dict(task=task, run=run, output=output,
                    spearman=m['spearman']['value'], mae=m['mae'], rmse=m['rmse'],
                    delta_mae=m['delta_mae_macro'], var_corr=m['context_variance']['value'],
-                   sd_ratio=frame['pred_' + output].std(ddof=0) / frame['gold_' + output].std(ddof=0))
+                   sd_ratio=pred.std(ddof=0) / gold.std(ddof=0),
+                   # co "bình thường" của dự đoán tuyến tính tối ưu RMSE là sd_ratio = pearson
+                   pearson=pred.corr(gold), bias=pred.mean() - gold.mean())
 
 
 def variance_split(frame, output):
