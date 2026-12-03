@@ -8,7 +8,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'src'))
 from compartment.data import SCHEMAS, load_records
 from compartment.metrics import evaluate

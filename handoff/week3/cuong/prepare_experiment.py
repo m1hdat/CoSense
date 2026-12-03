@@ -4,7 +4,7 @@ import ast
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 BIAS_INIT = '''    if config.get('init_train_mean_bias') and not resume_state:
         train_labels=np.asarray([r['labels'] for r in subsets['train']],dtype=float)
         means=[]
