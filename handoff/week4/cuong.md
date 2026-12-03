@@ -1,6 +1,8 @@
 # Cương tuần 4 — đối chứng cách chọn checkpoint
 
-[Report hoàn chỉnh](../../../reports/week4/Cuong.md): đã kiểm chứng đủ NN43/44 và PV43. Hai seed NN không đạt điều kiện giữ khi chọn mean RMSE; PV43 cùng chọn epoch1, predictions giống nhau. Giữ selector Spearman làm mốc. [Registry Kaggle](SAVED_VERSIONS.json) đã có đủ ba saved version.
+Script, notebook và file đi kèm ở [scripts/week4/cuong/](../../scripts/week4/cuong/); tên file dưới đây tính trong thư mục đó.
+
+[Report hoàn chỉnh](../../reports/week4/Cuong.md): đã kiểm chứng đủ NN43/44 và PV43. Hai seed NN không đạt điều kiện giữ khi chọn mean RMSE; PV43 cùng chọn epoch1, predictions giống nhau. Giữ selector Spearman làm mốc. [Registry Kaggle](../../scripts/week4/cuong/SAVED_VERSIONS.json) đã có đủ ba saved version.
 
 ## Kết quả và mã tái lập
 
@@ -21,7 +23,7 @@ Các đường dẫn results tính từ repo root và nằm ngoài Git. ZIP ngu�
 Từ repo root, cài dependencies trong `requirement.txt`; dùng thư mục output mới:
 
 ```bash
-python handoff/week4/cuong/compare_selectors.py --directory /home/xcuon/dump/output/week4 --task nn --seed 43 --output results/nn/week4_cuong_seed43_recheck
+python scripts/week4/cuong/compare_selectors.py --directory /home/xcuon/dump/output/week4 --task nn --seed 43 --output results/nn/week4_cuong_seed43_recheck
 ```
 
 Đổi thành `--task nn --seed 44` hoặc `--task pv --seed 43`, đồng thời đổi output tương ứng. Input cần đủ complete/results/RMSE_results ZIP và ARTIFACTS/SELECTION_ARTIFACTS JSON. Script kiểm hash/CRC, dữ liệu ghép cặp, metadata, epoch và metrics; tự đưa saved version vào hồ sơ.
@@ -29,7 +31,7 @@ python handoff/week4/cuong/compare_selectors.py --directory /home/xcuon/dump/out
 Audit lịch sử seed42 cũ:
 
 ```bash
-python handoff/week4/cuong/audit_rmse.py --baseline-dir /home/xcuon/dump/output/Bx --bias-dir /home/xcuon/dump/output/Bx_bias --output results/nn/week4_cuong_audit_recheck
+python scripts/week4/cuong/audit_rmse.py --baseline-dir /home/xcuon/dump/output/Bx --bias-dir /home/xcuon/dump/output/Bx_bias --output results/nn/week4_cuong_audit_recheck
 ```
 
 Centered RMSE dùng gold dev chỉ để chẩn đoán, không phải kết quả model mới.
@@ -37,7 +39,7 @@ Centered RMSE dùng gold dev chỉ để chẩn đoán, không phải kết qu�
 ## Tạo lại notebook nếu cần tái lập
 
 ```bash
-python handoff/week4/cuong/prepare_checkpoint_audit.py --task nn --seed 43 --output results/week4_cuong_reproduce/NN_B2_seed43_checkpoint_audit.ipynb
+python scripts/week4/cuong/prepare_checkpoint_audit.py --task nn --seed 43 --output results/week4_cuong_reproduce/NN_B2_seed43_checkpoint_audit.ipynb
 ```
 
 Đổi task/seed cho NN44 hoặc PV43. Notebook không đổi loss, lr, khởi tạo baseline, split hoặc alignment; một trajectory lưu hai selector, **early stopping vẫn theo Spearman**. Không hỗ trợ resume hoặc test evaluation. Không cần chạy lại chỉ để hoàn thiện report.

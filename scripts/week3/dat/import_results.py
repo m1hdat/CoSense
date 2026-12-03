@@ -27,7 +27,7 @@ def main(downloads):
     for task in ('nn', 'pv'):
         source = downloads / f'{task}-43-44.ipynb'
         notebook = json.loads(source.read_text(encoding='utf-8'))
-        expected = json.loads((ROOT / f'handoff/week3/dat/{task.upper()}_B1_B2_seeds43_44_kaggle.ipynb').read_text(encoding='utf-8'))
+        expected = json.loads((ROOT / f'scripts/week3/dat/{task.upper()}_B1_B2_seeds43_44_kaggle.ipynb').read_text(encoding='utf-8'))
         assert len(notebook['cells']) == len(expected['cells'])
         provenance = None
         marker_count = 0

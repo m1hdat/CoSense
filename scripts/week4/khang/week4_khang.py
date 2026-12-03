@@ -1,7 +1,7 @@
 """Tuần 4 (Khang): oracle type-level, phân rã phương sai, SD(dự đoán)/SD(gold).
 
 Đọc mọi run dev trong results/{nn,pv}/<Model>_seed<N>/. Cần đứng ở nhánh main (có src/compartment).
-Chạy: .\\.venv\\Scripts\\python.exe handoff\\week4\\khang\\week4_khang.py
+Chạy: .\\.venv\\Scripts\\python.exe scripts\\week4\\khang\\week4_khang.py
 Ghi hai file TSV cạnh script (đè bản cũ).
 """
 import sys
