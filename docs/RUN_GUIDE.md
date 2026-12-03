@@ -7,6 +7,7 @@
 | File/thư mục | Dùng lúc nào? |
 |---|---|
 | `notebooks/B1_kaggle.ipynb`, `B2_kaggle.ipynb` | Sửa code training trực tiếp, import lên Kaggle |
+| `notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb` | Pilot RoBERTa PV seed 42; gate toàn bộ preprocessing rồi chạy B1/B2 tuần tự |
 | `data/cosense-kaggle-data.zip` | Bundle English train + frozen manifests để đưa lên Kaggle |
 | `data/bundle/split_manifest_{nn,pv}.json` | Danh sách ID train/dev/internal-test cố định |
 | `data/trial/` | Trial English chỉ dùng kiểm tra parser/inference/submission, không train |
@@ -54,6 +55,12 @@ EVALUATE_LOCAL_TEST = False # Giữ False lúc thử recipe trên dev
 Đổi `TASK` không đổi `MODEL`: chọn B1/B2 bằng đúng notebook. Khi đổi settings phải chạy lại cell cấu hình và các cell sau đó. Thêm seeds 43/44 thì chỉ đổi training seed, không chia lại dữ liệu. `42` không phải số giúp model tốt hơn; nó giúp kiểm soát ngẫu nhiên.
 
 Default hiện tại: BERT-base-uncased pin revision `86b5e0934494bd15c9632b12f734a8a67f723594`, LR 2e-5, batch 8 × accumulation 2, tối đa 8 epochs, patience 2, max length 128. Checkpoint chọn bằng dev Spearman; early stop không phải crash. Train loss giảm không bảo đảm dev/test tốt hơn.
+
+### Pilot PV RoBERTa seed 42
+
+Import `PV_RoBERTa_B1_B2_seed42_kaggle.ipynb`, gắn cùng frozen Dataset, bật GPU + Internet và dùng `Save & Run All`. Không sửa backbone revision, seed, split hoặc decision rule trong pilot. Notebook phải ghi `PREPROCESSING_GATE_PASS` trước khi train; gate kiểm tra đủ 1.557 rows, B2 fallback đúng 174/32/25 và không truncation. Sau đó notebook khởi tạo mới B1 rồi B2, xuất artifact với prefix `PV_RoBERTa_` và tạo `PV_RoBERTa_seed42_decision.json`.
+
+Không dùng notebook này cho seed 43/44 và không bật internal test. Chỉ mở nhánh multi-seed riêng khi decision của B2 là `better` hoặc `inconclusive`; nếu là `worse`, giữ artifact như negative result và dừng nhánh RoBERTa.
 
 ## 3. Chạy xong phải giữ gì?
 

@@ -1,4 +1,4 @@
-]633;E;cat /tmp/AGENTS.main.md;316dcc88-459c-4171-bc51-374f7c82fcab]633;C# Quy tắc cho agent làm việc trong repo này
+# Quy tắc cho agent làm việc trong repo này
 
 ## Handoff: ghi sau mỗi task
 
