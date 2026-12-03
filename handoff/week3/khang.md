@@ -2,7 +2,7 @@
 
 Kế hoạch nguồn: branch `plans`, mục 4.3 của `plan/week3.md`.
 
-[Report](../../../reports/week3/Khang.md): **không giữ B3** (1 seed, chỉ dev). So với B2 seed 42, B3 trượt cả ba điều kiện giữ; chỉ RMSE giảm.
+[Report](../../reports/week3/Khang.md): **không giữ B3** (1 seed, chỉ dev). So với B2 seed 42, B3 trượt cả ba điều kiện giữ; chỉ RMSE giảm.
 
 ## Đã chạy
 
@@ -17,8 +17,12 @@ Kế hoạch nguồn: branch `plans`, mục 4.3 của `plan/week3.md`.
 
 | Vị trí | Nội dung |
 |---|---|
-| [B3_kaggle.ipynb](../../../notebooks/B3_kaggle.ipynb) | Notebook nguồn, không kèm output |
+| [B3_kaggle.ipynb](../../notebooks/B3_kaggle.ipynb) | Notebook nguồn, không kèm output |
 | Output của saved version trên Kaggle | `NN_B3_seed42_full_` + `results.zip`, `model.zip`, `metrics.csv`, `history.csv`, `ARTIFACTS.json`. Không đưa lên Git |
+
+## Còn dở
+
+Report còn 2 ô MAE "chưa tính"; số có ở [week4_scores.tsv](../../scripts/week4/khang/week4_scores.tsv) (cột `mae`, run `B3_seed42`).
 
 ## Chạy lại (khi cần tái lập)
 
