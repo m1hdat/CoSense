@@ -2,6 +2,13 @@
 
 Bản cập nhật 02/11/2026 (đầu tuần 3; bản trước 24/10) · Gốc: `KeHoach_SemEval2027_Task5.docx` (14/10/2026, @Khang Huân) · Đã sửa cho khớp repo `CoSense` ở commit `90061d4`
 
+## Cập nhật 03/12/2026 (đọc trước)
+
+- **Thêm hướng decision model và hybrid** (xem mục "Hướng decision model và hybrid"). Việc theo tuần nằm trong mục "Decision model" của tuần 8–13; khi tách plan tuần thì lấy kèm.
+- **Lịch khóa recipe và run cuối theo `plan/week5.md`, `plan/week6.md`:** khóa recipe 15/12 (thay 01/12), run cuối 16/12–22/12. Nội dung "mười hai run cuối" ở mục tuần 8 dưới đây vì vậy dời sang tuần 10.
+- **Số tuần:** tài liệu này gọi 02/12–08/12 là tuần 8, file `plan/week5.md` gọi là tuần 5. Khi tách plan tuần, đối chiếu theo **ngày**.
+- Các phần còn lại của tài liệu chưa được rà lại theo tiến độ sau 02/11.
+
 ## Cập nhật 02/11/2026 (đọc trước)
 
 Căn cứ: `origin/main` (commit mới nhất 23/10, `90061d4`) và `origin/plans` (26/10), fetch ngày 02/11. Việc nằm ngoài Git (EDA và báo cáo ở `results/analysis/`, Google Sheet, Codabench, Drive) không kiểm được; "chưa thấy bằng chứng" không có nghĩa chưa làm. Họp tối 02/11 xác nhận từng mục.
@@ -53,8 +60,8 @@ Mỗi mốc kiểm tra trong buổi họp thứ Ba cuối giai đoạn. Mốc n�
 |---|---|---|---|
 | Khởi động và nền tảng | 1–3 · 14/10–10/11 | Luật thi, dữ liệu, scorer, split, alignment, bốn pilot run | **G1 · 10/11** (đề xuất lùi từ 03/11, chốt họp 02/11) — task_facts đủ, 4 pilot run NN/PV × B1/B2 mở lại được, thử format nộp bài |
 | Baseline và cải tiến | 4–6 · 04/11–24/11 | Trần điểm, nhiễu seed, backbone, hướng E/L, công cụ so sánh, inference v0 | **G2 · 24/11** — quyết định giữ/bỏ hướng E/L, danh sách thay đổi thiết kế |
-| Khóa recipe và thí nghiệm cuối | 7–8 · 25/11–08/12 | Thử tối đa 4 thay đổi, khóa recipe 01/12, chạy 12 run cuối, kiểm tra rò rỉ | Khóa recipe · 01/12 |
-| Sẵn sàng cho test | 9–10 · 09/12–22/12 | Chọn ứng viên nộp, script dự đoán, tổng duyệt 1, bắt đầu viết bài | **G3 · 22/12** — tổng duyệt 1 chạy hết, chọn bài nộp chính |
+| Thay đổi thiết kế | 7–8 · 25/11–08/12 | Thử thay đổi, công cụ so sánh CI, code decision model, kiểm tra rò rỉ | — |
+| Sẵn sàng cho test | 9–10 · 09/12–22/12 | Train decision model, hybrid, khóa recipe 15/12, run cuối, chọn ứng viên nộp, script dự đoán, tổng duyệt 1, bắt đầu viết bài | **G3 · 22/12** — tổng duyệt 1 chạy hết, chọn bài nộp chính |
 | Sửa lỗi, khóa code | 11–12 · 23/12–05/01 | Dự phòng, tổng duyệt 2, bản nháp bài báo | **G4 · 05/01** — khóa code, tag `v1.0-final` |
 | Test và nộp bài | 13 · 06/01–15/01 | Test dự kiến 10/01 · nộp chính trước 12/01 · hạn BTC 31/01 | — |
 
@@ -101,7 +108,7 @@ Ai làm khác quy ước thì phải báo cả nhóm trước.
 plan/               kế hoạch, task_facts.md, meetings.md, candidates.md (không chứa dữ liệu)
 notebooks/          B1/B2 (+ notebook E/L nếu giữ ở G2, + notebook dự đoán)
 src/compartment/    logic dùng chung; app/ web xem kết quả; tests/
-docs/               ba trang hướng dẫn hiện có; không thêm trang mới
+docs/               ba trang hướng dẫn và decision-model-design.md (đề xuất kỹ thuật)
 literature-review/  research notes, ghi chú đọc
 data/               dữ liệu, split, data ZIP — ngoài Git
 results/            results Kaggle, baseline, phân tích — ngoài Git
@@ -130,6 +137,30 @@ Dữ liệu, results và mọi báo cáo có trích câu context **không lên G
 **Điều chưa xác nhận không ghi như sự thật.** Official scorer, format nộp, số lượt nộp, lịch paper: ghi "chưa xác nhận" cho đến khi `task_facts.md` có nguồn.
 
 **Viết tắt.** NN: noun compound. PV: particle verb. B0: luôn đoán trung bình nhãn train. B1: chỉ đọc expression. B2: đọc thêm câu context. E0/E1: hướng embedding (không huấn luyện / đặc trưng + mô hình nhỏ). L: hướng LLM.
+
+## Hướng decision model và hybrid (thêm 03/12)
+
+Tự code hai kiểu chấm điểm trên BERT pretrained, không gọi API, rồi so sánh và ghép. Chi tiết kỹ thuật (nhãn, input, loss, train, đánh giá): `docs/decision-model-design.md` trên `main`.
+
+| Model | Là gì |
+|---|---|
+| B2 | BERT regression hiện có, là mốc |
+| B2-dist | B2 nhưng dự đoán xác suất 6 mức 0–5 |
+| Decision | B2-dist cộng thêm câu hỏi trong input |
+| Hybrid | trung bình 50/50 điểm B2 và Decision, không train |
+
+Câu hỏi nghiên cứu: DQ1 dự đoán phân phối có tốt hơn một số không; DQ2 câu hỏi có giúp thêm không; DQ3 ghép hai kiểu có lợi không.
+
+| Tuần · ngày | Việc | Mốc |
+|---|---|---|
+| 8 · đến 08/12 | Nhãn mềm, B2-dist, Decision, test, smoke | Code chạy được |
+| 9 · 09/12–15/12 | 18 run, chấm CI, hybrid | Quyết định giữ/bỏ trước khi khóa recipe 15/12 |
+| 10 · 16/12–22/12 | Run cuối, internal test, predict | Có trong tổng duyệt 1 nếu được giữ |
+| 11 · 23/12–29/12 | Phân tích | Bảng và hình cho paper |
+| 12 · 30/12–05/01 | Viết paper, khóa inference | Bản nháp đủ phần |
+| 13 · 06/01–15/01 | Chạy test | Nộp nếu là ứng viên |
+
+Nếu đến 15/12 chưa đủ 18 run thì không đưa Decision vào hệ thống nộp, vẫn làm tiếp như biến thể phân tích. Decision không vượt B2 thì viết là kết quả âm có đối chứng. Việc này cộng thêm vào tải hiện có (đề xuất, nhóm chưa phân công).
 
 ## Tuần 1 (14/10–20/10): Khởi động
 
@@ -703,6 +734,25 @@ Cuối tuần này có bảng kết quả cuối B0/B1/B2 với nhiều seed, v�
 - [ ] Mỗi nhãn có độ chính xác đã kiểm tay
 - [ ] Biểu đồ và nhận xét đã có trong `phenomena.md`
 
+### Decision model: code và smoke (đến 08/12)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** có code B2-dist và Decision chạy được.
+
+**Việc cần làm:**
+
+- Viết hàm nhãn mềm 6 mức từ điểm trung bình và Std (design mục 4, bước 1).
+- Tạo `notebooks/DEC_kaggle.ipynb` từ B2, chọn `MODEL` = `B2`, `B2D`, `DEC` (bước 2, 3, 5).
+- Viết test (bước 4), chạy `SMOKE=True` NN và PV cho `B2D`, `DEC`.
+- Chốt ba câu hỏi input trước khi train.
+
+**Hoàn thành khi:**
+
+- [ ] Test đạt; `pytest -q` không lỗi mới
+- [ ] Smoke NN/PV không lỗi, có link saved version
+- [ ] PR mở và có người review
+
 ## Tuần 9 (09/12–15/12): Sẵn sàng cho tập test
 
 Cuối tuần này mỗi hệ thống chạy được trên file dữ liệu mới không có gold chỉ bằng một notebook, và nhóm đã chọn xong các bài sẽ nộp. Kích thước test chưa biết; ước lượng thời gian sửa lại theo `task_facts.md`.
@@ -758,6 +808,26 @@ Cuối tuần này mỗi hệ thống chạy được trên file dữ liệu m�
 
 - [ ] (L) ngắt giữa chừng rồi chạy lại vẫn ra đủ dòng, không chấm lặp
 - [ ] Có kế hoạch thời gian chạy trên tập test
+
+### Decision model: train, so sánh, hybrid (09/12–15/12)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** có số liệu để quyết định đưa Decision và hybrid vào recipe hay không.
+
+**Việc cần làm:**
+
+- Ghi giả thuyết và điều kiện giữ/bỏ trước run đầu.
+- Chạy B2, B2-dist, Decision × NN, PV × seed 42/43/44, cùng môi trường (18 run; hạn GPU 13/12). B2 cùng image và code đã có thì dùng lại.
+- Chấm bằng `compare_systems`; kiểm dự đoán mod và head có khác nhau không.
+- Tính hybrid 50/50 B2 + Decision theo cùng seed; so thêm với trung bình hai seed B2.
+- Ghi quyết định vào `plan/recipe_final.md` trước 15/12.
+
+**Hoàn thành khi:**
+
+- [ ] Đủ results ZIP, model ZIP, link saved version, dòng Sheet
+- [ ] Bảng CI từng output cho DQ1–DQ3
+- [ ] Quyết định giữ/bỏ có trong `recipe_final.md`
 
 ## Tuần 10 (16/12–22/12): Tổng duyệt lần 1 và bắt đầu viết bài (G3)
 
@@ -816,6 +886,24 @@ Cuối tuần này quy trình ngày thi đã chạy từ đầu đến cuối m�
 - [ ] Các phần đã có trên Overleaf
 - [ ] (L) prompt đầy đủ nằm trong phụ lục
 
+### Decision model: run cuối và inference (16/12–22/12)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** có kết quả internal test và đường dự đoán cho các model được báo trong paper.
+
+**Việc cần làm:**
+
+- Chấm internal test một lần cho model đã khóa (kể cả biến thể chỉ báo trong paper); không đổi gì sau khi xem.
+- Nếu Decision được giữ: thêm vào notebook dự đoán, kiểm khớp `predictions.tsv` dev đến 4 chữ số, đưa vào tổng duyệt 1.
+- Nháp mục Method của B2-dist, Decision, hybrid.
+
+**Hoàn thành khi:**
+
+- [ ] Bảng test mean ± SD cho các model được báo
+- [ ] Predict khớp dev (nếu được giữ)
+- [ ] Mục Method có bản nháp
+
 ## Tuần 11 (23/12–29/12): Sửa lỗi sau tổng duyệt, tuần nhẹ
 
 Cuối tuần này lỗi tổng duyệt đã được sửa, pipeline vẫn chạy khi một hệ thống trục trặc, và bài báo có phần kết quả. Tuần này trùng Giáng sinh nên mỗi việc giữ ở mức khoảng 4 giờ.
@@ -869,6 +957,24 @@ Cuối tuần này lỗi tổng duyệt đã được sửa, pipeline vẫn ch�
 
 - [ ] Hình đã chèn vào Overleaf và đọc được khi in đen trắng
 - [ ] Mục Analysis đã có bản nháp đủ ý
+
+### Decision model: phân tích cho paper (23/12–29/12)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** biết model nào tốt hơn ở đâu.
+
+**Việc cần làm:**
+
+- Tương quan lỗi giữa B2 và Decision.
+- So theo nhóm: Std cao/thấp, mức điểm, fallback, expression thắng/thua; 10–20 ví dụ dev ghi bằng ID.
+- Tương quan độ rộng phân phối dự đoán với Std của người chấm.
+- Tìm và đọc related work: dự đoán compositionality, label distribution learning, ordinal regression, decision model.
+
+**Hoàn thành khi:**
+
+- [ ] Bảng và ít nhất một hình đã có
+- [ ] Danh sách related work có trích dẫn kiểm được
 
 ## Tuần 12 (30/12–05/01): Khóa code và tổng duyệt lần 2 (G4)
 
@@ -925,6 +1031,22 @@ Cuối tuần này code bị khóa (05/01), quy trình ngày thi đã chạy tr�
 
 - [ ] (L) ba phần chạy trên ba tài khoản, gộp khớp kết quả một máy
 - [ ] Thời gian dự kiến cho tập test đã ghi vào `test_day_checklist.md`
+
+### Decision model: viết paper và khóa (30/12–05/01)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** phần decision model nằm trọn trong bản nháp.
+
+**Việc cần làm:**
+
+- Viết Results, Analysis, Limitations cho DQ1–DQ3 (nhãn mềm là xấp xỉ, dev ít expression, một backbone).
+- Nếu được giữ: đưa model ZIP vào gói suy luận và tổng duyệt 2.
+
+**Hoàn thành khi:**
+
+- [ ] Các mục đã trên Overleaf, số khớp bảng thí nghiệm
+- [ ] Inference khóa trong tag `v1.0-final` (nếu được giữ)
 
 ## Tuần 13 (06/01–15/01): Chạy trên tập test và nộp bài
 
@@ -984,6 +1106,21 @@ Tập test dự kiến phát hành 10/01 (Chủ nhật; chưa xác nhận). Nhó
 
 Sau 15/01, nhóm chờ kết quả chính thức (sau 31/01), điền điểm test vào bài báo, và nộp bài vào tháng 2/2027 theo hạn chính thức sẽ công bố trên semeval.github.io/SemEval2027.
 
+### Decision model: ngày test (06/01–15/01)
+
+**Người phụ trách:** chưa phân công.
+
+**Mục tiêu:** nộp đúng hạn, không để hướng mới làm trễ bài chính.
+
+**Việc cần làm:**
+
+- Nếu Decision hoặc hybrid là ứng viên: chạy predict trên test, kiểm đủ dòng, không NaN, gửi Khang trước 21:00 ngày 11/01.
+- Nếu không: kiểm chéo file nộp bằng `validate_submission`.
+
+**Hoàn thành khi:**
+
+- [ ] File hoặc kết quả kiểm tra giao đúng hạn
+
 ## Rủi ro và phương án dự phòng
 
 Rủi ro lớn nhất là luật cuộc thi khác với giả định của kế hoạch; tuần 1 trả lời phần lớn câu hỏi này. Mỗi rủi ro có sẵn phương án để nhóm không phải bàn lại từ đầu.
@@ -1005,3 +1142,4 @@ Rủi ro lớn nhất là luật cuộc thi khác với giả định của kế
 | Một người giữ cả repo, code và quota GPU (thêm 02/11) | Cả 3 commit trên `main` do Đạt; kế hoạch giao Đạt toàn bộ run GPU | Tuần 3 mỗi người train hướng riêng trên Kaggle của mình (`plan/week3.md` mục 4) nên ai cũng chạy được notebook; bảng experiments ghi dòng code đã sửa; model ZIP và data ZIP trên Drive chung, không chỉ trên máy hoặc Kaggle của Đạt |
 | Quy trình PR chưa thấy chạy (thêm 02/11) | Chưa thấy nhánh của người khác trên origin hay dấu hiệu PR; chưa rõ `main` đã bảo vệ chưa | Hỏi ngay tại họp 02/11 xem Cương, Phát có quyền ghi chưa; chưa có thì fork và mở PR từ fork. PR đầu tiên là việc đưa hướng thắng của tuần 3 vào notebook repo (sau G1), review chéo. Bật bảo vệ `main` sau khi PR đầu tiên merge |
 | Plan nằm ngoài `main` (thêm 02/11) | `main` không có thư mục `plan/`; `plans` chỉ còn plan, không còn code | Không merge `plans` vào `main`. Mở PR chỉ thêm `plan/` (từ `khang/plan` hoặc cherry-pick hai commit `6a53cdb`, `77bed5b`); kiểm tra `git diff --stat main <nhánh>` chỉ có file trong `plan/` trước khi merge |
+| Decision model không kịp hoặc không vượt B2 (thêm 03/12) | Đến 08/12 smoke chưa chạy; đến 13/12 thiếu run | Giữ B1/B2 làm hệ thống nộp; Decision chỉ là biến thể trong paper; ưu tiên NN trước, PV sau |
