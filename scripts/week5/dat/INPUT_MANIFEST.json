@@ -1,0 +1,37 @@
+{
+  "purpose": "week5_unlabeled_test_rehearsal",
+  "test_metrics_computed": false,
+  "frozen_protocol": "historical NN504/PV231 dev; test NN507/PV236",
+  "tasks": {
+    "nn": {
+      "rows": 507,
+      "columns": [
+        "ContextID",
+        "Compound",
+        "Mod",
+        "Head",
+        "Context"
+      ],
+      "input_sha256": "88e45ee0c974b900bc3cf0894f17975ba25608406a718a0296b982967698626d",
+      "source_data_sha256": "98ca6db405a5cdea6cebaaed323ef6e50e3ddd2926b908bbfded8badeee8d895",
+      "source_manifest_sha256": "213d027d4ca1c4ff31acb89115c2451795746d66b7614edc5bdd0997f7353370",
+      "id_order": "frozen test manifest order",
+      "no_gold_or_std_columns": true
+    },
+    "pv": {
+      "rows": 236,
+      "columns": [
+        "ContextID",
+        "ParticleVerb",
+        "Base",
+        "Particle",
+        "Context"
+      ],
+      "input_sha256": "def5abec1882f3756cf61cdc452582482315417b748f005c15bff197be4c0877",
+      "source_data_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+      "source_manifest_sha256": "bb50240fdb1ba58ef7b0d0bdfd855e42b1cf0e8d4f548d387b7b5b0408bd513b",
+      "id_order": "frozen test manifest order",
+      "no_gold_or_std_columns": true
+    }
+  }
+}

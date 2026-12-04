@@ -28,7 +28,7 @@ Giữ split seed42, alignment, BERT revision, hyperparameters; đổi training s
 Tám results ZIP đạt CRC; ID/gold/context khớp raw data/manifest; metrics tính lại khớp ≤1e-12. Đã nhận model của cả tám run mới trong hai ZIP gộp: CRC/metadata/predictions khớp; nạp từng model thật, dự đoán lại 16 dòng dev đạt ngưỡng 1e-5. PV B1 seed42 cũng đã đạt kiểm tra này. B2 fallback NN 14/504, PV 43/231; không truncation.
 
 ## 5. Còn thiếu khi bàn giao
-Cần bổ sung hai link saved version; bốn manifest NN đã khớp hash. Model mới đủ cho inference/báo cáo; đã chủ động bỏ resume.pt nên không có optimizer/RNG để tiếp tục train. Smoke PV cũ chưa có bằng chứng riêng.
+Đã có URL notebook gộp [NN43/44](https://www.kaggle.com/code/jamel27/nn-43-44) và [PV43/44](https://www.kaggle.com/code/jamel27/pv-43-44) từ kho link nhóm; còn thiếu fixed saved-version ID. Bốn manifest NN đã khớp hash. Model mới đủ cho inference/báo cáo; đã chủ động bỏ resume.pt nên không có optimizer/RNG để tiếp tục train. Smoke PV cũ chưa có bằng chứng riêng.
 
 ## 6. Tiếp theo
 Nộp report với giới hạn môi trường đã ghi; không cần train thêm để báo cáo kết quả hiện có. Nếu cần đo riêng nhiễu seed, bổ sung NN seed42 dưới đúng môi trường seed43/44, giữ pilot cũ.
