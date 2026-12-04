@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.10.0}
+\rhead{Implementation Report v0.11.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.10.0 --- Cập nhật lần cuối: 25/11/2026}
+\date{Phiên bản 0.11.0 --- Cập nhật lần cuối: 04/12/2026}
 
 \begin{document}
 \maketitle
@@ -61,6 +61,14 @@ Repository hiện có frozen target-disjoint splits cho English noun compounds (
 Checkpoint load/inference của artifact NN và PV training smoke test đã PASS cho cả B1 và B2 trong WSL/Linux CPU bằng PyTorch 2.15.0. Hai saved PV versions trên Kaggle đều chạy thành công; results ZIP đã được tải, đối chiếu cùng manifest/236 dev IDs và dùng cho paired error analysis 20 dòng. B2 cải thiện MAE trên 204 non-fallback rows nhưng xấu hơn B1 trên cả ambiguous và missing slices; đây là bằng chứng exploratory của một seed, không phải kết luận recipe. Remote \code{main} đã có handoff 12 run seed 42/43/44 trên split cũ 504 NN dev và 231 PV dev; báo cáo này dùng frozen bundle hiện hành 505/236, nên không gộp các số đó vào cùng thống kê. Ba PV RoBERTa runs seeds 42/43/44 đã hoàn tất trên Kaggle và sáu results ZIP B1/B2 đã được kiểm tra cùng frozen manifest, cùng 236 dev IDs, cùng non-seed config. Qua ba seed, B2 đạt Spearman $0.6481\pm0.0265$ so với B1 $0.2584\pm0.0291$, đồng thời giảm RMSE, delta MAE và prediction MAE ở cả ba paired runs. Internal test vẫn khóa; đây là kết quả frozen dev với ba seed, không phải official-test evidence. Full suite trong Linux venv đạt 18 passed, 2 skipped; hai skip là notebook-output tests cần PyTorch, không phải lỗi Streamlit/PyArrow. Final inference và official scorer parity chưa hoàn tất.
 
 \section{Mục đích và phạm vi}
+
+\paragraph{Cập nhật tuần 4 của Đạt (04/12/2026).}
+Đã nhận và kiểm tra hai run NN B1/B2 seed42 envmatch trên frozen split lịch sử
+(NN504/PV231 dev), cùng môi trường với seeds43/44. PREDICT không gold chạy lại
+toàn bộ dev NN B2 seed43 và PV B2 seed43 trên Tesla T4; cả hai khớp chính xác
+reference predictions, kể cả round bốn chữ số thập phân. Đây là bằng chứng bổ sung
+cho bundle cũ, không thay thế hoặc gộp với frozen bundle hiện hành NN505/PV236.
+Không chấm internal test hoặc official test; fixed saved-version URLs vẫn cần bổ sung.
 
 Tài liệu này là báo cáo kỹ thuật sống (living technical report) của repository CoSense. Báo cáo ghi lại những thay đổi đã thực hiện, bằng chứng kiểm thử, danh tính artifact, giới hạn còn tồn tại và bước tiếp theo. Sau mỗi thay đổi có ý nghĩa đối với dữ liệu, mô hình, metric, notebook, Streamlit hoặc submission, trạng thái hiện tại và nhật ký thay đổi trong tài liệu này phải được cập nhật.
 
@@ -473,6 +481,7 @@ Metrics identity & Model/task/seed/split và $N=505$ khớp các CSV được cu
 Model ZIP reload & WSL CPU đã strict-load B1/B2 checkpoint, tokenizer/config offline và chạy forward pass hữu hạn & \statusok \\
 Results ZIP reopen & B1/B2 results ZIP đã tải, member names đã kiểm tra và giải nén thành công & \statusok \\
 Official inference & Chưa chạy end-to-end trên input không có gold & \statuspartial \\
+Legacy dev PREDICT & NN504/PV231 dev không gold, T4 cùng môi trường; sai lệch lớn nhất bằng 0 & \statusok \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -480,6 +489,14 @@ Official inference & Chưa chạy end-to-end trên input không có gold & \stat
 B1 environment snapshot đã được ghi trong output quan sát; B2 exact package snapshot chưa được trích vào báo cáo. Saved notebook URL hiện dùng đường dẫn chỉnh sửa và chưa phải immutable version link cho mọi run. Trước final experiments cần lưu dataset version, saved notebook version, config, metadata và đường dẫn checkpoint cùng mỗi result; không dựa vào tên file hoặc runtime để nhận diện run.
 
 \section{Submission contract và metric chính thức}
+
+\paragraph{Đường inference dev đã kiểm chứng.}
+\code{notebooks/PREDICT_kaggle.ipynb} nhận model ZIP hoặc thư mục checkpoint và TSV
+không có gold/Std, kiểm đúng task/model/seed rồi dùng tokenizer/config/weights đã lưu.
+Output TSV giữ ID/order, đủ NN hai điểm hoặc PV một điểm hữu hạn và qua validator.
+Hai lần chạy Kaggle lịch sử mất 11,04 giây (NN) và 11,55 giây (PV), tính trích/load
+model, tokenize và inference. Fallback predict bằng run train: NN14 và PV43.
+Kết quả này chưa phải official-test/scorer parity; state submission chính thức bên dưới vẫn còn dở.
 
 Đối chiếu CodaBench ngày 12/11/2026 xác nhận:
 \begin{itemize}
@@ -826,6 +843,43 @@ Hai tests bị skip thuộc \code{test_notebook_outputs.py} vì Linux venv nhẹ
 \textbf{Known limitations.} Chỉ có ba training seed nên sample SD còn bất định. Model ZIP RoBERTa chưa strict-load offline; chưa có official-test result hoặc official scorer parity. Hai notebook-output tests bị skip vì Linux venv nhẹ không cài PyTorch; Streamlit/PyArrow đã được xác minh trong WSL.
 
 \textbf{Next action.} Thực hiện H1 rồi H2 qua preprocessing gate; chỉ khóa recipe sau đánh giá dev đã định trước. Giữ internal test đóng, dùng trial chỉ cho inference/scorer/submission-format rehearsal và không train trên trial.
+
+\subsection*{2026-12-04 --- v0.11.0 --- Đạt: envmatch và PREDICT dev lịch sử}
+
+\textbf{Scope.} Kiểm ZIP người dùng tải về gồm hai run NN seed42 envmatch và hai
+PREDICT NN/PV B2 seed43; giữ nguyên pilot cũ, internal test đóng và tách bundle
+lịch sử NN504/PV231 khỏi bundle hiện hành NN505/PV236.
+
+\textbf{Files.} Thêm \code{reports/week4/Dat.md}, \code{handoff/week4/dat.md},
+\code{scripts/week4/dat/}, \code{notebooks/PREDICT_kaggle.ipynb} và regression tests;
+cập nhật \code{docs/RUN_GUIDE.md}. Scorer \code{evaluate} trong PREDICT đồng bộ với
+main (gồm overall MAE), không thay đổi đường inference. Không đưa ZIP, weights,
+raw contexts hoặc notebook có output vào Git.
+
+\textbf{Evidence.} ZIP ngoài và bốn complete/results ZIP đạt CRC; ARTIFACTS khớp
+kích thước và định danh trong machine metadata. Môi trường, config, frozen IDs,
+gold/context và metrics tính lại đều đạt. Hai envmatch có predictions trùng pilot;
+train tổng 17,46 phút. PREDICT T4 khớp chính xác 504 NN và 231 PV dev IDs/values,
+kể cả round bốn số; input không gold, fallback giữ nguyên và TSV qua validator.
+
+Full suite Windows (UTF-8) đạt 35 passed, 3 failed; cả bốn regression tests PREDICT
+mới đều PASS. Ba lỗi được tái hiện trên checkout main sạch: hai test sinh config
+đưa đường dẫn Windows chưa escape vào Python string, một test chống lệch phát hiện
+helper MAE thiếu trong notebook RoBERTa có sẵn. Không sửa code/test đồng đội trong scope này.
+
+\textbf{Artifact.} \code{week4_all_outputs.zip}, 6.996.736.631 bytes; hai complete ZIP
+envmatch lần lượt 1.747.968.270 và 1.748.005.819 bytes. Bằng chứng tổng hợp công khai
+ở \code{scripts/week4/dat/VERIFICATION.json}; payload và notebook thực thi giữ local
+dưới \code{results/week4_dat/received_kaggle/}.
+
+\textbf{Known limitations.} Notebook URLs do người dùng cung cấp chưa có
+\code{scriptVersionId}; chưa xác minh trang Kaggle trực tiếp. Kiểm weights envmatch
+mới ở mức CRC/hiện diện, chưa strict-load/replay. Chưa có official-test result,
+scorer parity hoặc CodaBench receipt. TeX engine không có trong Windows/WSL đã kiểm;
+chưa build PDF cho phiên bản này.
+
+\textbf{Next action.} Bổ sung immutable version links và Sheet; dùng checkpoint/TSV
+của cùng frozen bundle khi tái lập, không train lại chỉ để hoàn thiện report.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}

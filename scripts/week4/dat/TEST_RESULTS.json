@@ -1,0 +1,21 @@
+{
+  "checked_date": "2026-12-04",
+  "platform": "Windows",
+  "command": "python -X utf8 -m pytest -q",
+  "full_suite": {"passed": 35, "failed": 3, "seconds": 22.57},
+  "new_predict_tests": {"passed": 4, "failed": 0},
+  "baseline_main_commit": "d9878e8",
+  "baseline_reproduction": {
+    "command": "python -X utf8 -m pytest -q tests/test_cuong.py tests/test_notebooks.py",
+    "passed": 5,
+    "failed": 3,
+    "seconds": 3.49
+  },
+  "inherited_failures": [
+    "test_generated_bias_preserves_baseline_recipe[B1]: Windows path backslashes inserted into Python string",
+    "test_generated_bias_preserves_baseline_recipe[B2]: Windows path backslashes inserted into Python string",
+    "test_notebook_shared_code_matches_src: existing PV_RoBERTa_B1_B2_seed42 notebook evaluate lacks MAE"
+  ],
+  "tex_engine_available": false,
+  "pdf_built": false
+}
