@@ -108,6 +108,16 @@ Mở http://localhost:8501. Data explorer đọc TSV; Results explorer upload ha
 
 ## 5. Chuẩn bị official submission — còn phải làm
 
+### PREDICT v0 của Đạt: replay frozen dev lịch sử
+
+Đã có [PREDICT_kaggle.ipynb](../notebooks/PREDICT_kaggle.ipynb) và [hai bản NN/PV riêng](../scripts/week4/dat/). Điền path ở ô code đầu: `MODEL_PATH` là ZIP hoặc thư mục checkpoint/bundle, `INPUT_PATH` là TSV không gold/Std; task mặc định NN, B2 seed43. Output nằm dưới `/kaggle/working`, gồm `en-{task}-pred.tsv`, `predictions.tsv`, `PREDICT_MANIFEST.json`. Chọn đúng checkpoint của task và seed; results ZIP không chứa weights nên không dùng thay model ZIP.
+
+Ngày 04/12/2026 đã kiểm output Kaggle trên Tesla T4: NN504 dev mất 11,04 giây, PV231 dev mất 11,55 giây (trích/load model + tokenize + inference). Cả hai giữ đúng ID/order, fallback NN14/PV43 và khớp chính xác reference predictions, kể cả round 4 số. Hai run NN seed42 envmatch cũng đã hoàn tất; xem [report Đạt](../reports/week4/Dat.md) và [hướng dẫn tái lập](../handoff/week4/dat.md).
+
+Đây là bundle lịch sử NN504/PV231 dev, không phải bundle hiện hành NN505/PV236 bên dưới. Không gộp metric hoặc thay manifest giữa hai bộ. Notebook không chấm internal test; kết quả replay dev chưa xác nhận official-test inference hoặc scorer parity. Saved notebook URLs đã có, fixed `scriptVersionId` còn thiếu.
+
+### Quy trình nộp bài chính thức
+
 | Bước | Điều kiện hoàn thành |
 |---|---|
 | Xác nhận rules | Đã xác nhận metric, filenames, không header, số cột và ZIP layout; submission quota, Terms và quyền dùng model/data ngoài vẫn cần xác nhận |
