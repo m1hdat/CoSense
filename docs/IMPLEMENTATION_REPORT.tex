@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.11.0}
+\rhead{Implementation Report v0.12.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.11.0 --- Cập nhật lần cuối: 04/12/2026}
+\date{Phiên bản 0.12.0 --- Cập nhật lần cuối: 04/12/2026}
 
 \begin{document}
 \maketitle
@@ -69,6 +69,13 @@ toàn bộ dev NN B2 seed43 và PV B2 seed43 trên Tesla T4; cả hai khớp ch�
 reference predictions, kể cả round bốn chữ số thập phân. Đây là bằng chứng bổ sung
 cho bundle cũ, không thay thế hoặc gộp với frozen bundle hiện hành NN505/PV236.
 Không chấm internal test hoặc official test; fixed saved-version URLs vẫn cần bổ sung.
+
+\paragraph{Chuẩn bị tuần 5 của Đạt.}
+Đã chạy inference-only trên features của frozen historical test NN507/PV236 ở CPU:
+hai submission TSV giữ đủ ID/order, hữu hạn và qua validator. Generator không chọn
+cột gold/Std; runner không có giá trị gold và vô hiệu hóa các hàm scorer. Không
+có metric test hoặc lựa chọn model từ test. Hai notebook Kaggle đã chuẩn bị nhưng
+chưa có GPU output/saved version; không coi bằng chứng CPU là thực thi T4.
 
 Tài liệu này là báo cáo kỹ thuật sống (living technical report) của repository CoSense. Báo cáo ghi lại những thay đổi đã thực hiện, bằng chứng kiểm thử, danh tính artifact, giới hạn còn tồn tại và bước tiếp theo. Sau mỗi thay đổi có ý nghĩa đối với dữ liệu, mô hình, metric, notebook, Streamlit hoặc submission, trạng thái hiện tại và nhật ký thay đổi trong tài liệu này phải được cập nhật.
 
@@ -482,6 +489,7 @@ Model ZIP reload & WSL CPU đã strict-load B1/B2 checkpoint, tokenizer/config o
 Results ZIP reopen & B1/B2 results ZIP đã tải, member names đã kiểm tra và giải nén thành công & \statusok \\
 Official inference & Chưa chạy end-to-end trên input không có gold & \statuspartial \\
 Legacy dev PREDICT & NN504/PV231 dev không gold, T4 cùng môi trường; sai lệch lớn nhất bằng 0 & \statusok \\
+Legacy test rehearsal & NN507/PV236 features-only, CPU; đủ ID và validator, không chấm điểm & \statusok \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -880,6 +888,38 @@ chưa build PDF cho phiên bản này.
 
 \textbf{Next action.} Bổ sung immutable version links và Sheet; dùng checkpoint/TSV
 của cùng frozen bundle khi tái lập, không train lại chỉ để hoàn thiện report.
+
+\subsection*{2026-12-04 --- v0.12.0 --- Đạt: test features-only rehearsal và input guard}
+
+\textbf{Scope.} Chuẩn bị input test không gold của đúng bundle lịch sử và hai
+notebook PREDICT B2 seed43; chỉ kiểm đường từ checkpoint ra file nộp, không train,
+không gọi scorer, không so/chọn mô hình bằng test.
+
+\textbf{Files.} Thêm \code{scripts/week5/dat/}, \code{tests/test_week5_predict.py},
+\code{reports/week5/Dat.md}, \code{handoff/week5/dat.md}; cập nhật
+\code{docs/RUN_GUIDE.md}, link notebook nhóm trong report tuần 3 và allowlist Markdown
+tuần 5 trong \code{.gitignore}. Path ở ô đầu notebook để trống; input identity/row
+count và model/task/seed được kiểm trước khi inference. Output tự đóng ZIP nhỏ.
+
+\textbf{Evidence.} Local CPU inference trên NN507 và PV236 test features lần lượt
+mất 86,68 và 40,44 giây; cả hai 0 ID thiếu, đúng thứ tự, prediction hữu hạn, đúng
+số cột và qua validator. Runner chặn gọi scorer và xác minh frame không có gold.
+Full Windows suite: 37 passed, 3 lỗi baseline đã được tái hiện từ tuần 4; hai test
+guard chọn nhầm input mới đạt. Không có test metric nào được tính.
+
+\textbf{Artifact.} Input TSV NN 88.878 bytes, PV 36.182 bytes; ZIP input riêng tư
+\code{week5_test_inputs.zip} 50.810 bytes. Hai notebook source-only và metadata
+tổng hợp nằm trong Git; input, predictions và output ZIP chỉ nằm dưới
+\code{results/week5_dat/} local. ZIP submission rehearsal có hai TSV ở root.
+
+\textbf{Known limitations.} Hai notebook tuần 5 chưa chạy GPU; CPU timing không
+đại diện cho T4. Chưa có fixed-version URLs, Khang review, Sheet hoặc CodaBench
+receipt cho test rehearsal. Không trộn với bundle main hiện hành. Chưa build PDF
+vì TeX engine không có trong môi trường đã kiểm.
+
+\textbf{Next action.} Chạy hai notebook trên Kaggle với Dataset checkpoint cũ và
+Dataset test input không gold mới; tải output ZIP/saved-version URLs, cập nhật thời
+gian GPU và review PR. Không mở gold/chấm test trong bước rehearsal.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
