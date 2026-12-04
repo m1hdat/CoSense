@@ -39,7 +39,7 @@ Checkpoint dùng được khi không có gold; đúng ID và đúng bundle quan 
 
 ## 5. Bug và vướng mắc
 
-37 tests passed, 3 lỗi baseline đã xác minh ở tuần 4; hai test chống chọn nhầm input mới đều đạt. Cần hai output Kaggle, saved-version URLs, cập nhật Sheet và Khang review. PDF chưa build vì thiếu TeX; không ghi CPU inference thành GPU run.
+37 tests passed, 3 lỗi baseline đã xác minh ở tuần 4; hai test chống chọn nhầm input mới đều đạt. Cần hai output Kaggle, saved-version URLs, cập nhật Sheet và Khang review. Branch `mdat-week5` đã push; tạo PR qua connector bị 403 (không có `gh` local), chưa có PR. PDF chưa build vì thiếu TeX; không ghi CPU inference thành GPU run.
 
 ## 6. Đề xuất tuần 6
 

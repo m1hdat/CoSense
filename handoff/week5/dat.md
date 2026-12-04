@@ -3,7 +3,7 @@
 - **Đã làm:** chiếu đúng các cột features của historical frozen test thành hai TSV không gold/Std (không đọc/parse cột điểm để suy luận hoặc chấm). Tạo hai notebook đường dẫn trống, kiểm hash input để chặn nhầm dev/bundle; inference thật B2 seed43 trên toàn test NN/PV ở CPU. Hai TSV submission qua validator, không thiếu ID. Các hàm chấm điểm bị vô hiệu hóa trong local runner; không có test metrics.
 - **Kaggle:** tuần 5 chưa chạy; dùng lại Dataset checkpoint NN/PV tuần 4, không train lại. Input và output của Kaggle chưa được coi là đã đạt từ bằng chứng CPU.
 - **Kết luận:** local rehearsal đạt cho cả hai task; còn hai lượt inference Kaggle để lấy output/thời gian GPU và saved version. ([report](../../reports/week5/Dat.md))
-- **Còn dở:** GPU replay, fixed-version links, Sheet và Khang review PR; chưa nộp CodaBench. Hai bundle cũ/mới không trộn. PR được chuẩn bị như draft khi còn chờ output Kaggle/review.
+- **Còn dở:** GPU replay, fixed-version links, Sheet và Khang review PR; chưa nộp CodaBench. Hai bundle cũ/mới không trộn. Branch `mdat-week5` đã push và kiểm remote; chưa tạo được draft PR vì GitHub connector trả 403 `Resource not accessible by integration`, máy không có `gh`. [Mở PR từ branch](https://github.com/m1hdat/CoSense/compare/main...mdat-week5?expand=1); giữ draft trong khi chờ output Kaggle/review.
 
 ## Chạy trên Kaggle: đúng hai notebook
 
