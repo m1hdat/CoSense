@@ -1,6 +1,6 @@
 # Report tuần 5: Đạt · đường nộp bài không gold
 
-**Kết luận:** PREDICT B2 seed43 đã xuất đủ file test NN/PV và qua validator ở local, 0 ID thiếu; không tính metric test. Còn chạy hai bản Kaggle để lấy output/thời gian GPU, fixed-version links và Khang review PR.
+**Kết luận:** đã hoàn tất phần chạy và kiểm file nộp tuần 5: PREDICT B2 seed43 trên Kaggle/Tesla T4, NN507/PV236 dòng, 0 ID thiếu, validator đạt. CRC/hash input/output đúng; không tính metric test. Không cần chạy thêm notebook cho phần này; Drive do Đạt tự cập nhật, PR/review còn tách riêng.
 
 ## 0. Việc tuần 4 còn dở
 
@@ -13,10 +13,10 @@
 |---|---|---|---:|---|
 | Dev replay, đã kiểm tuần 4 | NN B2 / 43 | Tesla T4 | 11,04 | `scripts/week4/dat/VERIFICATION.json` |
 | Dev replay, đã kiểm tuần 4 | PV B2 / 43 | Tesla T4 | 11,55 | Cùng file trên |
-| Test không gold, 507 dòng | NN B2 / 43 | CPU | 86,68 | `results/week5_dat/local_rehearsal/nn/` |
-| Test không gold, 236 dòng | PV B2 / 43 | CPU | 40,44 | `results/week5_dat/local_rehearsal/pv/` |
+| Test không gold, 507 dòng | NN B2 / 43 | Tesla T4 | 16,54 | [NN TEST](https://www.kaggle.com/code/jamel27/01-predict-nn-test-b2-seed43) |
+| Test không gold, 236 dòng | PV B2 / 43 | Tesla T4 | 9,69 | [PV TEST](https://www.kaggle.com/code/jamel27/01-predict-pv-test-b2-seed43) |
 
-Thời gian gồm trích/load model, tokenize, inference; chưa gồm đọc TSV/xuất file. CPU/T4 khác nhau nên không dùng các số này để kết luận tốc độ giữa dev/test. Tuần 5 chưa có run GPU.
+Thời gian/thiết bị lấy từ manifest trong hai ZIP đã tải, gồm trích/load model, tokenize và inference; chưa gồm đọc TSV/xuất file. Môi trường khớp checkpoint seed43 (Python 3.13.16, cùng packages và Tesla T4). Local CPU trước đó đạt 86,68/40,44 giây; không dùng hai thiết bị khác nhau để kết luận hiệu năng. URL do người dùng cung cấp, chưa có `scriptVersionId` và chưa xác minh web trực tiếp.
 
 ## 2. Kết quả so sánh dev
 
@@ -31,7 +31,7 @@ Không thử model hoặc recipe mới; không có kết luận tốt hơn/kém 
 | `validate_submission` | Đạt | Đạt |
 | Fallback (chỉ từ features) | 16 | 31 |
 
-TSV chỉ có ContextID, expression/constituents và Context; gold/Std không được chọn, parse số, in hoặc chấm. Input theo thứ tự frozen manifest test lịch sử, hash kiểm đúng bundle; output hữu hạn, không header, giữ ID/order. ZIP rehearsal gồm `en-nn-pred.tsv`, `en-pv-pred.tsv` ở root. Local runner vô hiệu hóa các hàm scorer; frame không có giá trị gold. Không có Spearman/RMSE/MAE hay kết quả CodaBench cho test.
+TSV input chỉ có ContextID, expression/constituents và Context; không gold/Std. Hai ZIP GPU có đúng submission TSV, predictions TSV và manifest ở root, CRC đạt, kích thước/hash output khớp inventory và input hash khớp TSV đã chuẩn bị. ID/order được đối chiếu frozen test; số dự đoán hữu hạn, không header, 3/2 cột, submission khớp predictions khi serialize. ZIP gộp GPU rehearsal có `en-nn-pred.tsv`, `en-pv-pred.tsv` ở root. Không có Spearman/RMSE/MAE hay kết quả CodaBench cho test.
 
 ## 4. Hiểu thêm
 
@@ -39,10 +39,10 @@ Checkpoint dùng được khi không có gold; đúng ID và đúng bundle quan 
 
 ## 5. Bug và vướng mắc
 
-37 tests passed, 3 lỗi baseline đã xác minh ở tuần 4; hai test chống chọn nhầm input mới đều đạt. Cần hai output Kaggle, saved-version URLs, cập nhật Sheet và Khang review. Branch `mdat-week5` đã push; tạo PR qua connector bị 403 (không có `gh` local), chưa có PR. PDF chưa build vì thiếu TeX; không ghi CPU inference thành GPU run.
+39 tests passed, 3 lỗi baseline đã xác minh ở tuần 4; bốn case mới tuần 5 đạt, gồm chọn nhầm input, hash hỏng và ID đảo thứ tự. Chỉ còn fixed-version URLs và Khang review; Drive/Sheet do Đạt tự thêm. Branch `mdat-week5` được push riêng; PR qua connector đã bị 403 (không có `gh` local), chưa có PR. PDF chưa build vì thiếu TeX. Bằng chứng tổng hợp: `scripts/week5/dat/KAGGLE_VERIFICATION.json`; ZIP/TSV thật giữ local tại `results/week5_dat/received_kaggle/`.
 
 ## 6. Đề xuất tuần 6
 
 Không đề xuất đổi mô hình từ test. Ưu tiên chuẩn bị notebook run cuối theo backbone/recipe nhóm khóa từ dev; chưa dùng test để chọn seed/backbone hay tune preprocessing. ([handoff và cách chạy](../../handoff/week5/dat.md))
 
-Giờ làm tay: chưa ghi nhận · GPU mới: 0 · CPU test inference: 127,12 giây.
+Giờ làm tay: chưa ghi nhận · GPU test inference theo metadata: **26,22 giây** · CPU rehearsal trước đó: 127,12 giây.

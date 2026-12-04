@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.12.0}
+\rhead{Implementation Report v0.13.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.12.0 --- Cập nhật lần cuối: 04/12/2026}
+\date{Phiên bản 0.13.0 --- Cập nhật lần cuối: 04/12/2026}
 
 \begin{document}
 \maketitle
@@ -70,12 +70,13 @@ reference predictions, kể cả round bốn chữ số thập phân. Đây là 
 cho bundle cũ, không thay thế hoặc gộp với frozen bundle hiện hành NN505/PV236.
 Không chấm internal test hoặc official test; fixed saved-version URLs vẫn cần bổ sung.
 
-\paragraph{Chuẩn bị tuần 5 của Đạt.}
-Đã chạy inference-only trên features của frozen historical test NN507/PV236 ở CPU:
-hai submission TSV giữ đủ ID/order, hữu hạn và qua validator. Generator không chọn
-cột gold/Std; runner không có giá trị gold và vô hiệu hóa các hàm scorer. Không
-có metric test hoặc lựa chọn model từ test. Hai notebook Kaggle đã chuẩn bị nhưng
-chưa có GPU output/saved version; không coi bằng chứng CPU là thực thi T4.
+\paragraph{Hoàn tất phần chạy tuần 5 của Đạt.}
+Đã kiểm hai output ZIP Kaggle/Tesla T4 cho frozen historical test NN507/PV236:
+hai submission TSV giữ đủ ID/order, hữu hạn và qua validator; CRC/input-output
+identity đạt. Thời gian theo manifest là 16,54 giây NN và 9,69 giây PV, cùng môi
+trường checkpoint seed43. Input chỉ có features, không gold/Std; không có metric
+test hoặc lựa chọn model từ test. Hai URL notebook đã nhận từ người dùng nhưng
+chưa có immutable version ID; Drive/Sheet do người dùng tự cập nhật, PR/review còn riêng.
 
 Tài liệu này là báo cáo kỹ thuật sống (living technical report) của repository CoSense. Báo cáo ghi lại những thay đổi đã thực hiện, bằng chứng kiểm thử, danh tính artifact, giới hạn còn tồn tại và bước tiếp theo. Sau mỗi thay đổi có ý nghĩa đối với dữ liệu, mô hình, metric, notebook, Streamlit hoặc submission, trạng thái hiện tại và nhật ký thay đổi trong tài liệu này phải được cập nhật.
 
@@ -489,7 +490,7 @@ Model ZIP reload & WSL CPU đã strict-load B1/B2 checkpoint, tokenizer/config o
 Results ZIP reopen & B1/B2 results ZIP đã tải, member names đã kiểm tra và giải nén thành công & \statusok \\
 Official inference & Chưa chạy end-to-end trên input không có gold & \statuspartial \\
 Legacy dev PREDICT & NN504/PV231 dev không gold, T4 cùng môi trường; sai lệch lớn nhất bằng 0 & \statusok \\
-Legacy test rehearsal & NN507/PV236 features-only, CPU; đủ ID và validator, không chấm điểm & \statusok \\
+Legacy test rehearsal & NN507/PV236 features-only, T4; CRC/hash, ID và validator đạt, không chấm điểm & \statusok \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -924,6 +925,39 @@ gian GPU và review PR. Không mở gold/chấm test trong bước rehearsal.
 Branch \code{mdat-week5} đã push và đối chiếu remote ref. Tạo draft PR qua GitHub
 connector bị 403 \emph{Resource not accessible by integration}; máy không có
 \code{gh}, nên chưa có PR. Không ghi thao tác push branch thành PR đã mở/review.
+
+\subsection*{2026-12-04 --- v0.13.0 --- Đạt: kiểm hai output test Kaggle và chốt report tuần 5}
+
+\textbf{Scope.} Đóng phần GPU còn chờ của v0.12.0 bằng hai ZIP người dùng tải về;
+chỉ kiểm artifact/format/ID và metadata thời gian, không đọc gold hoặc chấm test.
+Không train lại và không thay model, split, preprocessing hay seed.
+
+\textbf{Files.} Thêm \code{scripts/week5/dat/check_kaggle_outputs.py},
+\code{KAGGLE_VERIFICATION.json}, \code{SAVED_VERSIONS.json} và hai regression tests
+cho hash hỏng/ID đảo thứ tự. Cập nhật report/handoff tuần 5, run status và
+\code{docs/RUN_GUIDE.md}. ZIP/TSV thật nằm local, không đưa vào Git.
+
+\textbf{Evidence.} NN507/PV236 output đều có đúng ba root members, CRC đạt, input
+và output identity/kích thước khớp manifest; task/model/seed, packages/Python/T4
+khớp checkpoint seed43. Đối chiếu ID/order frozen test và số cột NN3/PV2 (gồm ID),
+mọi prediction hữu hạn, serialization nhất quán và validator đạt; 0 ID thiếu.
+Không tính Spearman/RMSE/MAE hay metric test khác. Full suite: 39 passed, 3 lỗi
+baseline đã xác minh từ tuần 4; bốn case mới tuần 5 đều đạt.
+
+\textbf{Artifact.} \code{week5_predict_nn_test_b2_seed43.zip} 17.416 bytes;
+\code{week5_predict_pv_test_b2_seed43.zip} 5.310 bytes. ZIP rehearsal gộp GPU
+8.243 bytes, chứa hai TSV submission ở root. Manifest ghi 16,54 giây NN và
+9,69 giây PV, tổng 26,22 giây, gồm trích/load model + tokenize + inference.
+Payload giữ tại \code{results/week5_dat/received_kaggle/}; metadata tổng hợp ở Git.
+
+\textbf{Known limitations.} URLs notebook đã được người dùng cung cấp, chưa có
+\code{scriptVersionId}, chưa xác minh trang web trực tiếp. Đây là historical bundle,
+không trộn với bundle mới của main. Chưa nộp CodaBench hoặc có Khang review;
+connector tạo PR trước đó bị 403. PDF chưa build vì không có TeX engine.
+
+\textbf{Next action.} Không cần chạy thêm notebook cho tuần 5. Người dùng tự cập
+nhật Drive/Sheet; bổ sung immutable version IDs và review riêng. Không nộp file
+rehearsal lên official platform khi chưa được yêu cầu.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
