@@ -2,15 +2,47 @@
   "date": "2026-12-04",
   "purpose": "unlabeled_test_submission_rehearsal",
   "local_cpu_run_complete": true,
-  "kaggle_gpu_run_complete": false,
+  "kaggle_gpu_run_complete": true,
   "test_metrics_computed": false,
   "official_submission_attempted": false,
   "published_branch": "mdat-week5",
   "pull_request_created": false,
   "pull_request_blocker": "GitHub connector 403 Resource not accessible by integration; gh CLI unavailable",
-  "nn": {"rows": 507, "missing_ids": 0, "validator_pass": true, "gpu_saved_version_url": null},
-  "pv": {"rows": 236, "missing_ids": 0, "validator_pass": true, "gpu_saved_version_url": null},
-  "tests": {"command": "python -X utf8 -m pytest -q", "passed": 37, "failed": 3, "new_week5_cases_passed": 2, "all_failures_inherited": true, "seconds": 35.84},
+  "nn": {
+    "rows": 507,
+    "missing_ids": 0,
+    "validator_pass": true,
+    "gpu_saved_version_url": null,
+    "gpu_seconds": 16.539789223000014,
+    "device": "Tesla T4",
+    "gpu_notebook_url": "https://www.kaggle.com/code/jamel27/01-predict-nn-test-b2-seed43"
+  },
+  "pv": {
+    "rows": 236,
+    "missing_ids": 0,
+    "validator_pass": true,
+    "gpu_saved_version_url": null,
+    "gpu_seconds": 9.685061275999999,
+    "device": "Tesla T4",
+    "gpu_notebook_url": "https://www.kaggle.com/code/jamel27/01-predict-pv-test-b2-seed43"
+  },
+  "tests": {
+    "command": "python -X utf8 -m pytest -q",
+    "passed": 39,
+    "failed": 3,
+    "new_week5_cases_passed": 4,
+    "all_failures_inherited": true,
+    "seconds": 25.96
+  },
   "tex_engine_available": false,
-  "pdf_built": false
+  "pdf_built": false,
+  "artifact_checks_complete": true,
+  "drive_updates": "user-managed; not modified by agent",
+  "remaining_external_steps": [
+    "immutable saved-version IDs",
+    "PR creation/Khang review; integration previously returned 403",
+    "Drive/Sheet maintained by user"
+  ],
+  "technical_deliverables_complete": true,
+  "team_review_complete": false
 }

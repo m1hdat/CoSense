@@ -1,0 +1,21 @@
+{
+  "note": "Notebook URLs provided by user; ZIP artifacts verified locally. Live Kaggle page and immutable scriptVersionId not verified.",
+  "runs": {
+    "nn": {
+      "url": "https://www.kaggle.com/code/jamel27/01-predict-nn-test-b2-seed43",
+      "scriptVersionId": null,
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "test_metrics_computed": false
+    },
+    "pv": {
+      "url": "https://www.kaggle.com/code/jamel27/01-predict-pv-test-b2-seed43",
+      "scriptVersionId": null,
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "test_metrics_computed": false
+    }
+  }
+}
