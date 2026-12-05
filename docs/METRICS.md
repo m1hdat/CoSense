@@ -134,3 +134,29 @@ metrics, stats = evaluate(frame, "nn")
 modifier = metrics["outputs"]["ModAvg"]
 print(modifier["mae"], modifier["spearman"]["value"])
 ```
+
+## 9. So sánh hệ thống — protocol exploratory đã chọn tuần 5
+
+`compare_systems(a, b, task, replicates=2000, seed=42)` nhận hai prediction frames cùng task/split/ID/target/gold. Khác coverage thì lỗi, không lấy giao; nonfinite gold/pred bị từ chối. Correlation hằng giữ `null`, không thay bằng 0.
+
+Đơn vị bootstrap là expression: mỗi draw giữ toàn bộ context, ghép cặp A/B. Spearman/RMSE/MAE vẫn tính trên rows. Delta MAE cân đều expression có ít nhất hai context; bản sao cluster không tạo thêm cặp delta giữa chúng. `mae_macro` cân đều expression, chỉ báo phụ và đối chiếu comparator cũ.
+
+Hiệu dương là A tốt hơn (`A−B` cho Spearman, `B−A` cho errors). CI95 percentile lấy quantile 2,5/97,5. CI hoàn toàn dương → A tốt hơn trên metric/output đó; hoàn toàn âm → B tốt hơn; chứa/chạm0 → chưa phân biệt được. Không suy ra tương đương hoặc hệ thống tốt hơn toàn diện. Nhãn chỉ có khi **100% draws xác định**; trường hợp thiếu được ghi `incomplete_bootstrap`, CI có điều kiện trên draws hợp lệ chỉ để tham khảo. Tần suất gain>0 không phải p-value hoặc xác suất hậu nghiệm.
+
+`compare_systems_multiseed` dùng **fixed-fitted-seed cluster CI**: cùng danh sách expression được rút cho mọi cặp training seed; mỗi draw tính hiệu trong từng seed rồi lấy trung bình. Ngoài từng seed/mean gain/sample SD còn có pooled CI95. Không concatenate seed rows, không lấy trung bình predictions trước khi chấm, không bootstrap seeds. CI chỉ mô tả bất định expression **có điều kiện trên các model đã train**, không đo training tương lai; dưới ba seed ghi rõ bằng chứng hạn chế. Một seed undefined làm pooled draw đó invalid, không lấy mean của phần seed còn lại.
+
+Giữ default API 2.000 để tương thích; **CLI và bảng báo cáo cuối mặc định 10.000 draws**, RNG seed42. Năm cặp 2.000 draws trước đó được giữ làm phiên bản cũ, không chọn số lần rút theo CI thuận lợi. Protocol `cosense-expression-percentile-v1` là exploratory, chưa hiệu chỉnh multiple comparisons, không thay tiêu chí giữ/bỏ recipe trước đây. Phép so sánh confirmatory cần chốt metric/family và protocol trước, rồi xác nhận trên đánh giá độc lập.
+
+CLI một cặp:
+
+```bash
+python scripts/compare.py a.zip b.zip --json results/comparison.json
+```
+
+CI gộp hai cặp seed:
+
+```bash
+python scripts/compare.py a43.zip b43.zip --seed-pair a44.zip b44.zip --json results/pooled.json
+```
+
+JSON không ghi đè; CLI kiểm model/seed giữa metadata và frame cùng config seed, CLI gộp yêu cầu recipe mỗi phía không đổi ngoài seed. API yêu cầu data/gold/text khớp, optional text columns có mặt đối xứng và seed không trùng; source provenance của CI gộp được xếp theo training seed. Hàm `compare_predictions` cũ và notebooks giữ nguyên. Xem [report tuần5](../reports/week5/Cuong.md) để biết các cặp đã chạy và artifacts còn thiếu.

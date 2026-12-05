@@ -218,7 +218,7 @@ Hybrid kiểu khác (một encoder, hai head MSE và phân phối, train chung) 
 ## 7. Đánh giá và quyết định
 
 - Metric: Spearman, RMSE, MAE, Delta MAE, báo riêng NN ModAvg, NN HeadAvg, PV Avg; mean ± SD qua 3 seed.
-- CI95: bootstrap ghép cặp theo expression, bằng `compare_systems` (việc tuần 5; `main` hiện chưa có).
+- CI95: bootstrap ghép cặp theo expression, bằng `compare_systems` (đã triển khai tuần 5; đã chọn protocol exploratory và fixed-fitted-seed cluster CI, không đo training tương lai; xem `reports/week5/Cuong.md`).
 - Giữ/bỏ: theo quy tắc chung của tuần 6. Giữ khi hiệu Spearman dương ở cả 3 seed, CI gộp không chứa 0 ở ít nhất một output, và không output nào có RMSE kém đi rõ.
 
 **Mốc B2 hiện có** (dev, 3 seed, seed 42 khác môi trường):
