@@ -10,7 +10,7 @@
 
 | Người | Thay đổi mặc định                                                          | Sản phẩm cuối tuần                                                      |
 | ----- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Đạt   | Backbone tuần 6: đủ 3 seed B2 NN/PV; PREDICT chạy được với backbone đó     | Results 3 seed; PREDICT + file nộp với backbone mới; notebook run cuối  |
+| Đạt   | Chọn backbone: `FacebookAI/roberta-base` vs `microsoft/deberta-v3-base` (mốc BERT), fine-tune `lr` cho backbone thắng | Results 3 seed; PREDICT + file nộp với backbone chốt; notebook run cuối |
 | Cương | Lấy vector từ **lớp giữa** của encoder (`layer`) thay vì lớp cuối          | Results 3 seed NN/PV; quyết định giữ/bỏ có CI                           |
 | Phát  | Giảm fallback PV ở **bước tokenize** (không sửa `align`)                   | Results 3 seed PV; fallback trước/sau; quyết định giữ/bỏ                |
 | Khang | Ensemble trung bình hạng (không GPU); tổng duyệt nộp bài lần 0             | `src/compartment/ensemble.py` + test; `recipe_final.md` có đủ 4 người đồng ý |
@@ -27,6 +27,7 @@
 **Điều kiện giữ/bỏ** (áp dụng cho mọi thay đổi, viết vào report **trước khi chạy run đầu tiên**):
 
 - So với mốc **cùng seed, cùng môi trường** (B2 envmatch, hoặc B2 với backbone tuần 6).
+- **Backbone chưa chốt thì Cương và Phát chạy thay đổi của mình trên BERT** (`bert-base-uncased`, revision `86b5e09`), so với B2 BERT envmatch. Không chờ Đạt.
 - **Giữ** khi: hiệu Spearman dương ở **cả 3 seed**, CI gộp (`compare_systems`) **không chứa 0** ở ít nhất một output, và không output nào có RMSE kém đi với CI không chứa 0.
 - **Bỏ** khi: CI chứa 0 ở mọi output, hoặc có output kém đi rõ.
 - Ngoài hai trường hợp trên thì ghi "chưa phân biệt được" và **không đưa vào recipe**. Recipe chỉ nhận thay đổi đã chứng minh có ích.
@@ -39,17 +40,25 @@
 
 **Cần làm (theo thứ tự):**
 
-1. **Nếu backbone tuần 6 khác BERT** (ví dụ DeBERTa-v3): chạy B2 NN và B2 PV seed 43, 44 với backbone đó (Phát đã có seed 42), cùng revision đã pin. So với B2 BERT cùng seed bằng `compare_systems`, theo điều kiện mục 2. **Nếu giữ BERT:** bỏ bước này, dùng quota cho bước 4 hoặc chạy giúp seed còn thiếu của Cương/Phát (báo trước để không trùng).
+1. **Chọn backbone, ba vòng** (cập nhật 10/12). Hai ứng viên: `FacebookAI/roberta-base` (revision `e2da8e2`, đã dùng trong `notebooks/PV_RoBERTa_*`) và `microsoft/deberta-v3-base` (pin commit hash trước run đầu). Mốc: `bert-base-uncased` (revision `86b5e09`). Chỉ chạy B2, cùng manifest với run RoBERTa của Phát, giữ nguyên recipe, chỉ đổi backbone.
+   - **Lý do:** RoBERTa PV B2 3 seed đạt Spearman 0,648 ± 0,027 so với BERT 0,497 ± 0,023 (`reports/week4/Phat.md`, `reports/week3/Dat.md` trên `main`), nhưng hai số khác tập dev (236 so với 231 dòng) và khác fallback (32 so với 43 dòng), nên chưa so trực tiếp được. NN chưa có run RoBERTa; DeBERTa-v3 chưa có run nào.
+   - **Vòng 1, seed 42 (≈4 run):** RoBERTa NN; DeBERTa NN và PV; BERT PV trên cùng manifest với RoBERTa. RoBERTa PV seed 42 và BERT NN đã có. DeBERTa: `SMOKE=True` trước, tắt fp16 (chạy fp32) để tránh NaN trên T4, ghi số dòng fallback và truncation so với BERT. Lỗi tokenizer/offset thì ghi lại, **không sửa `align`**. Một seed có SD ≈ 0,025, nên chỉ loại backbone thua backbone kia quá **0,05 Spearman** ở cả NN và PV; còn lại giữ cả hai sang vòng 2.
+   - **Vòng 2, fine-tune seed 42 (≈6 run):** chỉ quét `lr` ∈ {1e-5, 2e-5, 3e-5} cho backbone thắng, NN và PV. Không quét thêm trục khác (`layer` là việc của Cương). Chọn `lr` theo dev Spearman, ghi cả ba kết quả.
+   - **Vòng 3, 3 seed (≈6 run):** backbone + `lr` đã chọn, B2 NN và PV seed 42, 43, 44. So với B2 BERT cùng seed, cùng manifest bằng `compare_systems`, theo điều kiện mục 2. Chỉ đổi backbone khi đạt điều kiện **Giữ**; cho phép chọn riêng NN và PV.
+   - **Hết hạn GPU 13/12 mà chưa xong vòng 3 thì giữ BERT.** Hết quota thì nhờ Phát chạy giúp (báo trước để không trùng).
+   - Nếu đổi backbone, nhánh decision model (B2-dist, Decision, Hybrid) phải dùng cùng backbone để so với B2.
 2. **PREDICT với backbone mới:** chạy `PREDICT_kaggle.ipynb` trên model ZIP của backbone mới (NN và PV). Dự đoán lại dev phải khớp `predictions.tsv` đến 4 chữ số thập phân, giống tuần 5. Tokenizer mới (sentencepiece) có thể làm offset khác: so số dòng fallback lúc predict với lúc train, phải bằng nhau.
 3. **File nộp theo format trong `task_facts.md`:** ra lại file nộp NN/PV, chạy `validate_submission`. Format chưa xác nhận thì giữ format giả định và ghi rõ.
 4. **Notebook run cuối:** chuẩn bị bản copy B1 và B2 (NN, PV) chỉ chờ điền recipe: tham số đặt ở **một ô đầu notebook** (backbone, revision, `layer`, `lr`, seed), có guard môi trường như notebook envmatch. Chạy `SMOKE=True` cho cả 4 notebook để chắc không lỗi. Không chạy full trước khi khóa recipe.
 5. Góp phần "backbone + tokenization" vào `recipe_final.md` (mục 3.4 bước 3).
 
-**Dùng gì:** results của Phát (DeBERTa seed 42), `notebooks/PREDICT_kaggle.ipynb`, `handoff/week3_dat/followup/NN_B1_B2_seed42_envmatch_kaggle.ipynb` (guard môi trường), `compare_systems`, `task_facts.md`.
+**Dùng gì:** results RoBERTa PV 3 seed của Phát và `notebooks/PV_RoBERTa_B1_B2_seed4x_kaggle.ipynb` (copy, đổi backbone), `notebooks/PREDICT_kaggle.ipynb`, `handoff/week3_dat/followup/NN_B1_B2_seed42_envmatch_kaggle.ipynb` (guard môi trường), `compare_systems`, `task_facts.md`.
 
 **Hoàn thành khi:**
 
-- [ ] (Nếu đổi backbone) đủ 3 seed NN và PV cho backbone mới, link saved version, bảng so với BERT cùng seed có CI, kết luận theo mục 2
+- [ ] Vòng 1: bảng RoBERTa / DeBERTa / BERT seed 42 (NN, PV), fallback và truncation từng backbone, backbone nào đi tiếp
+- [ ] Vòng 2: bảng `lr` × task cho backbone thắng, `lr` đã chọn
+- [ ] Vòng 3: đủ 3 seed NN và PV, link saved version, bảng so với BERT cùng seed có CI, kết luận theo mục 2 (hoặc ghi "giữ BERT" nếu không kịp)
 - [ ] PREDICT với backbone chốt khớp `predictions.tsv` ≤ 1e-4 cả NN lẫn PV; số dòng fallback lúc predict bằng lúc train
 - [ ] File nộp NN/PV qua `validate_submission`, 0 ID thiếu
 - [ ] 4 notebook run cuối chạy `SMOKE=True` không lỗi, tham số nằm ở một ô; link saved version smoke ghi trong report
@@ -182,7 +191,7 @@ Ngày ghi: ... · bằng chứng (commit / tin nhắn): ...
 
 ## 4. Phần riêng của việc mình
 
-- Đạt: backbone 3 seed (nếu có); PREDICT khớp ≤1e-4 (độ lệch lớn nhất); fallback predict = train?; file nộp + `validate_submission`; link smoke 4 notebook run cuối.
+- Đạt: bảng vòng 1 (RoBERTa / DeBERTa / BERT), bảng `lr` vòng 2, backbone 3 seed; PREDICT khớp ≤1e-4 (độ lệch lớn nhất); fallback predict = train?; file nộp + `validate_submission`; link smoke 4 notebook run cuối.
 - Cương: log smoke chứng minh lớp 8; nếu có đề xuất lớp khác, ghi lý do nhưng không chạy.
 - Phát: fallback train/dev trước/sau; 10 dòng cứu được: số đúng/sai khi kiểm tay; kết quả trên slice dòng từng fallback.
 - Khang: tương quan dự đoán giữa các model; tổng duyệt lần 0 (thời gian, lỗi, người sửa); trạng thái `recipe_final.md`.
