@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-12-05",
+  "owner": "Phat",
+  "stage": "pilot",
+  "research_question": "Does DeBERTa-v3 B2 improve frozen-dev performance over BERT B2 when only the backbone and tokenizer family change?",
+  "tasks": ["nn", "pv"],
+  "model": "B2",
+  "training_seeds": [42],
+  "split_seed": 42,
+  "backbone": {
+    "candidate": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "reference": "bert-base-uncased"
+  },
+  "primary_metric": "mean valid-output dev Spearman",
+  "safety_metrics": ["per-output RMSE", "per-output MAE", "delta MAE", "fallback count", "truncation count"],
+  "checkpoint_rule": "highest mean valid-output dev Spearman; lower mean dev RMSE only when Spearman is undefined",
+  "fixed_factors": ["frozen manifest", "B2 head", "loss", "optimizer", "learning rate", "effective batch size", "epoch budget", "patience", "max length", "fallback policy"],
+  "allowed_change": ["backbone", "tokenizer implementation required by the backbone"],
+  "run_budget": {"smoke_runs": 2, "full_runs": 2, "extension_seed_runs": 0},
+  "execution_order": ["NN smoke", "PV smoke", "NN full", "PV full"],
+  "test_policy": "internal test remains disabled until the recipe is locked",
+  "decision_policy": "Report each task as better, worse, or inconclusive versus same-seed BERT B2; all one-seed conclusions are temporary. Seed 43 is allowed only after review and remaining quota.",
+  "split_compatibility": "Use only the current frozen bundle (505 NN dev, 236 PV dev); never pool with the older 504/231 handoff."
+}

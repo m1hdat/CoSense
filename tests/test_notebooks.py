@@ -44,6 +44,10 @@ def test_notebook_shared_code_matches_src():
         expected.update({name: found[name] for name in names})
     for path in sorted((ROOT / 'notebooks').glob('*.ipynb')):
         notebook = json.loads(path.read_text(encoding='utf-8'))
+        # Utility notebooks (for example offline artifact verification) do not
+        # embed the training pipeline and therefore have no shared-code contract.
+        if not notebook.get('metadata', {}).get('cosense', {}).get('standalone', False):
+            continue
         actual = {}
         for cell in notebook['cells']:
             if cell['cell_type'] == 'code':

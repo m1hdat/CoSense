@@ -8,6 +8,7 @@
 |---|---|
 | `notebooks/B1_kaggle.ipynb`, `B2_kaggle.ipynb` | Sửa code training trực tiếp, import lên Kaggle |
 | `notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb` | Pilot RoBERTa PV seed 42; gate toàn bộ preprocessing rồi chạy B1/B2 tuần tự |
+| `notebooks/{NN,PV}_DeBERTaV3_B2_seed42_kaggle.ipynb` | Pilot tuần 5 DeBERTa-v3 B2; mặc định smoke, gate chỉ train/dev |
 | `data/cosense-kaggle-data.zip` | Bundle English train + frozen manifests để đưa lên Kaggle |
 | `data/bundle/split_manifest_{nn,pv}.json` | Danh sách ID train/dev/internal-test cố định |
 | `data/trial/` | Trial English chỉ dùng kiểm tra parser/inference/submission, không train |
@@ -61,6 +62,26 @@ Default hiện tại: BERT-base-uncased pin revision `86b5e0934494bd15c9632b12f7
 Import `PV_RoBERTa_B1_B2_seed42_kaggle.ipynb`, gắn cùng frozen Dataset, bật GPU + Internet và dùng `Save & Run All`. Không sửa backbone revision, seed, split hoặc decision rule trong pilot. Notebook phải ghi `PREPROCESSING_GATE_PASS` trước khi train; gate kiểm tra đủ 1.557 rows, B2 fallback đúng 174/32/25 và không truncation. Sau đó notebook khởi tạo mới B1 rồi B2, xuất artifact với prefix `PV_RoBERTa_` và tạo `PV_RoBERTa_seed42_decision.json`.
 
 Không dùng notebook này cho seed 43/44 và không bật internal test. Chỉ mở nhánh multi-seed riêng khi decision của B2 là `better` hoặc `inconclusive`; nếu là `worse`, giữ artifact như negative result và dừng nhánh RoBERTa.
+
+### Pilot tuần 5 DeBERTa-v3 B2
+
+Chạy `NN_DeBERTaV3_B2_seed42_kaggle.ipynb` rồi `PV_DeBERTaV3_B2_seed42_kaggle.ipynb`. Gắn frozen Dataset hiện hành, bật GPU + Internet và giữ nguyên model revision/config. Notebook mặc định `SMOKE=True`; gate tokenize train/dev, yêu cầu fast tokenizer và constituent masks khác rỗng, đồng thời ghi fallback/truncation. Gate không đọc internal test.
+
+Chỉ sau khi cả hai smoke version PASS mới đổi đúng một dòng thành `SMOKE=False` và chạy full NN rồi PV. Artifact có prefix `NN_DeBERTaV3_` hoặc `PV_DeBERTaV3_`, không ghi đè BERT. So với BERT B2 chỉ khi cùng task, seed 42, frozen manifest, dev order và non-backbone config. Kết luận một seed luôn ghi “tạm thời”; không mở seed 43 nếu chưa review hai full run và GPU quota.
+
+Sau khi tải hai complete ZIP và hai results ZIP, chạy verifier offline bằng Python environment có PyTorch/Transformers:
+
+```powershell
+python scripts/week5/phat/verify_deberta_complete.py `
+  --nn-zip "$HOME/Downloads/NN_DeBERTaV3_B2_seed42_full_complete.zip" `
+  --pv-zip "$HOME/Downloads/PV_DeBERTaV3_B2_seed42_full_complete.zip" `
+  --nn-results results/deberta_seed42/input/NN_DeBERTaV3_B2_seed42_full_results.zip `
+  --pv-results results/deberta_seed42/input/PV_DeBERTaV3_B2_seed42_full_results.zip `
+  --work-dir results/deberta_seed42/model `
+  --output results/deberta_seed42/analysis/DEBERTA_COMPLETE_SMOKE_TEST.json
+```
+
+Verifier kiểm đúng 23 members và CRC toàn ZIP, đối chiếu embedded results bundle, chỉ giải nén best checkpoint/tokenizer/config, strict-load state dict và chạy một CPU forward pass hữu hạn. `resume.pt` được kiểm CRC nhưng không được giải nén hoặc thực thi resume trong bước này.
 
 ## 3. Chạy xong phải giữ gì?
 
