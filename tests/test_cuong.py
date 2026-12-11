@@ -42,7 +42,9 @@ def test_generated_bias_preserves_baseline_recipe(tmp_path, monkeypatch, variant
                        if c['cell_type'] == 'code' and 'CONFIG = dict(' in ''.join(c['source']))
     monkeypatch.delenv('OUTPUT_ROOT', raising=False)
     # Execute configuration in /tmp, emulating Kaggle without CUDA or downloads.
-    config_cell = config_cell.replace('/kaggle/working', str(tmp_path))
+    # Keep the injected literal executable on Windows, where ``str(tmp_path)``
+    # contains backslashes such as ``\U`` that Python treats as escapes.
+    config_cell = config_cell.replace('/kaggle/working', tmp_path.as_posix())
     import os
     ns = dict(Path=Path, os=os)
     exec(config_cell, ns)

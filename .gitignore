@@ -4,11 +4,14 @@
 /reports/*
 !/reports/week3/
 !/reports/week4/
+!/reports/week5/
 /reports/week3/*
 !/reports/week3/*.md
 /reports/week4/*
 !/reports/week4/*.md
 !/reports/week4/.gitkeep
+/reports/week5/*
+!/reports/week5/*.md
 /results/
 /checkpoints/
 /.runtime/
@@ -21,6 +24,8 @@ __pycache__/
 .cache/
 *.egg-info/
 .pytest_cache/
+/output/
+/tmp/
 
 /archive/
 

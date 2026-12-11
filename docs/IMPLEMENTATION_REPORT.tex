@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.10.0}
+\rhead{Implementation Report v0.12.3}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.10.0 --- Cập nhật lần cuối: 25/11/2026}
+\date{Phiên bản 0.12.2 --- Cập nhật lần cuối: 07/12/2026}
 
 \begin{document}
 \maketitle
@@ -58,7 +58,7 @@
 
 Repository hiện có frozen target-disjoint splits cho English noun compounds (NN) và particle verbs (PV), Kaggle data bundle có thể tái tạo, notebook độc lập cho B1/B2, validation cho submission ZIP và đủ bốn pilot full seed 42: NN/PV $\times$ B1/B2. Trên dev NN gồm 505 instances, B2 cải thiện Spearman so với B1 ở cả ModAvg và HeadAvg; B2 giảm RMSE cho ModAvg nhưng tăng nhẹ RMSE cho HeadAvg, đồng thời delta MAE xấu hơn ở cả hai output. Trên dev PV gồm 236 instances, B2 cải thiện đồng thời Spearman, RMSE, delta MAE và có variance correlation dương so với B1. Đây vẫn là bằng chứng một seed; chưa chứng minh lợi ích ổn định qua training seeds.
 
-Checkpoint load/inference của artifact NN và PV training smoke test đã PASS cho cả B1 và B2 trong WSL/Linux CPU bằng PyTorch 2.15.0. Hai saved PV versions trên Kaggle đều chạy thành công; results ZIP đã được tải, đối chiếu cùng manifest/236 dev IDs và dùng cho paired error analysis 20 dòng. B2 cải thiện MAE trên 204 non-fallback rows nhưng xấu hơn B1 trên cả ambiguous và missing slices; đây là bằng chứng exploratory của một seed, không phải kết luận recipe. Remote \code{main} đã có handoff 12 run seed 42/43/44 trên split cũ 504 NN dev và 231 PV dev; báo cáo này dùng frozen bundle hiện hành 505/236, nên không gộp các số đó vào cùng thống kê. Ba PV RoBERTa runs seeds 42/43/44 đã hoàn tất trên Kaggle và sáu results ZIP B1/B2 đã được kiểm tra cùng frozen manifest, cùng 236 dev IDs, cùng non-seed config. Qua ba seed, B2 đạt Spearman $0.6481\pm0.0265$ so với B1 $0.2584\pm0.0291$, đồng thời giảm RMSE, delta MAE và prediction MAE ở cả ba paired runs. Internal test vẫn khóa; đây là kết quả frozen dev với ba seed, không phải official-test evidence. Full suite trong Linux venv đạt 18 passed, 2 skipped; hai skip là notebook-output tests cần PyTorch, không phải lỗi Streamlit/PyArrow. Final inference và official scorer parity chưa hoàn tất.
+Checkpoint load/inference của artifact NN và PV training smoke test đã PASS cho cả B1 và B2 trong WSL/Linux CPU bằng PyTorch 2.15.0. Hai saved PV versions trên Kaggle đều chạy thành công; results ZIP đã được tải, đối chiếu cùng manifest/236 dev IDs và dùng cho paired error analysis 20 dòng. B2 cải thiện MAE trên 204 non-fallback rows nhưng xấu hơn B1 trên cả ambiguous và missing slices; đây là bằng chứng exploratory của một seed, không phải kết luận recipe. Remote \code{main} đã có handoff 12 run seed 42/43/44 trên split cũ 504 NN dev và 231 PV dev; báo cáo này dùng frozen bundle hiện hành 505/236, nên không gộp các số đó vào cùng thống kê. Ba PV RoBERTa runs seeds 42/43/44 đã hoàn tất trên Kaggle và sáu results ZIP B1/B2 đã được kiểm tra cùng frozen manifest, cùng 236 dev IDs, cùng non-seed config. Qua ba seed, B2 đạt Spearman $0.6481\pm0.0265$ so với B1 $0.2584\pm0.0291$, đồng thời giảm RMSE, delta MAE và prediction MAE ở cả ba paired runs. Internal test vẫn khóa; đây là kết quả frozen dev với ba seed, không phải official-test evidence. Tuần 5 đã hoàn tất và hậu kiểm hai full run DeBERTa-v3 B2 seed 42. Results ZIP qua CRC/layout, có cùng manifest/dev order và non-backbone config với BERT B2; metric được tái tính độc lập từ predictions. Theo decision rule, cả NN ModAvg, NN HeadAvg và PV Avg đều là \code{better} vì Spearman tăng và RMSE giảm. Hai complete ZIP cũng qua full CRC/layout, embedded results parity; best checkpoint NN/PV strict-load bằng PyTorch CPU và forward pass hữu hạn. Delta MAE ModAvg xấu hơn nhẹ; kết luận chỉ tạm thời cho một seed. Full suite trước GPU run đạt 32 passed, 3 skipped; các targeted tests đều PASS. Final inference và official scorer parity chưa hoàn tất.
 
 \section{Mục đích và phạm vi}
 
@@ -454,6 +454,35 @@ Paired gain trung bình của B2 là $+0.3897\pm0.0474$ Spearman; RMSE giảm $0
 
 Kết quả multi-seed làm bằng chứng cho lợi ích của contextual B2 trên frozen dev mạnh hơn kết luận một seed, nhưng ba seed vẫn là mẫu nhỏ. Model ZIP RoBERTa chưa được strict-load offline, không có official-test result và không dùng internal test để chọn seed hoặc recipe.
 
+\subsection{Pilot tuần 5: DeBERTa-v3 B2}
+
+Pilot mới dùng B2 cho NN và PV với training seed 42 và frozen split seed 42. Chỉ backbone và tokenizer bắt buộc theo backbone được thay; head, loss, optimizer, learning rate, effective batch size, epoch budget, patience, max length, fallback policy và checkpoint rule giữ nguyên so với BERT B2. Hai notebook standalone mặc định \code{SMOKE=True}; sau khi smoke PASS mới chuyển sang full run. Internal test luôn tắt trong recipe selection.
+
+Preprocessing gate chỉ tokenize partitions train/dev, yêu cầu fast tokenizer, đủ ID và constituent masks khác rỗng; fallback/truncation được ghi lại, không ép bằng số của BERT. Run order đã khóa là NN smoke, PV smoke, NN full, PV full. Metric chính là mean valid-output dev Spearman; RMSE, MAE, delta MAE và preprocessing coverage là safety metrics. Kết luận một seed phải ghi tạm thời và báo riêng NN/PV. NN/PV Version~\#2 fail do encoder FP16 và head FP32 khác dtype. Version~\#3 vượt preprocessing và dtype guard nhưng dev predictions không hữu hạn sau optimizer step. Builder hiện ép encoder master weights FP32, giữ AMP cho forward và fail-fast khi prediction không hữu hạn.
+
+Hai Version~\#4 đã hoàn tất smoke trên GPU T4 x2. NN có wall-clock 2 phút 36 giây, best epoch 1, training invocation 7.73 giây, mean dev Spearman 0.282542 và mean checkpoint RMSE 3.774047 trên 16 rows; ModAvg đạt Spearman 0.402359/RMSE 3.915894, HeadAvg đạt 0.162725/3.632200. PV có wall-clock 2 phút 10 giây, best epoch 1, training invocation 6.13 giây, dev Spearman $-0.200446$ và RMSE 0.848507 trên 16 rows. Mỗi complete ZIP được giao diện Kaggle làm tròn khoảng 2.94 GB; results ZIP NN/PV khoảng 22 KB và 12.6 KB. Cả hai ghi checkpoint, dev export và trạng thái complete. Smoke gate PASS chỉ xác nhận pipeline; exact ZIP bytes, CRC/manifest và strict-load chưa được hậu kiểm sau tải về.
+
+Hai full run sau đó đều hoàn tất. NN Version~\#10 có wall-clock 11 phút 43 giây, training elapsed 558.39 giây và chọn best epoch 3. PV Version~\#5 có wall-clock 5 phút 17 giây, training elapsed 199.11 giây và chọn best epoch 2. Hai results ZIP đã tải có đúng tám members, qua CRC test, cùng split manifest theo byte với BERT B2, cùng dev ID order 505/236, không duplicate, không load internal test và cùng non-backbone config. Spearman/RMSE/MAE tái tính từ predictions khớp metrics JSON.
+
+\begin{table}[htbp]
+\centering
+\caption{DeBERTa-v3 B2 so với BERT B2 tại best checkpoint, seed 42}
+\small
+\begin{tabularx}{\textwidth}{@{}lrrrrrrl@{}}
+\toprule
+Output & BERT $\rho$ & DeBERTa $\rho$ & $\Delta\rho$ & BERT RMSE & DeBERTa RMSE & RMSE giảm & Nhãn \\
+\midrule
+NN ModAvg & 0.535258 & 0.594994 & +0.059736 & 0.836082 & 0.723600 & 0.112481 & better \\
+NN HeadAvg & 0.491610 & 0.627211 & +0.135601 & 0.797171 & 0.737214 & 0.059956 & better \\
+PV Avg & 0.534020 & 0.730476 & +0.196456 & 0.938626 & 0.794065 & 0.144561 & better \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Decision rule gán \code{better} khi Spearman tăng và RMSE không xấu đi, nên cả ba output đều đạt nhãn này. Delta MAE của ModAvg xấu hơn 0.010320, HeadAvg tốt hơn 0.001501 và PV tốt hơn 0.118349; không được mô tả candidate cải thiện trên mọi metric. Không có row bị truncate; fallback train/dev là 62/21 cho NN và 174/32 cho PV. Complete ZIP của mỗi run khoảng 2.94 GB theo giao diện Kaggle nhưng chưa tải để strict-load checkpoint offline.
+
+Hai complete ZIP sau đó được tải và hậu kiểm. NN có 2,943,899,971 bytes, PV có 2,943,630,913 bytes; mỗi archive có đúng 23 members, full CRC PASS và embedded results bundle khớp bản results ZIP đã phân tích. Verifier chỉ giải nén best checkpoint, tokenizer/config, metadata và manifest, không nhân bản resume checkpoint lớn. Trên PyTorch 2.15.0+cpu và Transformers 5.22.2, NN strict-load state dict ở epoch index 2 và sinh hai prediction hữu hạn; PV strict-load epoch index 1 và sinh một prediction hữu hạn. Epoch khớp metadata và training epoch 3/2. Resume checkpoint đã qua CRC nhưng chưa được dùng để khôi phục optimizer/scheduler/RNG.
+
 \section{Khả năng tái lập và kiểm tra artifact}
 
 Data bundle, frozen manifests, split seed, training seed, model/task identity, config, package versions và resolved model/tokenizer revision được notebook ghi vào machine-readable metadata. Báo cáo không sao chép giá trị định danh mật mã; chúng nằm trong manifest để đối chiếu tự động. Notebook seed các nguồn ngẫu nhiên chính và có resume checkpoint ở epoch boundary, nhưng không bảo đảm bitwise equivalence giữa thiết bị hoặc phiên bản thư viện.
@@ -522,6 +551,12 @@ File & Vai trò thay đổi \\
 \code{scripts/aggregate_pv_roberta_multiseed.py} & Xác minh sáu results ZIP, frozen identity/config/dev order và tổng hợp mean, sample SD cùng paired gain. \\
 \code{tests/test_roberta_multiseed.py} & Synthetic regression tests cho phép tổng hợp và từ chối prediction order sai. \\
 \code{reports/week4/Phat.md} & Cập nhật kết quả RoBERTa ba seed, runtime, giới hạn và hướng G2. \\
+\code{notebooks/NN_DeBERTaV3_B2_seed42_kaggle.ipynb} & Pilot tuần 5 NN DeBERTa-v3 B2 seed 42; mặc định smoke và khóa internal test. \\
+\code{notebooks/PV_DeBERTaV3_B2_seed42_kaggle.ipynb} & Pilot tuần 5 PV DeBERTa-v3 B2 seed 42 với cùng contract. \\
+\code{scripts/week5/phat/build_deberta_notebooks.py} & Tái sinh hai notebook từ helper B2 standalone hiện hành. \\
+\code{scripts/week5/phat/deberta_plan_lock.json} & Khóa câu hỏi, metric, run budget, fixed factors và decision policy trước GPU run. \\
+\code{tests/test_week5_phat.py} & Kiểm tra identity, revision pin, smoke default, preprocessing gate và internal-test lock. \\
+\code{reports/week5/Phat.md} & Báo cáo một trang về thiết kế, bằng chứng local và giới hạn trước Kaggle. \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -530,11 +565,11 @@ File & Vai trò thay đổi \\
 
 \small
 \begin{longtable}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}p{0.16\textwidth}@{}}
-\caption{Trạng thái validation cập nhật ngày 25/11/2026}\\
+\caption{Trạng thái validation cập nhật ngày 11/12/2026}\\
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Core pytest & Toàn bộ suite đạt 18 passed, 2 skipped trong Linux venv ngày 25/11; hai skip do không cài PyTorch & \statusok \\
+Core pytest & Toàn bộ suite đạt 37 passed trong Windows venv với UTF-8 ngày 11/12; test fixture tuần 3 đã được sửa để dùng đường dẫn POSIX & \statusok \\
 Python compile & \code{python -m compileall -q src scripts tests} & \statusok \\
 Whitespace/diff & \code{git diff --check} không báo lỗi & \statusok \\
 Kaggle ZIP & Đúng 6 root members; split summary được xác minh lại & \statusok \\
@@ -553,16 +588,19 @@ Streamlit tests & Import và test logic PASS trong Linux venv với Linux PyArro
 RoBERTa seed 42 & Version~\#3 thành công trong 8 phút 20 giây; decision JSON hiện diện, paired classification \code{inconclusive} và \code{seed_43_44_allowed=true} & \statusok \\
 RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP qua ba seed đã tải và kiểm tra & \statusok \\
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
-LaTeX build & v0.10.0 compile hai lần bằng LuaLaTeX trên WSL; log cuối được kiểm tra overflow, underfull và missing glyph & \statusok \\
+DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
+DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
+LaTeX build & v0.12.3 compile hai lần bằng LuaLaTeX; log cuối được kiểm tra overflow và missing glyph & \statusok \\
 \bottomrule
 \end{longtable}
 \normalsize
 
-Hai tests bị skip thuộc \code{test_notebook_outputs.py} vì Linux venv nhẹ không cài PyTorch. Các test Streamlit/PyArrow đã chạy qua trong WSL; Windows Application Control vẫn có thể chặn Python native DLL ở Windows venv nhưng không còn là blocker cho validation Linux hiện tại.
+Toàn bộ 37 tests đã chạy qua trong Windows venv với UTF-8; không còn skip hoặc failure trong suite hiện hành. Windows Application Control có thể vẫn ảnh hưởng lệnh native chạy ngoài venv nhưng không còn là blocker cho validation repository.
 
 \section{Trạng thái hiện tại và bước tiếp theo}
 
 \begin{enumerate}
+  \item Results và complete ZIP DeBERTa-v3 đã hậu kiểm; best checkpoints strict-load PASS. Review ngân sách trước khi mở seeds 43/44 và giữ kết luận một seed là tạm thời. Chỉ thử resume khi cần xác minh khôi phục training state.
   \item Tải hai PV model ZIP về workspace riêng tư, strict-load checkpoint và chạy một forward pass offline như quy trình NN; results ZIP và paired identity đã được xác minh.
   \item Thực hiện H1 và H2 theo thứ tự trên bản copy notebook, chạy preprocessing gate trước GPU. Không sửa \code{align}, gold hoặc \code{IRREGULAR}; không gộp nhiều thay đổi trong một run.
   \item Nếu cần xác minh checkpoint, tải model ZIP RoBERTa về workspace riêng tư, strict-load từng B1/B2 và chạy forward pass offline; không commit model ZIP.
@@ -826,6 +864,104 @@ Hai tests bị skip thuộc \code{test_notebook_outputs.py} vì Linux venv nhẹ
 \textbf{Known limitations.} Chỉ có ba training seed nên sample SD còn bất định. Model ZIP RoBERTa chưa strict-load offline; chưa có official-test result hoặc official scorer parity. Hai notebook-output tests bị skip vì Linux venv nhẹ không cài PyTorch; Streamlit/PyArrow đã được xác minh trong WSL.
 
 \textbf{Next action.} Thực hiện H1 rồi H2 qua preprocessing gate; chỉ khóa recipe sau đánh giá dev đã định trước. Giữ internal test đóng, dùng trial chỉ cho inference/scorer/submission-format rehearsal và không train trên trial.
+
+\subsection*{2026-12-05 --- v0.11.0 --- Khóa pilot DeBERTa-v3 B2 tuần 5}
+
+\textbf{Scope.} Khóa trước thiết kế pilot NN/PV DeBERTa-v3 B2 seed 42, tạo notebook mặc định smoke và preprocessing gate train/dev. Chỉ backbone/tokenizer được thay; internal test tiếp tục đóng.
+
+\textbf{Files.} Thêm hai notebook DeBERTa-v3, builder và plan lock dưới \code{scripts/week5/phat/}, regression tests, report/handoff tuần 5; cập nhật run guide, shared-notebook test scope và báo cáo này. Tái sinh ba notebook RoBERTa để đồng bộ hàm metric với source hiện hành.
+
+\textbf{Evidence.} Hai contract tests mới PASS; full Linux suite đạt 32 passed, 3 skipped. Các code cell parse được, notebook identity/config/gate được kiểm tra tự động và shared-code contract chỉ áp dụng cho notebook training standalone.
+
+\textbf{Artifact.} Hai notebook source và plan lock được lưu trong Git; chưa có model/results ZIP DeBERTa vì chưa chạy Kaggle.
+
+\textbf{Known limitations.} Chưa có preprocessing evidence thực tế, runtime, best epoch hoặc dev metric DeBERTa. Một seed sẽ không đủ kết luận độ ổn định; không được gộp frozen dev 505/236 với handoff cũ 504/231.
+
+\textbf{Next action.} Chạy NN smoke rồi PV smoke; nếu cả hai PASS, chạy full NN/PV và so với BERT B2 cùng task/seed/split/non-backbone config. Không mở seed 43 hoặc internal test trước review.
+
+\subsection*{2026-12-05 --- v0.11.1 --- Sửa mixed precision và khởi động lại smoke}
+
+\textbf{Scope.} Audit bốn failed smoke runs NN/PV, sửa hai failure modes liên tiếp và khởi động Version~\#4 cho cả hai task. Không đổi data, split, head, loss, optimizer, budget hoặc decision rule.
+
+\textbf{Files.} Cập nhật builder, hai notebook DeBERTa-v3, targeted contract tests, report/handoff tuần 5 và báo cáo này.
+
+\textbf{Evidence.} Version~\#2 fail vì pooled FP16 đi vào head FP32. Version~\#3 vượt dtype guard và preprocessing gate nhưng prediction sau optimizer step không hữu hạn. Bản sửa ép encoder master weights FP32, đồng bộ pooled dtype với head và fail-fast prediction không hữu hạn. Sáu targeted tests PASS. Full-suite rerun Windows không được tính PASS: hai parametrized tests tuần 3 fail vì \code{prepare\_experiment.py} đọc notebook UTF-8 bằng code page CP1252; lượt chạy dài sau đó được dừng. NN/PV Version~\#4 đã bắt đầu chạy với GPU T4 x2.
+
+\textbf{Artifact.} Hai notebook source v0.11.1 được lưu trong Git. Chưa có verified DeBERTa model/results ZIP vì Version~\#4 chưa hậu kiểm.
+
+\textbf{Known limitations.} Chưa biết Version~\#4 hoàn tất hay fail; chưa có runtime, best epoch, metric hoặc artifact verification. Không thể kết luận candidate tốt hơn BERT từ smoke run.
+
+\textbf{Next action.} Kiểm tra hai Version~\#4. Chỉ khi cả hai smoke PASS mới tạo full versions; chạy lại full test suite trong Linux venv và giữ internal test đóng.
+
+\subsection*{2026-12-06 --- v0.11.2 --- Hai DeBERTa-v3 smoke PASS}
+
+\textbf{Scope.} Ghi nhận completion của NN/PV Version~\#4 và mở gate vận hành cho hai full run seed 42 theo plan đã khóa. Không thay đổi recipe hoặc decision rule.
+
+\textbf{Files.} Cập nhật report/handoff tuần 5 và báo cáo này; không thay đổi notebook source, data, split, model config hoặc tests.
+
+\textbf{Evidence.} NN hoàn tất trong 2 phút 36 giây, best epoch 1, mean Spearman 0.282542 và mean RMSE 3.774047 trên 16 dev rows. PV hoàn tất trong 2 phút 10 giây, best epoch 1, Spearman $-0.200446$ và RMSE 0.848507 trên 16 dev rows. Cả hai ghi checkpoint, dev export và trạng thái complete; lỗi dtype/non-finite không tái xuất hiện.
+
+\textbf{Artifact.} Giao diện Kaggle báo mỗi complete ZIP khoảng 2.94 GB; NN/PV results ZIP khoảng 22 KB/12.6 KB. Đây là số làm tròn; exact bytes, CRC, manifest contents và offline strict-load chưa được kiểm tra.
+
+\textbf{Known limitations.} Smoke chỉ dùng 16 train và 16 dev rows, nên metric không đại diện full dev và không được so trực tiếp với BERT full run. Full NN/PV chưa chạy; internal test tiếp tục đóng.
+
+\textbf{Next action.} Chạy full NN rồi full PV seed 42 với \code{SMOKE=False}; tải artifact, hậu kiểm identity/CRC/checkpoint và áp dụng decision rule đã khóa. Không mở seed 43/44 hoặc internal test.
+
+\subsection*{2026-12-06 --- v0.12.0 --- Hoàn tất full DeBERTa-v3 B2 seed 42}
+
+\textbf{Scope.} Ghi nhận hai full run NN/PV theo plan đã khóa; không thay đổi recipe, frozen split, seed hoặc decision rule.
+
+\textbf{Files.} Cập nhật report/handoff tuần 5 và báo cáo này; không thay đổi notebook source, data, model config hoặc tests.
+
+\textbf{Evidence.} NN Version~\#10 hoàn tất trong 11 phút 43 giây, training elapsed 558.39 giây và chọn best epoch 3. Epoch cuối 5 đạt mean Spearman 0.601915/RMSE 0.747814 trên 505 rows. PV Version~\#5 hoàn tất trong 5 phút 17 giây, training elapsed 199.11 giây và chọn best epoch 2. Epoch cuối 4 đạt Spearman 0.714693/RMSE 0.835620 trên 236 rows. Cả hai dừng sớm với patience 2 và có trạng thái complete.
+
+\textbf{Artifact.} Giao diện Kaggle báo mỗi complete ZIP khoảng 2.94 GB; NN/PV results ZIP khoảng 156.48 KB/61.9 KB. Đây là số làm tròn, chưa phải exact byte count.
+
+\textbf{Known limitations.} Log được cung cấp chứa metric epoch cuối, không phải metric best checkpoint. Results/complete ZIP chưa tải nên chưa kiểm CRC, manifest/config/dev order hoặc strict-load. Một seed không đo được training-seed variability; internal test tiếp tục đóng.
+
+\textbf{Next action.} Tải hai results ZIP, xác minh identity và đọc metric best checkpoint trước khi áp dụng decision rule với BERT B2. Sau hậu kiểm mới review việc mở seed bổ sung; không mở internal test.
+
+\subsection*{2026-12-06 --- v0.12.1 --- Hậu kiểm results ZIP DeBERTa-v3}
+
+\textbf{Scope.} Hậu kiểm hai full results ZIP, tái tính metric và áp dụng decision rule đã khóa với BERT B2 cùng seed/split/config.
+
+\textbf{Files.} Cập nhật report/handoff tuần 5 và báo cáo này; lưu bản sao ZIP cùng machine-readable audit dưới \code{results/deberta\_seed42/}. Không thay đổi model, data, split hoặc recipe.
+
+\textbf{Evidence.} Hai ZIP qua CRC và có đúng tám members. Candidate và baseline có manifest giống nhau theo byte, cùng dev order 505/236, không duplicate, không load internal test và non-backbone config giống nhau. Spearman/RMSE/MAE tái tính từ predictions khớp metrics JSON. ModAvg, HeadAvg và PV Avg đều có Spearman tăng và RMSE giảm, nên cùng nhận nhãn \code{better}.
+
+\textbf{Artifact.} NN results ZIP có 156,479 bytes; PV results ZIP có 61,900 bytes. Audit JSON ghi provenance, archive checks, identity, recomputation và paired gains. Complete ZIP khoảng 2.94 GB mỗi run chưa tải.
+
+\textbf{Known limitations.} Chỉ có training seed 42; chưa có interval theo seed hoặc independent confirmation. Delta MAE ModAvg xấu hơn 0.010320. Chưa strict-load checkpoint, chưa official-test inference và internal test tiếp tục đóng.
+
+\textbf{Next action.} Review ngân sách và quyết định có mở seeds 43/44 hay không; nếu mở phải giữ config và báo mọi run. Tải complete ZIP để strict-load khi cần, không dùng internal test để chọn recipe.
+
+\subsection*{2026-12-07 --- v0.12.2 --- Strict-load complete ZIP DeBERTa-v3}
+
+\textbf{Scope.} Hậu kiểm hai complete ZIP và xác minh best checkpoints có thể nạp offline, không chạy lại training hoặc mở internal test.
+
+\textbf{Files.} Thêm \code{scripts/week5/phat/verify\_deberta\_complete.py}; cập nhật run guide, regression test, report/handoff tuần 5 và báo cáo này. Model files giải nén và audit JSON nằm dưới \code{results/deberta\_seed42/} và không đưa vào Git.
+
+\textbf{Evidence.} Mỗi ZIP có đúng 23 members, full CRC PASS và embedded results bundle khớp bản results ZIP đã hậu kiểm. NN/PV state dict strict-load trên CPU, epoch index 2/1 khớp metadata và forward pass sinh prediction hữu hạn. Targeted tests đạt 3 passed.
+
+\textbf{Artifact.} NN complete ZIP có 2,943,899,971 bytes; PV có 2,943,630,913 bytes. Audit machine-readable lưu runtime, archive checks, checkpoint epoch và prediction smoke-test. Không ghi định danh mật mã vào báo cáo.
+
+\textbf{Known limitations.} Resume checkpoint chỉ được kiểm CRC, chưa thử khôi phục optimizer/scheduler/RNG. Chưa có multi-seed DeBERTa, official-test inference hoặc independent confirmation; internal test tiếp tục đóng.
+
+\textbf{Next action.} Review ngân sách và quyết định có chạy seeds 43/44 hay không. Nếu mở phải giữ nguyên config, báo mọi run và không dùng internal test để chọn recipe.
+
+\subsection*{2026-12-11 --- v0.12.3 --- Full-suite portability gate}
+
+\textbf{Scope.} Chạy lại toàn bộ test suite sau khi hậu kiểm artifact tuần 5 và loại lỗi chỉ xuất hiện khi fixture notebook chạy trên Windows.
+
+\textbf{Files.} Sửa \code{tests/test\_cuong.py} để thay đường dẫn Kaggle bằng dạng POSIX khi thực thi code cell; cập nhật report/handoff tuần 5, Git ignore và báo cáo này.
+
+\textbf{Evidence.} \code{python -m pytest -q} đạt 37 passed trong 82,42 giây với UTF-8. \code{git diff --check} không có whitespace error; cảnh báo line-ending notebook không phải lỗi nội dung.
+
+\textbf{Artifact.} Không tạo model hoặc results mới. Output tạm và thư mục build PDF được giữ ngoài Git.
+
+\textbf{Known limitations.} DeBERTa-v3 mới có một training seed; chưa có CI đa seed, official-test inference hoặc resume rehearsal. Internal test tiếp tục đóng.
+
+\textbf{Next action.} Nhờ một thành viên review thay đổi và ghi link saved version PV bất biến trước khi commit/push phần tuần 5.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
