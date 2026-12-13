@@ -1,0 +1,83 @@
+{
+  "prepared_on": "2026-12-13",
+  "branch": "mdat/week6",
+  "tests": {
+    "full_suite_passed": 45,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "streamlit not installed; web test module skipped",
+    "new_contract_tests_passed": 10
+  },
+  "week6": {
+    "status": "PARTIAL",
+    "smoke_runs_verified": 3,
+    "received_full_runs": 0,
+    "reusable_existing_bert_full_runs": 4,
+    "remaining_roberta_nn_full_seeds": [
+      42,
+      43,
+      44
+    ],
+    "saved_version_urls_missing": true,
+    "user_selected_dev_rows": {
+      "nn": 504,
+      "pv": 231
+    },
+    "team_plan_dev_rows": {
+      "nn": 505,
+      "pv": 236
+    },
+    "team_plan_satisfied": false,
+    "source_notebooks_default_smoke": false,
+    "week5_pr_created": false,
+    "week5_pr_error": "GitHub connector 403 Resource not accessible by integration"
+  },
+  "week7": {
+    "status": "PREPARATION_ONLY",
+    "final_recipe_verified_merged": false,
+    "gpu_runs_executed": 0,
+    "templates": 4,
+    "predict_notebooks": 1,
+    "final_full_runs_required": 12,
+    "default_smoke": true,
+    "full_requires_recorded_locked_recipe": true,
+    "github_approval_automatically_verified": false,
+    "actual_dev_replay_executed": false
+  },
+  "checkpoint_inference_executed_this_task": false,
+  "native_tex_available": false,
+  "pdf_built": false,
+  "packages": [
+    {
+      "name": "week6_dat_full_ready_20261213.zip",
+      "version": "week6-20261213",
+      "bytes": 74639,
+      "sha256": "9988a97892b8e61af5cef22efac31081f92bb6984e87ac7a2f3d61138988193d",
+      "crc_ok": true,
+      "notebook_count": 3,
+      "members": [
+        "01_BERT_B2_NN_week6.ipynb",
+        "02_BERT_B2_PV_week6.ipynb",
+        "03_RoBERTa_B2_NN_week6.ipynb",
+        "README.md"
+      ]
+    },
+    {
+      "name": "week7_dat_preparation_20261213.zip",
+      "version": "week7-20261213",
+      "bytes": 115079,
+      "sha256": "9175ea20a7fd3f654326a589689b096f671e6be6f70cd962c286848010dd9380",
+      "crc_ok": true,
+      "notebook_count": 5,
+      "members": [
+        "01_NN_B1_FINAL_week7.ipynb",
+        "02_NN_B2_FINAL_week7.ipynb",
+        "03_PV_B1_FINAL_week7.ipynb",
+        "04_PV_B2_FINAL_week7.ipynb",
+        "05_PREDICT_REPLAY_week7.ipynb",
+        "README.md",
+        "recipe_final.template.json"
+      ]
+    }
+  ]
+}
