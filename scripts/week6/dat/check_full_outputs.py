@@ -21,6 +21,14 @@ RUNS = [
     dict(tag='NN_RoBERTa_B2_seed42', task='nn', seed=42, backbone='FacebookAI/roberta-base',
          complete_bytes=1991058909, complete_sha='c7b531303865b5bbdaacd01bc468d7a66958bd85300939b8b7828a5312909c16',
          results_bytes=158115, results_sha='f2f90eec7802884d12a2191b46d6b71b167a424d20f3586f6f0608a7e326d98d'),
+    dict(tag='NN_RoBERTa_B2_seed43', task='nn', seed=43, backbone='FacebookAI/roberta-base',
+         complete_bytes=1991058460, complete_sha='533ce78c97a79050649eb74c14359542a1e72f01bd466c948a9d996d9c723287',
+         results_bytes=158003, results_sha='5cbf36bad0299e4685893621ea6b4bc54661faad0882228de02e82247d8cd2a6',
+         digest_origin='locally_fingerprinted_before_audit'),
+    dict(tag='NN_RoBERTa_B2_seed44', task='nn', seed=44, backbone='FacebookAI/roberta-base',
+         complete_bytes=1991058479, complete_sha='085f41e155137d5f25aee50a9724c9faae949ce798847785a5ed07be5702679f',
+         results_bytes=158004, results_sha='5cd5cb5fbe5d202d40ac5c02b4688cf9fb2028f577f8aaa15a32c04a2c0819be',
+         digest_origin='locally_fingerprinted_before_audit'),
 ]
 
 
@@ -42,6 +50,11 @@ def main():
     for run in RUNS:
         print('Checking FULL:', run['tag'], flush=True)
         result = audit(run, args.downloads, args.reference_root, smoke=False)
+        result['digest_origin'] = run.get('digest_origin', 'user_supplied_manifest')
+        result['archive_fingerprints_match'] = True
+        if run.get('digest_origin') == 'locally_fingerprinted_before_audit':
+            # No ARTIFACTS manifest was supplied for these two uploads; do not imply one was.
+            result['user_sizes_hashes_match'] = None
         if run['backbone'] == 'bert-base-uncased':
             with zipfile.ZipFile(args.downloads / f"{run['tag']}_full_results.zip") as archive:
                 current = pd.read_csv(io.BytesIO(archive.read('predictions.tsv')), sep='\t', dtype={'context_id': str})
@@ -64,10 +77,12 @@ def main():
     old_path = Path(__file__).with_name('EXISTING_FULL_VERIFICATION.json')
     existing = json.loads(old_path.read_text(encoding='utf-8'))
     coverage = summarize_coverage(results, existing['runs'])
-    evidence = dict(verified_on='2026-12-14', status='PARTIAL_FIVE_OF_SEVEN_ON_USER_SELECTED_SPLIT',
+    evidence = dict(verified_on='2026-12-14', status=('COMPLETE_SEVEN_FULL_RUNS_ON_USER_SELECTED_SPLIT' if not coverage['remaining'] else 'PARTIAL'),
                     user_selected_dataset='minhdat27/cosense-data', dev_rows=dict(nn=504, pv=231),
                     team_plan_505_236_satisfied=False, saved_version_urls_missing=True,
-                    new_full_archives_verified=3, coverage=coverage,
+                    evidence_handoff='user_confirmed_uploaded_to_drive', drive_independently_verified=False,
+                    additional_kaggle_urls_required_by_user=False,
+                    new_full_archives_verified=len(results), coverage=coverage,
                     reusable_evidence_file=old_path.name,
                     reusable_evidence_sha256=hashlib.sha256(old_path.read_bytes()).hexdigest(),
                     checkpoint_inference_executed=False, test_loaded=False, runs=results)

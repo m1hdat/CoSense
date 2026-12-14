@@ -40,11 +40,13 @@ def package(week, name, expected_notebooks, extra):
 if __name__ == '__main__':
     evidence = dict(
         prepared_on='2026-12-14', branch='mdat/week6',
-        tests=dict(full_suite_passed=47, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
-                   new_contract_tests_passed=12),
-        week6=dict(status='PARTIAL', smoke_runs_verified=3, received_full_runs=3, reusable_existing_bert_full_runs=4,
-                   distinct_required_full_runs_verified=5, required_full_runs=7,
-                   remaining_roberta_nn_full_seeds=[43, 44], saved_version_urls_missing=True,
+        tests=dict(full_suite_passed=48, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
+                   new_contract_tests_passed=13),
+        week6=dict(status='RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT', smoke_runs_verified=3, received_full_runs=5, reusable_existing_bert_full_runs=4,
+                   distinct_required_full_runs_verified=7, required_full_runs=7,
+                   remaining_roberta_nn_full_seeds=[], saved_version_urls_missing=True,
+                   evidence_handoff='user_confirmed_uploaded_to_drive', drive_independently_verified=False,
+                   additional_kaggle_urls_required_by_user=False,
                    user_selected_dev_rows=dict(nn=504, pv=231), team_plan_dev_rows=dict(nn=505, pv=236),
                    team_plan_satisfied=False, source_notebooks_default_smoke=False,
                    week5_pr_created=False, week5_pr_error='GitHub connector 403 Resource not accessible by integration'),

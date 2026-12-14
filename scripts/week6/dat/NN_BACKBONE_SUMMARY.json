@@ -1,0 +1,53 @@
+{
+  "verified_on": "2026-12-14",
+  "task": "nn",
+  "split": "dev504",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "same_manifest_order_gold": true,
+  "same_non_backbone_config": true,
+  "same_environment": true,
+  "seed42_baseline": "BERT B2 seed42 envmatch, same predictions as historical pilot",
+  "summary": [
+    {
+      "output": "ModAvg",
+      "bert_mean": 0.46758930916982094,
+      "bert_sd": 0.03640503487340081,
+      "roberta_mean": 0.5101188560875166,
+      "roberta_sd": 0.017928532661209164,
+      "mean_spearman_gain": 0.04252954691769556,
+      "paired_gains": [
+        -0.003669823374033876,
+        0.07082948140224049,
+        0.060428982724880065
+      ],
+      "bert_rmse_mean": 0.9284937347141721,
+      "roberta_rmse_mean": 0.8281969819589743,
+      "necessary_condition": "fails_required_positive_gain_all_seeds"
+    },
+    {
+      "output": "HeadAvg",
+      "bert_mean": 0.5815684657867992,
+      "bert_sd": 0.025623202125847535,
+      "roberta_mean": 0.5492209962877775,
+      "roberta_sd": 0.024939179789822605,
+      "mean_spearman_gain": -0.03234746949902164,
+      "paired_gains": [
+        0.010435116033269631,
+        -0.07556610060529345,
+        -0.031911423925041094
+      ],
+      "bert_rmse_mean": 0.7563644686673111,
+      "roberta_rmse_mean": 0.7184727372174686,
+      "necessary_condition": "fails_required_positive_gain_all_seeds"
+    }
+  ],
+  "ci_computed": false,
+  "test_used": false,
+  "conclusion": "RoBERTa fails the required per-seed Spearman improvement condition; no evidence to replace BERT under the stated rule.",
+  "team_final_recipe_locked": false,
+  "scope": "Selected 504/231 bundle only, not the team plan 505/236"
+}

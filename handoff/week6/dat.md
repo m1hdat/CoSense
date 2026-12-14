@@ -1,10 +1,10 @@
-# Tuần 6, Đạt: full audit — 5/7 cấu hình trên bundle đã chọn
+# Tuần 6, Đạt: đủ 7/7 full run trên bundle đã chọn
 
-- **Đã làm:** ngày14/12 kiểm ba cặp full ZIP NN/PV BERT seed43 và NN RoBERTa seed42, thêm PV duplicate. Hash/CRC/inventory, results nhúng, config, source/reference và metrics đạt. Hai BERT seed43 tái lập dự đoán cũ; BERT seed44 đã kiểm trước đó.
-- **Kaggle:** metadata xác nhận Tesla T4; chưa có link saved version. Không suy đoán URL.
-- **Kết luận:** đủ5/7 cấu hình full trên bundle504/231; chưa xong Week6. [Report](../../reports/week6/Dat.md).
-- **Còn dở:** RoBERTa NN full seed43/44, version links, đồng thuận split và PR/review tuần5. Kế hoạch nhóm đang yêu cầu505/236; không gộp khác split hoặc tự đánh dấu recipe đã khóa.
+- **Đã làm:** đủ BERT B2 NN/PV seed43/44 và RoBERTa B2 NN seed42/43/44, audit results/model archives và tính lại metrics. Baseline seed44 được reuse và kiểm lại; seed43 rerun không tính thêm seed. Tổng hợp NN qua ba seed với baseline seed42 envmatch.
+- **Bằng chứng:** người dùng xác nhận đã upload Drive và không cần bổ sung Kaggle URLs; agent không xác minh Drive hoặc suy đoán link. Metadata xác nhận Tesla T4.
+- **Kết luận:** phần chạy/audit/report tuần 6 trên bundle504/231 hoàn thành; RoBERTa không đạt điều kiện thay BERT NN theo rule per-seed. [Report](../../reports/week6/Dat.md).
+- **Giới hạn:** plan nhóm ghi505/236, khác lựa chọn người dùng; không gộp hai split. Không tự xác nhận PR tuần5, khóa recipe hoặc final runs tuần7. Checkpoint mới được kiểm archive, chưa replay inference trong task này.
 
 ## Chạy lại
 
-Xem [audit/full instructions](../../scripts/week6/dat/README.md). Với notebook03, đổi SEED=43 rồi44, giữ SMOKE=False và EVALUATE_LOCAL_TEST=False; Save & Run All riêng từng seed trong session mới. Trước khi dùng quota sau hạn GPU, nhóm cần quyết định còn mở run hay giữ fallback BERT theo plan. [Week7 preparation](../week7/dat.md) chưa phải final runs.
+Không cần train thêm cho bảy cấu hình đã chọn. Lệnh audit và tổng hợp ở [README](../../scripts/week6/dat/README.md); kết quả từng seed và mean ± SD ở report. [Week7 preparation](../week7/dat.md) vẫn phải theo recipe cuối đã được nhóm duyệt trước khi mở test.

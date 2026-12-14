@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.13.1}
+\rhead{Implementation Report v0.14.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.13.1 --- Cập nhật lần cuối: 14/12/2026}
+\date{Phiên bản 0.14.0 --- Cập nhật lần cuối: 14/12/2026}
 
 \begin{document}
 \maketitle
@@ -619,7 +619,11 @@ Ba smoke run BERT B2 NN seed43, BERT B2 PV seed43 và RoBERTa B2 NN seed42 đề
 
 Bốn full BERT B2 NN/PV seed43/44 đã có từ trước được kiểm tra lại trên bundle người dùng chọn: cùng full config, split, toàn bộ dev IDs/predictions, metrics lịch sử, model bundle và best checkpoint digests. Không tính là bốn run mới hoặc inference replay mới. Có thể reuse cho bundle504/231, chưa đáp ứng checklist trên bundle505/236.
 
-Cập nhật 14/12: nhận ba cặp full results/complete ZIP BERT NN/PV seed43 và RoBERTa NN seed42, cùng bản PV results tải trùng. Kích thước/digest người dùng, full CRC/member inventory, embedded results, config full, source ID/gold/context và metrics tính lại đều đạt. Các run load đủ train/dev, không load test; chưa strict-load/inference checkpoint mới hoặc thực thi resume. BERT seed43 tái lập toàn bộ dự đoán cũ với độ lệch lớn nhất bằng 0, không tính thêm seed độc lập. RoBERTa seed42 đạt dev Spearman 0,4989 modifier và 0,5624 head; một seed chưa cho phép kết luận đổi backbone. Hiện đủ 5/7 cấu hình full trên bundle đã chọn, còn RoBERTa NN seed43/44 và saved-version URLs; tuần 6 chưa hoàn tất. Ba notebook tuần 6 mặc định full sau smoke đã được xác minh. Metadata chi tiết ở \code{scripts/week6/dat/FULL_VERIFICATION.json}; không sửa raw data hoặc split.
+Cập nhật cuối 14/12: đủ bảy cấu hình full trên bundle người dùng chọn: BERT B2 NN/PV seed43/44 và RoBERTa B2 NN seed42/43/44. Năm cặp full results/complete ZIP nhận trong các lượt bàn giao đều qua fingerprint, full CRC/member inventory, embedded results, config, source ID/gold/context và metrics tính lại. Fingerprint cho hai run RoBERTa cuối được agent tính từ file nhận, không giả là manifest Kaggle chưa được cung cấp. BERT seed43 tái lập dự đoán cũ, không tính thêm seed. BERT seed44 được reuse và kiểm lại. Các run chỉ load train/dev, không load test; chưa strict-load/inference checkpoint mới hoặc thực thi resume.
+
+Phần chạy, audit và report tuần 6 của Đạt trên bundle504/231 hoàn thành. Người dùng xác nhận bằng chứng đã upload Drive và không yêu cầu thêm Kaggle URLs; agent không truy cập/xác minh upload đó. Audit không xác nhận nhóm đã chấp thuận thay split505/236 hoặc đã khóa recipe cuối. Metadata đầy đủ ở \code{scripts/week6/dat/FULL_VERIFICATION.json}; không sửa raw data hoặc split.
+
+So NN cùng dev504, config ngoài backbone và môi trường (BERT seed42 dùng bản envmatch tuần4), ba seed42/43/44: RoBERTa modifier Spearman mean $0{,}5101\pm0{,}0179$ so với BERT $0{,}4676\pm0{,}0364$; head $0{,}5492\pm0{,}0249$ so với $0{,}5816\pm0{,}0256$. Gain modifier âm ở seed42, head âm ở43/44, nên không đạt điều kiện tăng Spearman cả ba seed. Chưa có bằng chứng thay BERT bằng RoBERTa NN theo rule; không tính CI hoặc khẳng định ý nghĩa thống kê, không quyết định recipe thay nhóm. Bảng từng seed và summary nằm trong metadata tuần6.
 
 Tuần 7 có bốn standalone train templates NN/PV $\times$ B1/B2, mỗi template chạy một seed trong 42/43/44, cùng một PREDICT/replay notebook. Smoke mặc định bật với BERT provisional và test đóng. Full phải có recipe metadata khóa, commit/approval đã được người chuẩn bị xác minh và manifest đúng; gate không tự truy vấn GitHub. Chỉ full qua gate mới đánh giá internal test, không refit hoặc chọn seed theo test. Recipe template còn pending, không phải quyết định được duyệt. DeBERTa dùng dtype/finite guards từ pilot; các template chưa chạy GPU.
 
@@ -1004,6 +1008,20 @@ PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/c
 \textbf{Known limitations.} Còn RoBERTa NN seed43/44, version URLs, đồng thuận split và PR/review tuần 5; Week 7 recipe chưa khóa. Môi trường native không có TeX, chưa build PDF; Streamlit không có nên một test module skip. Kết quả chưa phải official test.
 
 \textbf{Next action.} Theo fallback rule của plan khi thiếu ba seed trước hạn GPU, chưa có bằng chứng thay BERT. Nhóm quyết định còn chạy hai seed hay giữ BERT; không tự khóa recipe từ một run hoặc gộp khác split. Bổ sung saved-version links và hoàn tất review.
+
+\subsection*{2026-12-14 --- v0.14.0 --- Complete selected-split Week 6 runs and report}
+
+\textbf{Scope.} Hoàn tất audit hai full RoBERTa NN seed43/44; đủ7/7 cấu hình trên bundle504/231 người dùng chọn. Bằng chứng Drive theo xác nhận người dùng; không yêu cầu thêm URLs.
+
+\textbf{Files.} Update full checker/evidence, thêm \code{summarize_roberta_nn.py}, CSV/summary, regression test quyết định per-seed, report/handoff/README và delivery status.
+
+\textbf{Evidence.} Hai complete ZIP mới CRC/inventory/results nhúng đạt, fingerprint đã lưu; cùng source/manifest/order/gold, config và environment, metrics tái tính khớp. Baseline cũ kiểm lại; cùng-seed comparison dùng NN seed42 envmatch. Full suite48 passed,1 skipped. Không dùng test, không execute checkpoint/resume, không xác minh Drive bằng connector.
+
+\textbf{Artifact.} NN RoBERTa seed43/44 complete ZIP lần lượt1.991.058.460 và1.991.058.479 bytes, results158.003 và158.004 bytes, giữ private ngoài Git. Source delivery version14/12, exact bytes ở \code{DELIVERY_STATUS.json}.
+
+\textbf{Known limitations.} Dữ liệu người dùng chọn khác plan nhóm; không gộp kết quả. RoBERTa không đạt necessary per-seed gain condition; CI chưa tính. PR/review tuần5 và recipe tuần7 chưa được audit này xác nhận hoàn tất. Native TeX không có, chưa build PDF; Streamlit không có nên web module skip.
+
+\textbf{Next action.} Nhóm dùng bảng so sánh để chốt backbone/split/recipe; notebook tuần7 chỉ chuyển full sau recipe lock. Không cần train thêm cho bảy cấu hình tuần6 đã chọn.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
