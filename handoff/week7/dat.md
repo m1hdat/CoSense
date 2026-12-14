@@ -1,10 +1,11 @@
-# Tuần 7, Đạt: preparation cho final và PREDICT
+# Tuần 7, Đạt: 4 notebook full grid, mỗi file9 ZIP
 
-- **Đã làm:** bốn notebook train NN/PV × B1/B2 và một PREDICT/replay; recipe/split gates, smoke default, pinned backbones và DeBERTa dtype guards.
-- **Kaggle:** chưa chạy các notebook tuần 7; chưa có saved version.
-- **Kết luận:** preparation có thể review, chưa có final run hoặc recipe lock. [Report](../../reports/week7/Dat.md).
-- **Còn dở:** recipe thật đã merge, thống nhất split, smoke GPU, final runs và dev replay thật. Không tự điền approvals/commit.
+- **Đã làm:** theo yêu cầu mới, bốn notebook tự full3backbones ×3seeds;9 ZIP mỗi file, JSON ready/embedded fallback, internal test đóng. Exporter giữ checkpoint+dev results, bỏ resume, kiểm archive rồi cleanup run-owned scratch; skip ZIP đã hoàn tất.
+- **Kaggle:** chưa chạy full grid pretrained trên GPU; chưa có saved version. Kiểm CPU tiny-model training/export/reload không phải research run.
+- **Kết luận:** source và JSON chạy grid đã chuẩn bị/xác minh local, chưa có kết quả36 run hoặc winner cuối. [Report](../../reports/week7/Dat.md).
+- **Backbone:** BERT reference, DeBERTa-v3 research candidate ưu tiên (paper ICLR2023/A*), thêm RoBERTa comparator; không gọi paper RoBERTa gốc là A*. Không suy ra model thắng chỉ từ venue.
+- **Còn dở:** chạy36 full run theo grid người dùng chọn, phân tích dev và chọn hệ cuối trước khi mở test; không tự xác nhận approval/merge của nhóm.
 
 ## Chạy lại
 
-Đọc [README](../../scripts/week7/dat/README.md). Import từng notebook, attach Dataset, smoke trước; chỉ chạy full sau recipe gate. Chạy PREDICT riêng NN/PV với model/results tương ứng; không sử dụng điểm test để đổi recipe.
+Đọc [README](../../scripts/week7/dat/README.md). Thêm recipe_final.json mới vào Dataset hiện tại, import4 file GRID riêng, GPU+Internet, Save&RunAll; không sửa seed/smoke. Mỗi ZIP có dev/results_bundle.zip để phân tích và làm reference cho file05 PREDICT.

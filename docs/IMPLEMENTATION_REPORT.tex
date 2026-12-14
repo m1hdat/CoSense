@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.14.0}
+\rhead{Implementation Report v0.15.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.14.0 --- Cập nhật lần cuối: 14/12/2026}
+\date{Phiên bản 0.15.0 --- Cập nhật lần cuối: 14/12/2026}
 
 \begin{document}
 \maketitle
@@ -625,9 +625,13 @@ Phần chạy, audit và report tuần 6 của Đạt trên bundle504/231 hoàn 
 
 So NN cùng dev504, config ngoài backbone và môi trường (BERT seed42 dùng bản envmatch tuần4), ba seed42/43/44: RoBERTa modifier Spearman mean $0{,}5101\pm0{,}0179$ so với BERT $0{,}4676\pm0{,}0364$; head $0{,}5492\pm0{,}0249$ so với $0{,}5816\pm0{,}0256$. Gain modifier âm ở seed42, head âm ở43/44, nên không đạt điều kiện tăng Spearman cả ba seed. Chưa có bằng chứng thay BERT bằng RoBERTa NN theo rule; không tính CI hoặc khẳng định ý nghĩa thống kê, không quyết định recipe thay nhóm. Bảng từng seed và summary nằm trong metadata tuần6.
 
-Tuần 7 có bốn standalone train templates NN/PV $\times$ B1/B2, mỗi template chạy một seed trong 42/43/44, cùng một PREDICT/replay notebook. Smoke mặc định bật với BERT provisional và test đóng. Full phải có recipe metadata khóa, commit/approval đã được người chuẩn bị xác minh và manifest đúng; gate không tự truy vấn GitHub. Chỉ full qua gate mới đánh giá internal test, không refit hoặc chọn seed theo test. Recipe template còn pending, không phải quyết định được duyệt. DeBERTa dùng dtype/finite guards từ pilot; các template chưa chạy GPU.
+Theo yêu cầu mới ngày14/12, bốn notebook tuần7 được viết lại thành full dev grid: NN/PV $\times$ B1/B2, mỗi file chạy tuần tự BERT/RoBERTa/DeBERTa-v3 $\times$ seed42/43/44, chín run/file và tổng36 run. Run All chạy full, không smoke, không yêu cầu approval JSON. JSON ready tự được tìm trong Dataset hoặc dùng bản embedded giống hệt. Test giữ đóng vì người dùng tiếp tục so backbone; đây không phải12 final run mở test trong plan cũ hoặc xác nhận nhóm đã merge recipe cuối. Dữ liệu504/231 và checkpoint revisions được pin. DeBERTa dùng master weights FP32, head dtype và finite guards của pilot.
 
-PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/config và đòi khớp bốn chữ số cùng fallback từng dòng; hoặc xuất TSV từ input không nhãn. Không tự score test/nộp CodaBench, không triển khai ensemble thay phần Khang. Các ZIP giao chỉ chứa source notebook, README và template recipe khi cần; không có dữ liệu/model. Phần PREDICT tuần 5 trên branch riêng vẫn cần PR/review; lần thử connector hiện tại trả 403 nên chưa mở được PR.
+Mỗi run xuất đúng một ZIP giữ best.pt, tokenizer/encoder config, metadata và dev results (gồm dev/results_bundle.zip), bỏ resume.pt. Sau khi checksum/CRC/identity đạt, chỉ scratch thuộc run đó mới được xóa; archive đã hoàn tất được xác minh rồi skip khi rerun. Partial run giữ nguyên, không tự overwrite/resume. Working free-space guard6GiB trước mỗi run. Mỗi notebook dùng session riêng, tích lũy chín ZIP và progress/metrics metadata. Không tuyên bố một Kaggle session chắc chắn đủ thời gian/quota cho36 run.
+
+Backbone reference chốt là BERT cho NN/PV theo bằng chứng cùng split hiện có, primary research candidate là DeBERTa-v3. Paper DeBERTa-v3 công bố tại ICLR2023, venue xếp A* trong CORE2023; RoBERTa original được ghi đúng là arXiv, không gán A* giả. Literature chỉ tạo cơ sở thử nghiệm; winner cuối vẫn cần dev cùng split. Không sử dụng kết quả DeBERTa505/236 để khẳng định thắng trực tiếp trên504/231. Lập luận và primary source links ở \code{BACKBONE_DECISION.md}.
+
+PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/config và đòi khớp bốn chữ số cùng fallback từng dòng; hoặc xuất TSV từ input không nhãn. Input model có thể là ZIP grid; reference results nằm ở dev/results_bundle.zip trong cùng ZIP. Không tự score test/nộp CodaBench hoặc ensemble. Source delivery chỉ có notebooks/README, JSON ready và literature decision; không có dữ liệu/model. PR/review PREDICT tuần5 vẫn chưa được xác nhận; lần thử connector13/12 trả403.
 
 \section{Change log}
 
@@ -1022,6 +1026,20 @@ PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/c
 \textbf{Known limitations.} Dữ liệu người dùng chọn khác plan nhóm; không gộp kết quả. RoBERTa không đạt necessary per-seed gain condition; CI chưa tính. PR/review tuần5 và recipe tuần7 chưa được audit này xác nhận hoàn tất. Native TeX không có, chưa build PDF; Streamlit không có nên web module skip.
 
 \textbf{Next action.} Nhóm dùng bảng so sánh để chốt backbone/split/recipe; notebook tuần7 chỉ chuyển full sau recipe lock. Không cần train thêm cho bảy cấu hình tuần6 đã chọn.
+
+\subsection*{2026-12-14 --- v0.15.0 --- Full nine-run standalone grid and ready experiment JSON}
+
+\textbf{Scope.} Viết lại4 notebook theo yêu cầu RunAll: full3backbones $\times$3seeds, mỗi file9 ZIP checkpoint/dev, tổng36 run; đóng internal test trong giai đoạn chọn backbone. Không tự xác nhận team final recipe.
+
+\textbf{Files.} Đổi tên4 train notebooks sang GRID, thêm embedded \code{grid_runner.py}, JSON ready, paper decision và queue tests; update builder, README/report/handoff tuần7 và delivery metadata. File05 PREDICT giữ chức năng replay/inference.
+
+\textbf{Evidence.} Full suite53 passed,1 skipped. CPU fixtures dùng tiny random BERT train/export/reload qua9 queue identities cho cả B1/B2; kiểm verified skip, corrupted ZIP, thấp dung lượng và bảo vệ partial/unowned paths. Identity/config/source/coverage gates, finite predictions và cleanup sau verify được kiểm. Không phải benchmark ba pretrained encoder, chưa có Kaggle GPU grid runtime.
+
+\textbf{Artifact.} \code{week7_dat_3backbones_3seeds_20261214.zip} gồm4 grid train notebooks,1 PREDICT, README, JSON ready và backbone/paper decision. JSON standalone \code{recipe_final.json} byte-identical source; exact bytes/digests chỉ ở \code{DELIVERY_STATUS.json}. Không chứa data/weights và không phải competition submission.
+
+\textbf{Known limitations.} Nine full runs/file có thể bị giới hạn bởi tài nguyên session; completed ZIP được bảo toàn nhưng partial không tự resume. Downloads bỏ optimizer/resume state để giảm disk. Dataset người dùng chọn khác plan nhóm; kết quả cần ghi đúng split. Streamlit không có nên web test skip, native TeX không có nên chưa build PDF.
+
+\textbf{Next action.} Người dùng upload JSON mới vào Dataset hiện tại, import từng GRID notebook vào session riêng, GPU/Internet, SaveAndRunAll; phân tích dev của36 runs để chọn hệ cuối trước khi mở test.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}

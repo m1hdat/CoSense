@@ -1,46 +1,56 @@
-# Week 7 — preparation, chưa khóa recipe
+# Week 7 — Run All, 9 full run mỗi notebook
 
-| Notebook | Số full run khi recipe đã khóa |
+| Notebook | Run All thực hiện |
 |---|---:|
-| `01_NN_B1_FINAL_week7.ipynb` | seeds42/43/44 — 3 |
-| `02_NN_B2_FINAL_week7.ipynb` | seeds42/43/44 — 3 |
-| `03_PV_B1_FINAL_week7.ipynb` | seeds42/43/44 — 3 |
-| `04_PV_B2_FINAL_week7.ipynb` | seeds42/43/44 — 3 |
+| `01_NN_B1_GRID_week7.ipynb` | BERT/RoBERTa/DeBERTa-v3 × seeds42/43/44 — 9 |
+| `02_NN_B2_GRID_week7.ipynb` | Như trên, NN B2 — 9 |
+| `03_PV_B1_GRID_week7.ipynb` | Như trên, PV B1 — 9 |
+| `04_PV_B2_GRID_week7.ipynb` | Như trên, PV B2 — 9 |
 | `05_PREDICT_REPLAY_week7.ipynb` | replay/inference, không train |
 
-## Chuẩn bị và smoke ngay
+## Cách chạy — không sửa seed, không smoke
 
-Import bốn notebook train độc lập; Add Input `minhdat27/cosense-data`, GPU + Internet. `DATA_ROOT=/kaggle/input/datasets/minhdat27/cosense-data` đặt sẵn. Bản preparation mặc định `SMOKE=True`, `PROVISIONAL_FAMILY='BERT'`, chỉ train/dev 16 dòng, không mở internal test. Có thể chọn `RoBERTa` hoặc `DeBERTaV3` để smoke sau khi backbone dự kiến đã rõ. BERT mặc định chỉ là cấu hình chạy thử, không phải quyết định backbone cuối.
+1. Thêm **`recipe_final.json` mới trong ZIP này** vào Dataset `minhdat27/cosense-data`. Không dùng file `recipe_final.template.json` cũ đang pending. Nếu đã có file cùng tên, cập nhật nội dung thay vì giữ nhiều bản.
+2. Import từng notebook vào Kaggle, Add Input Dataset đã cập nhật, bật GPU và Internet. Mỗi notebook dùng một session riêng; không chạy nối cả bốn trong cùng ổ working.
+3. Bấm **Save Version → Save & Run All**. Không đổi TASK/MODEL/SEED hoặc cờ smoke. Bốn file đã đặt `SMOKE=False`, test đóng, data path đúng.
+4. Chờ `ALL_9_FULL_RUNS_READY`, mở Output của saved version và tải **9 file ZIP**. Nếu session bị dừng giữa chừng, chỉ những ZIP đã kiểm thành công mới là kết quả hoàn tất.
 
-DeBERTa dùng các numerical guards của pilot trên main: encoder master weights FP32, pooled representation theo dtype của head, finite-prediction check và sentencepiece. Chưa có GPU runtime cho các template mới, đặc biệt DeBERTa B1; smoke đạt trước khi full.
+`DATA_ROOT=/kaggle/input/datasets/minhdat27/cosense-data` đã đặt sẵn. Notebook tự tìm `recipe_final.json` kể cả khi nằm trong thư mục con; không cần sửa RECIPE_PATH. Nếu chưa attach JSON, notebook dùng cấu hình embedded giống hệt. Nếu attach JSON sai/pending hoặc khác dataset, notebook dừng thay vì bỏ qua sai lệch. File 05 vẫn là PREDICT một checkpoint và không train.
 
-## Điều kiện full — không tự điền đồng thuận
+## Backbone và JSON đã chốt cho thí nghiệm
 
-Kế hoạch tuần 7 yêu cầu `plan/recipe_final.md` đã merge. Hiện chưa có bằng chứng việc này hoàn tất. File `recipe_final.template.json` có `status=pending`, backbone/commit/approvals chưa điền; **đây không phải recipe đã được duyệt**.
+JSON mới có `status=ready`, `mode=full_backbone_grid`, đủ ba checkpoint/revision và ba seed; không có approval hoặc commit giả. BERT là mốc tham chiếu NN/PV, DeBERTa-v3 là ứng viên nghiên cứu ưu tiên. [Lý do và paper gốc](BACKBONE_DECISION.md). Việc chốt cấu hình chạy không đồng nghĩa tuyên bố một backbone thắng trước khi có số liệu.
 
-Sau khi nhóm khóa recipe và merge, chuyển đúng quyết định sang `recipe_final.json`: commit thực tế, bốn approval thực tế, backbone/revision cho từng task, params, split hash. Upload file đó thành Input private riêng và đặt `RECIPE_PATH` bằng Copy file path thực tế. Gate chỉ kiểm metadata được cung cấp, **không tự xác minh GitHub merge/approval**; người chuẩn bị file phải đối chiếu PR/recipe thật.
+Đây là yêu cầu mở rộng thí nghiệm của người dùng: tổng36 full run, không phải12 final run đã chọn backbone trong plan cũ. Vì còn so backbone, **internal test vẫn đóng**. Không cần recipe group-approved để chạy grid dev này; không tự đánh dấu recipe cuối của nhóm đã merge. JSON được pin theo Dataset hiện tại dev504/231 và không thay dữ liệu/split.
 
-Template hash ghi đúng bundle 504/231 người dùng hiện chọn. Nếu nhóm quyết định bundle khác, tạo lại hash từ manifest đúng và attach Dataset tương ứng; không sửa ID hoặc số dòng để vượt guard. Đây là quyết định nhóm chưa xác nhận, không phải mặc định chấp thuận split 504/231.
+DeBERTa dùng master weights FP32, pooled representation theo dtype của head, finite-prediction check và sentencepiece từ pilot đã audit trên main. Head/loss/LR/batch/epoch budget giữ nguyên để so trên cùng protocol. Khác tokenizer và số tham số là một phần của backbone change.
 
-Sau đó đặt `SMOKE=False`, chọn SEED 42/43/44. Gate dừng nếu recipe thiếu/pending, thiếu approvals/commit, revision/params không hỗ trợ hoặc manifest khác recipe. Full train theo train split, chọn checkpoint theo dev; chỉ full đã qua gate mới đánh giá internal test. Không chọn seed/backbone theo điểm test, không refit. Nếu recipe đổi head/loss/params ngoài template, dừng và sửa/review notebook trước.
+## Output và dung lượng
 
-Mỗi saved version chạy một seed; tổng 12 full run, không phải 12 notebook. Có thể reuse run cũ chỉ khi toàn bộ recipe/split/artifact thật sự khớp và được nhóm chấp thuận. Lưu best.pt, tokenizer/config, results và link saved version; không cần resume.pt cho inference.
+Ví dụ file01 xuất `NN_BERT_B1_seed42_full.zip`, seed43/44, rồi tương tự `NN_RoBERTa_B1_...` và `NN_DeBERTaV3_B1_...`: đúng9 ZIP. Các notebook khác đổi task/model theo tên file.
+
+Mỗi ZIP có `best.pt`, tokenizer/config, encoder config, metadata/manifest, `dev/results_bundle.zip` và các bảng dev. **Không có resume.pt**: dùng được cho inference/analysis, không phải checkpoint để khôi phục optimizer training. Không cần một results ZIP riêng ngoài archive này.
+
+Exporter ghi tạm → kiểm CRC/checksum/inventory → đổi tên ZIP → mới xóa thư mục scratch thuộc đúng run. Mỗi run kiểm dung lượng working còn ít nhất6GiB; chín ZIP tích lũy vẫn cần nhiều GB. Không giữ chín resume checkpoint cùng lúc. Các ZIP đã thành công luôn được giữ.
+
+Chạy lại trong cùng session sẽ kiểm và bỏ qua archive đã hoàn tất đúng config/split; archive hỏng dừng, không ghi đè. Thư mục run dang dở được giữ và yêu cầu session mới hoặc phục hồi rõ ràng, không tự resume. Bảng `*_QUEUE_STATUS.json` và `*_DEV_SUMMARY.csv` ghi tiến độ/kết quả; các metadata này không tính vào9 ZIP.
 
 ## PREDICT/replay
 
-Chạy notebook 05 một lần cho NN và một lần cho PV. Điền `MODEL_PATH`, `RESULTS_PATH`, TASK/MODEL/SEED. Input checkpoint phải là file của bạn; không load model không rõ nguồn. `MODEL_PREFIX=None` tự tìm một best.pt; combined ZIP có nhiều model thì điền prefix đúng. Đặt `EXPECTED_BACKBONE` theo recipe để kiểm tra rõ backbone.
+Chạy notebook05 khi đã có output cần replay, điền TASK/MODEL/SEED và EXPECTED_BACKBONE đúng run. Upload/giải nén một ZIP grid vào Input: MODEL_PATH trỏ ZIP hoặc thư mục có best.pt; RESULTS_PATH trỏ `dev/results_bundle.zip` bên trong cùng run. MODEL_PREFIX=None khi ZIP chỉ có một best.pt. Không dùng model của task/seed khác.
 
 - `MODE='replay_dev'`: tự tạo feature-only dev từ Dataset, không đưa gold/Std vào input inference; reference phải cùng split/task/model/seed/config. So dự đoán đến 4 chữ số và fallback từng dòng. Dừng nếu khác; không gọi test scorer.
 - `MODE='unlabeled'`: điền INPUT_PATH bằng TSV không gold/Std, xuất `en-<task>-pred.tsv` và manifest. Không tự nộp CodaBench.
 - Mặc định từ chối smoke checkpoint/reference. Chỉ bật `ALLOW_SMOKE_CHECKPOINT=True` cho smoke replay được ghi nhãn rõ; không tính đó là full dev replay.
 
-Đây là predictor một checkpoint/seed; trung bình ba seed/tổng duyệt là phần Khang theo plan, không tự chọn model hay ensemble ở đây.
+PREDICT vẫn xử lý một checkpoint/seed, không tự chọn model hay ensemble. Grid có đủ dev results để xem số, nhưng JSON mới không bật test hoặc xác nhận mô hình cuối của nhóm.
 
 ## Kiểm tra local
 
 ```powershell
 python -X utf8 scripts/week7/dat/build_notebooks.py
 python -X utf8 -m pytest -q tests/test_week7_dat_notebooks.py
+python -X utf8 -m pytest -q tests/test_week7_grid.py
 ```
 
-Tests kiểm gate recipe, split, template syntax và replay ID/prediction/fallback. Chưa chứng minh training/inference trên GPU; chưa có 12 final run hay điểm test chính thức.
+Tests kiểm full grid9 job, data/config guards, low disk, giữ partial/unowned files, ZIP/checksum, skip completed và corrupt-file handling. Test CPU dùng tiny random BERT train/export/reload qua chín queue identities cho B1/B2; không phải chạy ba pretrained backbone thật hoặc bằng chứng Kaggle GPU. Chưa có kết quả36 full run mới hoặc điểm test chính thức.

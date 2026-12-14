@@ -2,11 +2,11 @@
   "prepared_on": "2026-12-14",
   "branch": "mdat/week6",
   "tests": {
-    "full_suite_passed": 48,
+    "full_suite_passed": 53,
     "skipped": 1,
     "failed": 0,
     "skip_reason": "streamlit not installed; web test module skipped",
-    "new_contract_tests_passed": 13
+    "new_contract_tests_passed": 18
   },
   "week6": {
     "status": "RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT",
@@ -34,18 +34,43 @@
     "week5_pr_error": "GitHub connector 403 Resource not accessible by integration"
   },
   "week7": {
-    "status": "PREPARATION_ONLY",
+    "status": "FULL_DEV_GRID_SOURCE_READY",
     "final_recipe_verified_merged": false,
     "gpu_runs_executed": 0,
     "templates": 4,
     "predict_notebooks": 1,
-    "final_full_runs_required": 12,
-    "default_smoke": true,
-    "full_requires_recorded_locked_recipe": true,
-    "github_approval_automatically_verified": false,
+    "backbones": [
+      "BERT",
+      "RoBERTa",
+      "DeBERTaV3"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "runs_per_notebook": 9,
+    "full_grid_runs_required": 36,
+    "output_zips_per_notebook": 9,
+    "default_smoke": false,
+    "evaluate_local_test": false,
+    "requires_approval_json": false,
+    "ready_json": "recipe_final.json",
+    "embedded_json_fallback": true,
+    "reference_backbone": {
+      "nn": "BERT",
+      "pv": "BERT"
+    },
+    "primary_research_candidate": "DeBERTaV3",
+    "final_model_selected": false,
+    "excludes_resume_from_downloads": true,
+    "local_tiny_model_queue_jobs_tested": 18,
+    "tiny_fixture_backbone": "random BERT; not pretrained-family performance validation",
+    "actual_pretrained_gpu_grid_executed": false,
     "actual_dev_replay_executed": false
   },
-  "checkpoint_inference_executed_this_task": false,
+  "pretrained_checkpoint_inference_executed_this_task": false,
+  "synthetic_checkpoint_inference_tested": true,
   "native_tex_available": false,
   "pdf_built": false,
   "packages": [
@@ -64,21 +89,29 @@
       ]
     },
     {
-      "name": "week7_dat_preparation_20261213.zip",
-      "version": "week7_dat_preparation_20261213",
-      "bytes": 115079,
-      "sha256": "9175ea20a7fd3f654326a589689b096f671e6be6f70cd962c286848010dd9380",
+      "name": "week7_dat_3backbones_3seeds_20261214.zip",
+      "version": "week7_dat_3backbones_3seeds_20261214",
+      "bytes": 132385,
+      "sha256": "85762cdde649917f4b4d2a8a3648c4869d1ba991249e0d8cf955898db3f56ece",
       "crc_ok": true,
       "notebook_count": 5,
       "members": [
-        "01_NN_B1_FINAL_week7.ipynb",
-        "02_NN_B2_FINAL_week7.ipynb",
-        "03_PV_B1_FINAL_week7.ipynb",
-        "04_PV_B2_FINAL_week7.ipynb",
+        "01_NN_B1_GRID_week7.ipynb",
+        "02_NN_B2_GRID_week7.ipynb",
+        "03_PV_B1_GRID_week7.ipynb",
+        "04_PV_B2_GRID_week7.ipynb",
         "05_PREDICT_REPLAY_week7.ipynb",
         "README.md",
-        "recipe_final.template.json"
+        "recipe_final.json",
+        "BACKBONE_DECISION.md"
       ]
     }
-  ]
+  ],
+  "ready_recipe": {
+    "name": "recipe_final.json",
+    "bytes": 2173,
+    "sha256": "bf97452c6e270d6c25b1f5b2017f601ee721f5a259be3e02b39f7e65ed6a6c91",
+    "identical_to_reviewed_source": true,
+    "contains_private_data": false
+  }
 }
