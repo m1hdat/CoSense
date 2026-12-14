@@ -1,4 +1,4 @@
-"""Build four Week 7 training templates and one replay/submission notebook."""
+"""Build four full nine-run grid notebooks and preserve the replay notebook."""
 import ast
 import copy
 import json
@@ -43,7 +43,8 @@ def save(name, cells, model):
             c['execution_count'] = None
             c['outputs'] = []
     nb = dict(cells=cells, metadata=dict(kernelspec=dict(display_name='Python 3', language='python', name='python3'),
-                                       language_info=dict(name='python'), cosense=dict(standalone=True, model=model, week=7, preparation_only=True)),
+                                       language_info=dict(name='python'), cosense=dict(standalone=True, model=model, week=7,
+                                                                                  purpose='dev_backbone_grid' if model in ('B1','B2') else 'prediction')),
               nbformat=4, nbformat_minor=4)
     (HERE / name).write_text(json.dumps(nb, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
@@ -51,56 +52,53 @@ def save(name, cells, model):
 def build_training(task, model, index):
     base = json.loads((ROOT / f'notebooks/{task.upper()}_{model}_kaggle.ipynb').read_text(encoding='utf-8'))
     setup, data, artifacts, train_helpers = shared_cells(base)
-    cells = [cell('markdown', f'''# Week 7 preparation: {task.upper()} {model}, seeds 42/43/44
+    embedded = json.loads((HERE/'recipe_final.json').read_text(encoding='utf-8'))
+    cells = [cell('markdown', f'''# Week 7: {task.upper()} {model} — 9 full runs, Run All
 
-This is a preparation template, not a claim that the final recipe is approved.
-Smoke defaults on, BERT is provisional, and internal test stays closed during smoke.
-For full runs, attach the real recipe_final.json derived from the merged team-approved recipe.
-Do not mark approvals or a merge commit before they exist. See README.md.
-Each full saved version runs one seed. Four templates x three seeds = twelve full runs.
+Add Input minhdat27/cosense-data, enable GPU and Internet, then Save Version / Save & Run All.
+This notebook runs BERT, RoBERTa and DeBERTa-v3 sequentially, each at seeds42/43/44.
+No smoke, no manual seed changes, no approval JSON required. The ready recipe_final.json
+is auto-detected in Input; an identical embedded fallback is provided.
+Internal test stays CLOSED because this is still backbone comparison on dev.
+There are nine ZIP downloads, one per backbone/seed, containing best.pt, tokenizer/config and dev results.
+Optimizer/resume checkpoints are excluded from downloads. Each verified run ZIP is preserved;
+its owned scratch directory is cleaned only after ZIP verification. Use one Kaggle session per notebook.
+This does not claim the 36-run experiment or GPU runtime has already been completed.
 '''), setup,
-             cell('code', (HERE / 'recipe_gate.py').read_text(encoding='utf-8')),
+             cell('code', (HERE / 'grid_runner.py').read_text(encoding='utf-8')),
              cell('code', f'''TASK = '{task}'
 MODEL = '{model}'
-SEED = 42  # Repeat independently for 43 and 44.
-SMOKE = True
-PROVISIONAL_FAMILY = 'BERT'  # Smoke only: BERT, RoBERTa, DeBERTaV3.
+SMOKE = False
+EVALUATE_LOCAL_TEST = False
 DATA_ROOT = Path('/kaggle/input/datasets/minhdat27/cosense-data')
-RECIPE_PATH = Path('/kaggle/input/recipe-final/recipe_final.json')
-OUTPUT_ROOT = Path('/kaggle/working/week7_outputs')
-PUBLISH_ROOT = Path('/kaggle/working')
-FAMILY, CONFIG, LOCKED_RECIPE = resolve_settings(TASK, MODEL, SEED, SMOKE, RECIPE_PATH, PROVISIONAL_FAMILY)
-EVALUATE_LOCAL_TEST = not SMOKE
-RUN_ROOT = OUTPUT_ROOT / f'{{TASK.upper()}}_{{FAMILY}}_{{MODEL}}_seed{{SEED}}_{{"smoke" if SMOKE else "full"}}'
-print('SETTINGS:', TASK, FAMILY, MODEL, SEED, 'SMOKE' if SMOKE else 'LOCKED FULL')
+CONFIG_PATH = None  # Auto-find recipe_final.json; no pending template is needed.
+OUTPUT_ROOT = Path('/kaggle/working')
+EMBEDDED_GRID = {embedded!r}
+GRID_CONFIG = load_grid_config(DATA_ROOT, EMBEDDED_GRID, CONFIG_PATH)
+if SMOKE or EVALUATE_LOCAL_TEST:
+    raise ValueError('This notebook runs full dev-only comparisons; keep both flags false.')
+print('QUEUE:', TASK, MODEL, 'BERT/RoBERTa/DeBERTaV3 x seeds42/43/44 = 9 FULL runs')
 '''), data, artifacts, train_helpers,
              cell('code', '''import tempfile
 records, manifest, DATA_PROVENANCE = load_frozen_task(DATA_ROOT, TASK, Path(tempfile.gettempdir())/'week7_input', split_seed=42)
-if manifest.get('protocol') == 'paired_seen_unseen':
-    raise ValueError('Expected the primary frozen split, not an RQ2 diagnostic.')
-if LOCKED_RECIPE is None:
-    expected_total, expected_dev = {'nn': (3490, 504), 'pv': (1567, 231)}[TASK]
-    if len(records) != expected_total or len(manifest['partitions']['dev']) != expected_dev:
-        raise ValueError('Smoke preparation expects the user-selected current 504/231 Dataset.')
-validate_recipe_manifest(LOCKED_RECIPE, TASK, manifest)
-if RUN_ROOT.exists() and any(RUN_ROOT.iterdir()):
-    raise ValueError('Preserve existing output; start a fresh Kaggle session/version, no automatic overwrite or resume.')
-RUN_ROOT.mkdir(parents=True)
-dump(RUN_ROOT/'data_provenance.json', DATA_PROVENANCE)
-dump(RUN_ROOT/'RECIPE_RECORD.json', dict(smoke=SMOKE, recipe=LOCKED_RECIPE, manifest_sha256=manifest_digest(manifest)))
+validate_grid_dataset(GRID_CONFIG, TASK, records, manifest)
 print('DATA_GATE_PASS:', TASK, {k: len(v) for k, v in manifest['partitions'].items()})
-'''), cell('code', '''model, tokenizer, metadata = train(records, manifest, CONFIG, MODEL, RUN_ROOT,
-                                   resume=None, evaluate_test=EVALUATE_LOCAL_TEST)
-ARTIFACT_MANIFEST = publish_run_artifacts(RUN_ROOT, PUBLISH_ROOT, MODEL, TASK, SEED, smoke=SMOKE)
-inventory = verify_published_artifacts(ARTIFACT_MANIFEST)
-print('OUTPUTS_READY:', TASK, FAMILY, MODEL, SEED, 'smoke=', SMOKE)
-print('Keep files:', [i['name'] for i in inventory['files']])
-print('No seed/backbone selection using internal-test scores.')
-'''), cell('markdown', '''Save Version with outputs; download model/results and ARTIFACTS.json from that version.
-Keep best.pt, tokenizer, config and results for each full run; resume.pt is not needed for inference.
-Record the saved-version URL, GPU, packages, runtime and recipe provenance. No raw data or weights in Git.
+'''), cell('code', '''def release_gpu():
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+ALL_RUNS = execute_grid(GRID_CONFIG, TASK, MODEL, records, manifest, DATA_PROVENANCE,
+                        OUTPUT_ROOT, train, read_bundle, release_fn=release_gpu)
+from IPython.display import FileLink, display
+for item in ALL_RUNS:
+    display(FileLink(str(OUTPUT_ROOT/item['file'])))
+'''), cell('markdown', '''Download the nine ZIPs from the Output of the completed saved version.
+Each ZIP includes its dev/results_bundle.zip; no separate results download is required.
+QUEUE_STATUS.json and DEV_SUMMARY.csv summarize progress and metrics. A failed run preserves all verified ZIPs;
+rerunning validates and skips those ZIPs, while an incomplete scratch run is preserved for explicit recovery.
+These are model/results artifacts, not CodaBench submissions. Keep them private and outside Git.
 ''')]
-    save(f'{index:02d}_{task.upper()}_{model}_FINAL_week7.ipynb', cells, model)
+    save(f'{index:02d}_{task.upper()}_{model}_GRID_week7.ipynb', cells, model)
 
 
 def build_predict():
@@ -143,4 +141,4 @@ if __name__ == '__main__':
     for i, (task, model) in enumerate([('nn', 'B1'), ('nn', 'B2'), ('pv', 'B1'), ('pv', 'B2')], 1):
         build_training(task, model, i)
     build_predict()
-    print('Built four gated training templates and one PREDICT/replay notebook.')
+    print('Built four full 9-run grid notebooks and one PREDICT/replay notebook.')

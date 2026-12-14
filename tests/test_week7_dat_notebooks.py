@@ -83,7 +83,7 @@ def test_replay_rejects_wrong_id_fallback_and_prediction():
         compare(changed, frame, ['Avg'])
 
 
-def test_five_source_only_notebooks_and_training_gate_order():
+def test_five_source_only_notebooks_and_grid_data_gate_order():
     paths = sorted(HERE.glob('*.ipynb'))
     assert len(paths) == 5
     for path in paths:
@@ -100,7 +100,9 @@ def test_five_source_only_notebooks_and_training_gate_order():
             assert 'ALLOW_SMOKE_CHECKPOINT = False' in combined
             assert 'run_unlabeled_prediction(' in combined
         else:
-            assert 'SMOKE = True' in combined and 'EVALUATE_LOCAL_TEST = not SMOKE' in combined
-            assert combined.index('validate_recipe_manifest(LOCKED_RECIPE') < combined.index('model, tokenizer, metadata = train(')
+            assert '_GRID_' in path.name
+            assert 'SMOKE = False' in combined and 'EVALUATE_LOCAL_TEST = False' in combined
+            assert combined.index('validate_grid_dataset(GRID_CONFIG') < combined.index('ALL_RUNS = execute_grid(')
+            assert 'resolve_settings(' not in combined and 'read_locked_recipe(' not in combined
             assert 'self.encoder.float()' in combined and 'sentencepiece' in combined
-            assert "{task.upper()}_{FAMILY}_{model}_seed" in combined
+            assert "GRID_BACKBONES" in combined and 'ALL_9_FULL_RUNS_READY' in combined

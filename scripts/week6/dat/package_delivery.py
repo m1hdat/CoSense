@@ -40,8 +40,8 @@ def package(week, name, expected_notebooks, extra):
 if __name__ == '__main__':
     evidence = dict(
         prepared_on='2026-12-14', branch='mdat/week6',
-        tests=dict(full_suite_passed=48, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
-                   new_contract_tests_passed=13),
+        tests=dict(full_suite_passed=53, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
+                   new_contract_tests_passed=18),
         week6=dict(status='RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT', smoke_runs_verified=3, received_full_runs=5, reusable_existing_bert_full_runs=4,
                    distinct_required_full_runs_verified=7, required_full_runs=7,
                    remaining_roberta_nn_full_seeds=[], saved_version_urls_missing=True,
@@ -50,13 +50,25 @@ if __name__ == '__main__':
                    user_selected_dev_rows=dict(nn=504, pv=231), team_plan_dev_rows=dict(nn=505, pv=236),
                    team_plan_satisfied=False, source_notebooks_default_smoke=False,
                    week5_pr_created=False, week5_pr_error='GitHub connector 403 Resource not accessible by integration'),
-        week7=dict(status='PREPARATION_ONLY', final_recipe_verified_merged=False, gpu_runs_executed=0,
-                   templates=4, predict_notebooks=1, final_full_runs_required=12,
-                   default_smoke=True, full_requires_recorded_locked_recipe=True,
-                   github_approval_automatically_verified=False, actual_dev_replay_executed=False),
-        checkpoint_inference_executed_this_task=False, native_tex_available=False, pdf_built=False,
+        week7=dict(status='FULL_DEV_GRID_SOURCE_READY', final_recipe_verified_merged=False, gpu_runs_executed=0,
+                   templates=4, predict_notebooks=1, backbones=['BERT','RoBERTa','DeBERTaV3'],seeds=[42,43,44],
+                   runs_per_notebook=9, full_grid_runs_required=36, output_zips_per_notebook=9,
+                   default_smoke=False, evaluate_local_test=False, requires_approval_json=False,
+                   ready_json='recipe_final.json',embedded_json_fallback=True,reference_backbone=dict(nn='BERT',pv='BERT'),
+                   primary_research_candidate='DeBERTaV3',final_model_selected=False,
+                   excludes_resume_from_downloads=True,local_tiny_model_queue_jobs_tested=18,
+                   tiny_fixture_backbone='random BERT; not pretrained-family performance validation',
+                   actual_pretrained_gpu_grid_executed=False,actual_dev_replay_executed=False),
+        pretrained_checkpoint_inference_executed_this_task=False, synthetic_checkpoint_inference_tested=True,
+        native_tex_available=False, pdf_built=False,
         packages=[package(6, 'week6_dat_full_ready_20261214.zip', 3, ['README.md']),
-                  package(7, 'week7_dat_preparation_20261213.zip', 5, ['README.md', 'recipe_final.template.json'])])
+                  package(7, 'week7_dat_3backbones_3seeds_20261214.zip', 5, ['README.md', 'recipe_final.json','BACKBONE_DECISION.md'])])
+    recipe = ROOT/'scripts/week7/dat/recipe_final.json'
+    delivered_recipe = ROOT/'output/recipe_final.json'
+    delivered_recipe.write_bytes(recipe.read_bytes())
+    evidence['ready_recipe'] = dict(name=delivered_recipe.name,bytes=recipe.stat().st_size,
+                                    sha256=hashlib.sha256(recipe.read_bytes()).hexdigest(),
+                                    identical_to_reviewed_source=True,contains_private_data=False)
     Path(__file__).with_name('DELIVERY_STATUS.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
     for p in evidence['packages']:
         print('PASS source delivery:', p['name'], p['bytes'], 'bytes')
