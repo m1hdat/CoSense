@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.15.0}
+\rhead{Implementation Report v0.16.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.15.0 --- Cập nhật lần cuối: 14/12/2026}
+\date{Phiên bản 0.16.0 --- Cập nhật lần cuối: 15/12/2026}
 
 \begin{document}
 \maketitle
@@ -631,7 +631,11 @@ Mỗi run xuất đúng một ZIP giữ best.pt, tokenizer/encoder config, metad
 
 Backbone reference chốt là BERT cho NN/PV theo bằng chứng cùng split hiện có, primary research candidate là DeBERTa-v3. Paper DeBERTa-v3 công bố tại ICLR2023, venue xếp A* trong CORE2023; RoBERTa original được ghi đúng là arXiv, không gán A* giả. Literature chỉ tạo cơ sở thử nghiệm; winner cuối vẫn cần dev cùng split. Không sử dụng kết quả DeBERTa505/236 để khẳng định thắng trực tiếp trên504/231. Lập luận và primary source links ở \code{BACKBONE_DECISION.md}.
 
-PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/config và đòi khớp bốn chữ số cùng fallback từng dòng; hoặc xuất TSV từ input không nhãn. Input model có thể là ZIP grid; reference results nằm ở dev/results_bundle.zip trong cùng ZIP. Không tự score test/nộp CodaBench hoặc ensemble. Source delivery chỉ có notebooks/README, JSON ready và literature decision; không có dữ liệu/model. PR/review PREDICT tuần5 vẫn chưa được xác nhận; lần thử connector13/12 trả403.
+Ngày15/12 đã đọc bốn output Dataset version1 do người dùng cung cấp, đủ36 full dev run. Ban đầu API403, lần kiểm lại đọc được; không suy ra trạng thái hiện tại từ lần lỗi trước. Agent tải8.506.256 bytes file nhỏ, kiểm fingerprint theo CONTENTS inventory gốc, source ID/order/gold/context, config/split và metrics tính lại khớp cho36/36 run; cùng environment, test không load. Không tải weights hoặc kiểm độc lập full model archive CRC/digest; thông tin model ZIP trong queue chỉ là exporter-reported. Chưa replay pretrained checkpoint.
+
+B2 mean Spearman trên dev504/231: BERT modifier/head/PV0,4676/0,5816/0,4972; RoBERTa0,5101/0,5492/0,5272; DeBERTa-v3 0,5329/0,6676/0,6093. DeBERTa-v3 dẫn đầu trong nhóm B2 trên ba output, nhưng B1 DeBERTa modifier0,5451 cao hơn B2; không kết luận context luôn giúp. Đây là mean qua ba seed, chưa có CI hoặc official-test evidence. CSV và audit metadata nằm ở \code{scripts/week7/dat/GRID_*}; context-bearing downloads chỉ cache ngoài Git.
+
+PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/config, phải khớp bốn chữ số và fallback từng dòng. Kaggle đã giải nén cả model và nested results_bundle; file05 được sửa auto-find folder theo TASK/MODEL/FAMILY/SEED, nhận reference ZIP hoặc folder và thêm FAMILY vào output path. Raw Dataset và output Dataset được dùng trực tiếp trong Kaggle, không cần tải/upload lại hàng GB. Bốn train notebook byte-identical, không train lại. Không tự score test/nộp CodaBench/ensemble. Source delivery không chứa data/weights; PR/review tuần5 chưa được xác nhận ở task này.
 
 \section{Change log}
 
@@ -1040,6 +1044,20 @@ PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/c
 \textbf{Known limitations.} Nine full runs/file có thể bị giới hạn bởi tài nguyên session; completed ZIP được bảo toàn nhưng partial không tự resume. Downloads bỏ optimizer/resume state để giảm disk. Dataset người dùng chọn khác plan nhóm; kết quả cần ghi đúng split. Streamlit không có nên web test skip, native TeX không có nên chưa build PDF.
 
 \textbf{Next action.} Người dùng upload JSON mới vào Dataset hiện tại, import từng GRID notebook vào session riêng, GPU/Internet, SaveAndRunAll; phân tích dev của36 runs để chọn hệ cuối trước khi mở test.
+
+\subsection*{2026-12-15 --- v0.16.0 --- Verify all Kaggle dev results and support expanded references}
+
+\textbf{Scope.} Audit36 runs từ bốn Dataset version1 bằng file nhỏ; sửa file05 cho cấu trúc Kaggle-expanded model/results. Không tải weights hoặc chạy train.
+
+\textbf{Files.} Thêm \code{audit_kaggle_results.py}, audit metadata và CSV run/summary; update predict runner/builder/notebook, README/report/handoff và delivery status. Bốn GRID notebooks giữ nguyên byte.
+
+\textbf{Evidence.}36/36 dev metrics tái tính khớp; source/manifest/config/order/gold/context và small-file fingerprints khớp; same environment, no test. Tải8.506.256 bytes thay vì khoảng20GB weights. Full suite56 passed,1 skipped; regression tests cho expanded folder/ZIP, auto-find đúng model và duplicate-folder rejection.
+
+\textbf{Artifact.} \code{week7_dat_3backbones_3seeds_20261215.zip} và standalone \code{05_PREDICT_REPLAY_week7.ipynb}; exact bytes/version ở delivery metadata. Không có pretrained inference result mới.
+
+\textbf{Known limitations.} Chưa independently verify model weights/archive integrity hoặc replay checkpoint; CI chưa tính, không khóa final/test từ mean dev. API quyền đọc có thể thay đổi; audit pin version1. Native TeX không có, chưa build PDF; Streamlit thiếu nên web module skip.
+
+\textbf{Next action.} File05 AddInput raw Dataset và output Dataset, chọn TASK/MODEL/FAMILY/SEED, RunAll để kiểm pretrained DEV_REPLAY_PASS; phân tích uncertainty trước quyết định final. Không cần train lại4 notebook.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}

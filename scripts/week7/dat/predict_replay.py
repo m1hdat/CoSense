@@ -5,8 +5,25 @@ import io
 import json
 import tempfile
 import zipfile
+from pathlib import Path
 import numpy as np
 import pandas as pd
+
+
+def read_dev_reference(path):
+    path = Path(path)
+    required = ('split_manifest.json','run_metadata.json','predictions.tsv')
+    if path.is_dir():
+        if any(not (path/name).is_file() for name in required):
+            raise ValueError('Reference folder must contain split_manifest.json, run_metadata.json and predictions.tsv.')
+        payload = {name:(path/name).read_bytes() for name in required}
+    else:
+        with zipfile.ZipFile(path) as archive:
+            if archive.testzip() is not None:
+                raise ValueError('Reference results CRC failed.')
+            payload = {name:archive.read(name) for name in required}
+    return (json.loads(payload['split_manifest.json']),json.loads(payload['run_metadata.json']),
+            pd.read_csv(io.BytesIO(payload['predictions.tsv']),sep='\t',dtype={'context_id':str}))
 
 
 def compare_dev_replay(frame, reference, labels):
@@ -37,12 +54,7 @@ def run_week7_prediction():
         raw_path = folder/f'en-{TASK}-train.tsv'
         if hashlib.sha256(raw_path.read_bytes()).hexdigest() != info['files_sha256'][raw_path.name]:
             raise ValueError('Input TSV hash differs from dataset_info.json.')
-        with zipfile.ZipFile(RESULTS_PATH) as archive:
-            if archive.testzip() is not None:
-                raise ValueError('Reference results CRC failed.')
-            ref_manifest = json.loads(archive.read('split_manifest.json'))
-            ref_meta = json.loads(archive.read('run_metadata.json'))
-            reference = pd.read_csv(io.BytesIO(archive.read('predictions.tsv')), sep='\t', dtype={'context_id': str})
+        ref_manifest,ref_meta,reference = read_dev_reference(RESULTS_PATH)
         if ref_manifest != manifest:
             raise ValueError('Reference results and Input Dataset have different frozen splits.')
         if (ref_meta['task'], ref_meta['model'], ref_meta['seed']) != (TASK, MODEL, SEED):

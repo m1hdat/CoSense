@@ -1,11 +1,11 @@
-# Tuần 7, Đạt: 4 notebook full grid, mỗi file9 ZIP
+# Tuần 7, Đạt: audit36 full dev run, còn pretrained replay
 
-- **Đã làm:** theo yêu cầu mới, bốn notebook tự full3backbones ×3seeds;9 ZIP mỗi file, JSON ready/embedded fallback, internal test đóng. Exporter giữ checkpoint+dev results, bỏ resume, kiểm archive rồi cleanup run-owned scratch; skip ZIP đã hoàn tất.
-- **Kaggle:** chưa chạy full grid pretrained trên GPU; chưa có saved version. Kiểm CPU tiny-model training/export/reload không phải research run.
-- **Kết luận:** source và JSON chạy grid đã chuẩn bị/xác minh local, chưa có kết quả36 run hoặc winner cuối. [Report](../../reports/week7/Dat.md).
-- **Backbone:** BERT reference, DeBERTa-v3 research candidate ưu tiên (paper ICLR2023/A*), thêm RoBERTa comparator; không gọi paper RoBERTa gốc là A*. Không suy ra model thắng chỉ từ venue.
-- **Còn dở:** chạy36 full run theo grid người dùng chọn, phân tích dev và chọn hệ cuối trước khi mở test; không tự xác nhận approval/merge của nhóm.
+- **Đã làm:** kiểm4 Dataset version1, đủ36 run, metrics tính lại khớp trên source504/231; cùng environment, không load test. Chỉ tải8,51MB file nhỏ, không tải weights.
+- **Kaggle:** [NN B1](https://www.kaggle.com/datasets/minhdat27/nn-b1-output), [NN B2](https://www.kaggle.com/datasets/minhdat27/nn-b2-output), [PV B1](https://www.kaggle.com/datasets/jamel27/pv-b1-output), [PV B2](https://www.kaggle.com/datasets/jamel27/pv-b2-output). Dataset version evidence, không suy đoán notebook IDs.
+- **Kết luận:** grid dev đã có kết quả; DeBERTa-v3 B2 dẫn đầu ba mean output trong nhóm B2. B1 DeBERTa tốt hơn B2 ở NN modifier. Không suy ra context luôn giúp hoặc khác biệt có ý nghĩa thống kê. [Report](../../reports/week7/Dat.md).
+- **File05:** hỗ trợ Kaggle-expanded results folder, auto-find model theo TASK/MODEL/FAMILY/SEED. Bốn train notebook giữ nguyên byte, không train lại.
+- **Còn dở:** pretrained checkpoint replay/inference, uncertainty analysis và quyết định final trước khi mở test. Không báo model ZIP hash/CRC là đã kiểm độc lập; không tự xác nhận approval/merge nhóm.
 
 ## Chạy lại
 
-Đọc [README](../../scripts/week7/dat/README.md). Thêm recipe_final.json mới vào Dataset hiện tại, import4 file GRID riêng, GPU+Internet, Save&RunAll; không sửa seed/smoke. Mỗi ZIP có dev/results_bundle.zip để phân tích và làm reference cho file05 PREDICT.
+Đọc [README](../../scripts/week7/dat/README.md). Audit: `python -X utf8 scripts/week7/dat/audit_kaggle_results.py --reference-root <local-reference>`; file có context cache ngoài Git. File05: Add Input raw Dataset và output cần dùng, chọn TASK/MODEL/FAMILY/SEED rồi RunAll; mặc định NN B2 DeBERTa-v3 seed42. Expected DEV_REPLAY_PASS, không train.

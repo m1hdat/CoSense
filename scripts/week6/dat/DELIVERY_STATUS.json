@@ -1,12 +1,12 @@
 {
-  "prepared_on": "2026-12-14",
+  "prepared_on": "2026-12-15",
   "branch": "mdat/week6",
   "tests": {
-    "full_suite_passed": 53,
+    "full_suite_passed": 56,
     "skipped": 1,
     "failed": 0,
     "skip_reason": "streamlit not installed; web test module skipped",
-    "new_contract_tests_passed": 18
+    "new_contract_tests_passed": 21
   },
   "week6": {
     "status": "RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT",
@@ -34,9 +34,11 @@
     "week5_pr_error": "GitHub connector 403 Resource not accessible by integration"
   },
   "week7": {
-    "status": "FULL_DEV_GRID_SOURCE_READY",
+    "status": "GRID_DEV_RESULTS_VERIFIED_REPLAY_PENDING",
     "final_recipe_verified_merged": false,
-    "gpu_runs_executed": 0,
+    "gpu_training_executed_by_agent": 0,
+    "user_gpu_runs_reported_completed": 36,
+    "dev_results_independently_verified": 36,
     "templates": 4,
     "predict_notebooks": 1,
     "backbones": [
@@ -66,8 +68,12 @@
     "excludes_resume_from_downloads": true,
     "local_tiny_model_queue_jobs_tested": 18,
     "tiny_fixture_backbone": "random BERT; not pretrained-family performance validation",
-    "actual_pretrained_gpu_grid_executed": false,
-    "actual_dev_replay_executed": false
+    "pretrained_model_weights_independently_verified": false,
+    "actual_dev_replay_executed": false,
+    "dataset_sources_version": 1,
+    "results_audit": "scripts/week7/dat/GRID_RESULTS_AUDIT.json",
+    "predict_accepts_expanded_reference_folder": true,
+    "predict_model_auto_discovery": true
   },
   "pretrained_checkpoint_inference_executed_this_task": false,
   "synthetic_checkpoint_inference_tested": true,
@@ -89,10 +95,10 @@
       ]
     },
     {
-      "name": "week7_dat_3backbones_3seeds_20261214.zip",
-      "version": "week7_dat_3backbones_3seeds_20261214",
-      "bytes": 132385,
-      "sha256": "85762cdde649917f4b4d2a8a3648c4869d1ba991249e0d8cf955898db3f56ece",
+      "name": "week7_dat_3backbones_3seeds_20261215.zip",
+      "version": "week7_dat_3backbones_3seeds_20261215",
+      "bytes": 132952,
+      "sha256": "aa0a1a6d8987a28682a8d5d0f667bbc200ef24f1856f37abf34c1dba3193f782",
       "crc_ok": true,
       "notebook_count": 5,
       "members": [

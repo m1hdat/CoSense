@@ -83,6 +83,41 @@ def test_replay_rejects_wrong_id_fallback_and_prediction():
         compare(changed, frame, ['Avg'])
 
 
+@pytest.mark.parametrize('expanded',[True,False])
+def test_dev_reference_accepts_kaggle_expanded_folder_or_zip(tmp_path,expanded):
+    import zipfile
+    tree = ast.parse((HERE/'predict_replay.py').read_text(encoding='utf-8'))
+    tree.body = [node for node in tree.body if isinstance(node,(ast.Import,ast.ImportFrom,ast.FunctionDef))]
+    ns = {};exec(compile(tree,'replay_readers','exec'),ns)
+    payload={'run_metadata.json':json.dumps({'task':'pv','seed':42}),
+             'split_manifest.json':json.dumps({'fixture':True}),
+             'predictions.tsv':'context_id\tpred_Avg\tfallback_reason\n001\t1.5\t\n002\t2.5\tambiguous\n'}
+    if expanded:
+        ref=tmp_path/'dev';ref.mkdir()
+        for name,data in payload.items():(ref/name).write_text(data,encoding='utf-8')
+    else:
+        ref=tmp_path/'results.zip'
+        with zipfile.ZipFile(ref,'w') as z:
+            for name,data in payload.items():z.writestr(name,data)
+    manifest,meta,frame=ns['read_dev_reference'](ref)
+    assert manifest=={'fixture':True} and meta['task']=='pv'
+    assert frame.context_id.tolist()==['001','002'] and frame.pred_Avg.tolist()==[1.5,2.5]
+
+
+def test_predict_configuration_finds_exact_backbone_seed_folder(tmp_path):
+    nb=json.loads((HERE/'05_PREDICT_REPLAY_week7.ipynb').read_text(encoding='utf-8'))
+    source=next(''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code' and ''.join(c['source']).startswith("TASK = 'nn'"))
+    source=source.replace('/kaggle/input',tmp_path.as_posix())
+    run=tmp_path/'dataset'/'NN_DeBERTaV3_B2_seed42_full';run.mkdir(parents=True)
+    (run/'best.pt').write_bytes(b'not loaded by config test');(run/'dev').mkdir()
+    ns={'Path':Path};exec(source,ns)
+    assert ns['MODEL_PATH']==run and ns['RESULTS_PATH']==run/'dev'
+    assert ns['EXPECTED_BACKBONE']=='microsoft/deberta-v3-base'
+    other=tmp_path/'duplicate'/'NN_DeBERTaV3_B2_seed42_full';other.mkdir(parents=True);(other/'best.pt').write_bytes(b'not loaded')
+    with pytest.raises(ValueError,match='2 matching folders'):
+        exec(source,{'Path':Path})
+
+
 def test_five_source_only_notebooks_and_grid_data_gate_order():
     paths = sorted(HERE.glob('*.ipynb'))
     assert len(paths) == 5

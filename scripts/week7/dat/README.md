@@ -37,7 +37,9 @@ Chạy lại trong cùng session sẽ kiểm và bỏ qua archive đã hoàn t�
 
 ## PREDICT/replay
 
-Chạy notebook05 khi đã có output cần replay, điền TASK/MODEL/SEED và EXPECTED_BACKBONE đúng run. Upload/giải nén một ZIP grid vào Input: MODEL_PATH trỏ ZIP hoặc thư mục có best.pt; RESULTS_PATH trỏ `dev/results_bundle.zip` bên trong cùng run. MODEL_PREFIX=None khi ZIP chỉ có một best.pt. Không dùng model của task/seed khác.
+Đã kiểm4 Dataset output version1, đủ36 full dev run. Không cần tải4–5GB mỗi bộ về máy. Trong notebook05 Add Input `minhdat27/cosense-data` và output Dataset cần replay, chọn TASK/MODEL/FAMILY/SEED; model/results folder tự tìm trong `/kaggle/input`. Mặc định NN/B2/DeBERTaV3/seed42; EXPECTED_BACKBONE tự khớp FAMILY.
+
+Kaggle giải nén cả model ZIP và nested results_bundle.zip: file05 mới đọc trực tiếp thư mục này. MODEL_PATH cũng nhận ZIP, RESULTS_PATH nhận ZIP hoặc folder có predictions.tsv/run_metadata.json/split_manifest.json; có thể đặt rõ nếu auto-find thấy nhiều bản. Output dir có FAMILY để không đụng tên khi replay nhiều backbone. Không thay hoặc train lại4 notebook GRID.
 
 - `MODE='replay_dev'`: tự tạo feature-only dev từ Dataset, không đưa gold/Std vào input inference; reference phải cùng split/task/model/seed/config. So dự đoán đến 4 chữ số và fallback từng dòng. Dừng nếu khác; không gọi test scorer.
 - `MODE='unlabeled'`: điền INPUT_PATH bằng TSV không gold/Std, xuất `en-<task>-pred.tsv` và manifest. Không tự nộp CodaBench.
