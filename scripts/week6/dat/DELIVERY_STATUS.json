@@ -2,24 +2,24 @@
   "prepared_on": "2026-12-14",
   "branch": "mdat/week6",
   "tests": {
-    "full_suite_passed": 47,
+    "full_suite_passed": 48,
     "skipped": 1,
     "failed": 0,
     "skip_reason": "streamlit not installed; web test module skipped",
-    "new_contract_tests_passed": 12
+    "new_contract_tests_passed": 13
   },
   "week6": {
-    "status": "PARTIAL",
+    "status": "RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT",
     "smoke_runs_verified": 3,
-    "received_full_runs": 3,
+    "received_full_runs": 5,
     "reusable_existing_bert_full_runs": 4,
-    "distinct_required_full_runs_verified": 5,
+    "distinct_required_full_runs_verified": 7,
     "required_full_runs": 7,
-    "remaining_roberta_nn_full_seeds": [
-      43,
-      44
-    ],
+    "remaining_roberta_nn_full_seeds": [],
     "saved_version_urls_missing": true,
+    "evidence_handoff": "user_confirmed_uploaded_to_drive",
+    "drive_independently_verified": false,
+    "additional_kaggle_urls_required_by_user": false,
     "user_selected_dev_rows": {
       "nn": 504,
       "pv": 231
@@ -52,8 +52,8 @@
     {
       "name": "week6_dat_full_ready_20261214.zip",
       "version": "week6_dat_full_ready_20261214",
-      "bytes": 74827,
-      "sha256": "359cb1bb3ee45ecfc2a72a8fd3246e53b8697023be546a85c3f4072c18ae66b7",
+      "bytes": 75252,
+      "sha256": "4d537122319824cf6eb4eb92823638ec2d38e47c3674b03c3f5ed3e05255f1a8",
       "crc_ok": true,
       "notebook_count": 3,
       "members": [

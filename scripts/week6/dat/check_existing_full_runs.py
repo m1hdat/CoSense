@@ -71,7 +71,7 @@ def main():
                 with z.open(mapping['prefix'] + 'best.pt') as f:
                     require(digest_stream(f) == mapping['best_pt_sha256'], 'Best checkpoint hash mismatch')
         print('PASS existing full results and model hashes:', task, 'B2 seeds43/44', flush=True)
-    result = dict(verified_on='2026-12-13', status='FOUR_BERT_FULL_RUNS_REUSABLE_FOR_504_231',
+    result = dict(verified_on='2026-12-14', status='FOUR_BERT_FULL_RUNS_REUSABLE_FOR_504_231',
                   team_plan_505_236_satisfied=False, remaining_full_runs=['RoBERTa NN B2 seed42', 'RoBERTa NN B2 seed43', 'RoBERTa NN B2 seed44'],
                   saved_version_urls_still_missing=True, runs=runs)
     Path(__file__).with_name('EXISTING_FULL_VERIFICATION.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

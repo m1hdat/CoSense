@@ -44,3 +44,13 @@ def test_audit_rejects_smoke_even_if_archive_is_named_full(tmp_path):
         run[role+'_sha'] = hashlib.sha256(p.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match='smoke/full mode'):
         full.audit(run, tmp_path, tmp_path, smoke=False)
+
+
+def test_positive_average_does_not_override_negative_seed_in_backbone_rule():
+    spec = importlib.util.spec_from_file_location('week6_summary', HERE/'summarize_roberta_nn.py')
+    summary = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(summary)
+    assert summary.decision_from_gains([-.004, .071, .060]) == 'fails_required_positive_gain_all_seeds'
+    assert summary.decision_from_gains([.01, -.08, -.03]) == 'fails_required_positive_gain_all_seeds'
+    assert summary.decision_from_gains([0.0, .02, .03]) == 'fails_required_positive_gain_all_seeds'
+    assert summary.decision_from_gains([.01, .02, .03]) == 'requires_ci_and_rmse_checks'
