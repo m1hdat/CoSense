@@ -32,18 +32,19 @@ def package(week, name, expected_notebooks, extra):
         for item in files:
             if z.read(item.name) != item.read_bytes():
                 raise ValueError('Delivery bytes differ from reviewed source')
-    return dict(name=path.name, version=f'week{week}-20261213', bytes=path.stat().st_size,
+    return dict(name=path.name, version=path.stem, bytes=path.stat().st_size,
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(), crc_ok=True,
                 notebook_count=len(notebooks), members=[f.name for f in files])
 
 
 if __name__ == '__main__':
     evidence = dict(
-        prepared_on='2026-12-13', branch='mdat/week6',
-        tests=dict(full_suite_passed=45, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
-                   new_contract_tests_passed=10),
-        week6=dict(status='PARTIAL', smoke_runs_verified=3, received_full_runs=0, reusable_existing_bert_full_runs=4,
-                   remaining_roberta_nn_full_seeds=[42, 43, 44], saved_version_urls_missing=True,
+        prepared_on='2026-12-14', branch='mdat/week6',
+        tests=dict(full_suite_passed=47, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
+                   new_contract_tests_passed=12),
+        week6=dict(status='PARTIAL', smoke_runs_verified=3, received_full_runs=3, reusable_existing_bert_full_runs=4,
+                   distinct_required_full_runs_verified=5, required_full_runs=7,
+                   remaining_roberta_nn_full_seeds=[43, 44], saved_version_urls_missing=True,
                    user_selected_dev_rows=dict(nn=504, pv=231), team_plan_dev_rows=dict(nn=505, pv=236),
                    team_plan_satisfied=False, source_notebooks_default_smoke=False,
                    week5_pr_created=False, week5_pr_error='GitHub connector 403 Resource not accessible by integration'),
@@ -52,7 +53,7 @@ if __name__ == '__main__':
                    default_smoke=True, full_requires_recorded_locked_recipe=True,
                    github_approval_automatically_verified=False, actual_dev_replay_executed=False),
         checkpoint_inference_executed_this_task=False, native_tex_available=False, pdf_built=False,
-        packages=[package(6, 'week6_dat_full_ready_20261213.zip', 3, ['README.md']),
+        packages=[package(6, 'week6_dat_full_ready_20261214.zip', 3, ['README.md']),
                   package(7, 'week7_dat_preparation_20261213.zip', 5, ['README.md', 'recipe_final.template.json'])])
     Path(__file__).with_name('DELIVERY_STATUS.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
     for p in evidence['packages']:

@@ -61,11 +61,12 @@ def compare_metrics(actual, expected):
         require(actual == expected, 'Metric metadata differs')
 
 
-def audit(run, downloads, reference):
+def audit(run, downloads, reference, *, smoke=True):
     tag, task = run['tag'], run['task']
-    paths = {role: downloads / f'{tag}_smoke_{role}.zip' for role in ('complete', 'results')}
+    mode = 'smoke' if smoke else 'full'
+    paths = {role: downloads / f'{tag}_{mode}_{role}.zip' for role in ('complete', 'results')}
     if not paths['results'].is_file() and task == 'pv':
-        paths['results'] = downloads / f'{tag}_smoke_results (1).zip'
+        paths['results'] = downloads / f'{tag}_{mode}_results (1).zip'
     for role, path in paths.items():
         require(path.stat().st_size == run[role + '_bytes'], role + ' size mismatch')
         with path.open('rb') as f:
@@ -77,20 +78,32 @@ def audit(run, downloads, reference):
         manifest = json.loads(z.read('split_manifest.json'))
         require((metadata['task'], metadata['model'], metadata['seed']) == (task, 'B2', run['seed']), 'Run identity mismatch')
         cfg = metadata['config']
-        require(cfg['backbone'] == run['backbone'] and cfg['smoke'] is True and cfg['epochs'] == 1 and cfg['smoke_rows'] == 16, 'Not the expected smoke run')
-        require(set(metadata['actual_split_ids']) == {'train', 'dev'}, 'Smoke loaded unexpected partitions')
-        require(all(len(ids) == 16 for ids in metadata['actual_split_ids'].values()), 'Wrong smoke coverage')
+        require(cfg['backbone'] == run['backbone'] and cfg['smoke'] is smoke, 'Wrong backbone or smoke/full mode')
+        require(cfg['epochs'] == (1 if smoke else 8), 'Wrong epoch budget')
+        if smoke:
+            require(cfg.get('smoke_rows') == 16, 'Wrong smoke row limit')
+        else:
+            expected_cfg = dict(backbone=run['backbone'],
+                                revision={'bert-base-uncased': '86b5e0934494bd15c9632b12f734a8a67f723594',
+                                          'FacebookAI/roberta-base': 'e2da8e2f811d1448a5b465c236feacd80ffbac7b'}[run['backbone']],
+                                seed=run['seed'], lr=2e-5, batch_size=8, accumulation=2, epochs=8,
+                                patience=2, max_length=128, layer=-1, smoke=False, allow_cpu=False,
+                                fallback='expression', log_every_batches=20)
+            require(cfg == expected_cfg, 'Full config differs from the prepared Week 6 recipe')
+        require(set(metadata['actual_split_ids']) == {'train', 'dev'}, 'Run loaded unexpected partitions')
         require(metadata['device'] == 'Tesla T4', 'Unexpected device')
         local_manifest = json.loads((reference / f'data/splits/{task}/split_manifest.json').read_text(encoding='utf-8-sig'))
         require(manifest == local_manifest, 'Reference split mismatch')
         raw = load_records(reference / f'data/train/en-{task}-train.tsv', task)
         by_id = {r['context_id']: r for r in raw}
         for split in ('train', 'dev'):
-            expected_ids = [r['context_id'] for r in raw if r['context_id'] in set(manifest['partitions'][split])][:16]
-            require(metadata['actual_split_ids'][split] == expected_ids, 'Smoke ID selection/order mismatch')
+            expected_ids = [r['context_id'] for r in raw if r['context_id'] in set(manifest['partitions'][split])]
+            if smoke:
+                expected_ids = expected_ids[:16]
+            require(metadata['actual_split_ids'][split] == expected_ids, 'Run ID selection/order mismatch')
         frame = pd.read_csv(io.BytesIO(z.read('predictions.tsv')), sep='\t', dtype={'context_id': str})
         ids = metadata['actual_split_ids']['dev']
-        require(len(frame) == 16 and frame.context_id.tolist() == ids, 'Prediction ID/order mismatch')
+        require(len(frame) == len(ids) and frame.context_id.tolist() == ids, 'Prediction ID/order mismatch')
         require(set(frame['task']) == {task} and set(frame['model']) == {'B2'} and set(frame['seed']) == {run['seed']} and set(frame['split']) == {'dev'}, 'Prediction identity mismatch')
         labels = metadata['output_order']
         for j, label in enumerate(labels):
@@ -99,12 +112,15 @@ def audit(run, downloads, reference):
         require(frame['context'].tolist() == [by_id[i]['context'] for i in ids], 'Source context mismatch')
         measured, _ = evaluate(frame, task)
         compare_metrics(measured, json.loads(z.read('metrics.json')))
+        history = pd.read_csv(io.BytesIO(z.read('training_history.csv')))
+        require(len(history) >= 1 and len(history) <= cfg['epochs'], 'Invalid training history length')
+        require(metadata['best_epoch'] in history.epoch.tolist(), 'Best epoch missing from training history')
         result_bytes = paths['results'].read_bytes()
         result_members = {name: z.read(name) for name in RESULT_MEMBERS}
     with zipfile.ZipFile(paths['complete']) as z:
         require(len(z.namelist()) == len(COMPLETE_MEMBERS) and set(z.namelist()) == COMPLETE_MEMBERS, 'Complete inventory mismatch')
         contents = json.loads(z.read('CONTENTS.json'))
-        require((contents['task'], contents['model'], contents['seed'], contents['smoke']) == (task, 'B2', run['seed'], True), 'CONTENTS identity mismatch')
+        require((contents['task'], contents['model'], contents['seed'], contents['smoke']) == (task, 'B2', run['seed'], smoke), 'CONTENTS identity mismatch')
         items = contents['files']
         require(len(items) == len(COMPLETE_MEMBERS) - 1 and {i['name'] for i in items} == COMPLETE_MEMBERS - {'CONTENTS.json'}, 'CONTENTS inventory mismatch')
         for item in items:
@@ -121,14 +137,16 @@ def audit(run, downloads, reference):
         top = json.loads(z.read('run_metadata.json'))
         require((top['task'], top['model'], top['seed'], top['config']) == (task, 'B2', run['seed'], cfg), 'Complete metadata mismatch')
     return dict(tag=tag, task=task, model='B2', seed=run['seed'], backbone=run['backbone'],
-                status='SMOKE_ARCHIVES_VERIFIED', smoke=True, train_rows=16, dev_rows=16,
+                status=('SMOKE' if smoke else 'FULL') + '_ARCHIVES_VERIFIED', smoke=smoke,
+                train_rows=len(metadata['actual_split_ids']['train']), dev_rows=len(ids),
                 full_partition_rows={k: len(v) for k, v in manifest['partitions'].items()},
                 user_sizes_hashes_match=True, complete_crc_inventory_ok=True,
                 embedded_results_match=True, reference_ids_gold_context_match=True,
                 metrics_recomputed_match=True, test_loaded=False, checkpoint_inference_tested=False,
                 saved_version_url=None, device=metadata['device'], packages=metadata['packages'],
                 elapsed_seconds=metadata['elapsed_seconds_this_invocation'],
-                preprocessing=metadata['preprocessing'], smoke_metrics=measured,
+                preprocessing=metadata['preprocessing'], **({'smoke_metrics': measured} if smoke else {'full_metrics': measured}),
+                best_epoch_index=metadata['best_epoch'], epochs_executed=len(history),
                 files={role: dict(name=path.name, bytes=path.stat().st_size, sha256=run[role + '_sha']) for role, path in paths.items()})
 
 
