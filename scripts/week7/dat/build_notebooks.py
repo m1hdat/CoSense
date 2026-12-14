@@ -114,22 +114,34 @@ Input model paths must point to your own trusted checkpoint files. Default ALLOW
 '''), setup,
              cell('code', '''TASK = 'nn'  # or pv
 MODEL = 'B2'  # or B1
+FAMILY = 'DeBERTaV3'  # BERT, RoBERTa, DeBERTaV3
 SEED = 42
 MODE = 'replay_dev'  # or unlabeled
-MODEL_PATH = Path('')  # Full model/complete ZIP or checkpoint directory from Add Input.
+MODEL_PATH = None  # Auto-find the matching expanded model in /kaggle/input; or set an explicit Path.
 MODEL_PREFIX = None  # Auto-detect one best.pt; specify a prefix for combined model archives.
-RESULTS_PATH = Path('')  # The corresponding results ZIP (required for replay_dev).
+RESULTS_PATH = None  # Auto-use MODEL_PATH/dev for expanded Dataset output; or set ZIP/folder explicitly.
 INPUT_PATH = Path('')  # Feature-only TSV (required for unlabeled).
 DATA_ROOT = Path('/kaggle/input/datasets/minhdat27/cosense-data')
-OUTPUT_DIR = Path(f'/kaggle/working/week7_predict_{TASK}_{MODEL}_seed{SEED}')
+OUTPUT_DIR = Path(f'/kaggle/working/week7_predict_{TASK}_{FAMILY}_{MODEL}_seed{SEED}')
 ALLOW_SMOKE_CHECKPOINT = False  # True only for an explicitly labelled smoke replay.
-EXPECTED_BACKBONE = None  # Set to the backbone chosen by the merged final recipe.
+EXPECTED_BACKBONE = {'BERT':'bert-base-uncased','RoBERTa':'FacebookAI/roberta-base','DeBERTaV3':'microsoft/deberta-v3-base'}[FAMILY]
+RUN_TAG = f'{TASK.upper()}_{FAMILY}_{MODEL}_seed{SEED}_full'
+if MODEL_PATH is None:
+    roots = [p.parent for p in Path('/kaggle/input').rglob('best.pt') if p.parent.name == RUN_TAG]
+    if len(roots) != 1:
+        raise ValueError(f'Attach the output Dataset containing {RUN_TAG}, or set MODEL_PATH explicitly. Found {len(roots)} matching folders.')
+    MODEL_PATH = roots[0]
+MODEL_PATH = Path(MODEL_PATH)
+if RESULTS_PATH is None and MODEL_PATH.is_dir():
+    RESULTS_PATH = MODEL_PATH/'dev'
+if RESULTS_PATH is not None:
+    RESULTS_PATH = Path(RESULTS_PATH)
 if not MODEL_PATH.is_file() and not (MODEL_PATH/'best.pt').is_file():
     raise ValueError('Fill MODEL_PATH with the actual checkpoint ZIP or directory.')
 if MODE not in ('replay_dev', 'unlabeled'):
     raise ValueError('MODE must be replay_dev or unlabeled.')
-if MODE == 'replay_dev' and not RESULTS_PATH.is_file():
-    raise ValueError('Fill RESULTS_PATH with the matching dev results ZIP.')
+if MODE == 'replay_dev' and (RESULTS_PATH is None or not RESULTS_PATH.exists()):
+    raise ValueError('RESULTS_PATH must be the matching dev results ZIP or expanded folder.')
 if MODE == 'unlabeled' and not INPUT_PATH.is_file():
     raise ValueError('Fill INPUT_PATH with a feature-only TSV.')
 '''), data, artifacts, train_helpers, cell('code', io_helpers),

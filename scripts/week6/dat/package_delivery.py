@@ -39,9 +39,9 @@ def package(week, name, expected_notebooks, extra):
 
 if __name__ == '__main__':
     evidence = dict(
-        prepared_on='2026-12-14', branch='mdat/week6',
-        tests=dict(full_suite_passed=53, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
-                   new_contract_tests_passed=18),
+        prepared_on='2026-12-15', branch='mdat/week6',
+        tests=dict(full_suite_passed=56, skipped=1, failed=0, skip_reason='streamlit not installed; web test module skipped',
+                   new_contract_tests_passed=21),
         week6=dict(status='RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT', smoke_runs_verified=3, received_full_runs=5, reusable_existing_bert_full_runs=4,
                    distinct_required_full_runs_verified=7, required_full_runs=7,
                    remaining_roberta_nn_full_seeds=[], saved_version_urls_missing=True,
@@ -50,7 +50,8 @@ if __name__ == '__main__':
                    user_selected_dev_rows=dict(nn=504, pv=231), team_plan_dev_rows=dict(nn=505, pv=236),
                    team_plan_satisfied=False, source_notebooks_default_smoke=False,
                    week5_pr_created=False, week5_pr_error='GitHub connector 403 Resource not accessible by integration'),
-        week7=dict(status='FULL_DEV_GRID_SOURCE_READY', final_recipe_verified_merged=False, gpu_runs_executed=0,
+        week7=dict(status='GRID_DEV_RESULTS_VERIFIED_REPLAY_PENDING', final_recipe_verified_merged=False,
+                   gpu_training_executed_by_agent=0,user_gpu_runs_reported_completed=36,dev_results_independently_verified=36,
                    templates=4, predict_notebooks=1, backbones=['BERT','RoBERTa','DeBERTaV3'],seeds=[42,43,44],
                    runs_per_notebook=9, full_grid_runs_required=36, output_zips_per_notebook=9,
                    default_smoke=False, evaluate_local_test=False, requires_approval_json=False,
@@ -58,14 +59,17 @@ if __name__ == '__main__':
                    primary_research_candidate='DeBERTaV3',final_model_selected=False,
                    excludes_resume_from_downloads=True,local_tiny_model_queue_jobs_tested=18,
                    tiny_fixture_backbone='random BERT; not pretrained-family performance validation',
-                   actual_pretrained_gpu_grid_executed=False,actual_dev_replay_executed=False),
+                   pretrained_model_weights_independently_verified=False,actual_dev_replay_executed=False,
+                   dataset_sources_version=1,results_audit='scripts/week7/dat/GRID_RESULTS_AUDIT.json',
+                   predict_accepts_expanded_reference_folder=True,predict_model_auto_discovery=True),
         pretrained_checkpoint_inference_executed_this_task=False, synthetic_checkpoint_inference_tested=True,
         native_tex_available=False, pdf_built=False,
         packages=[package(6, 'week6_dat_full_ready_20261214.zip', 3, ['README.md']),
-                  package(7, 'week7_dat_3backbones_3seeds_20261214.zip', 5, ['README.md', 'recipe_final.json','BACKBONE_DECISION.md'])])
+                  package(7, 'week7_dat_3backbones_3seeds_20261215.zip', 5, ['README.md', 'recipe_final.json','BACKBONE_DECISION.md'])])
     recipe = ROOT/'scripts/week7/dat/recipe_final.json'
     delivered_recipe = ROOT/'output/recipe_final.json'
     delivered_recipe.write_bytes(recipe.read_bytes())
+    (ROOT/'output/05_PREDICT_REPLAY_week7.ipynb').write_bytes((ROOT/'scripts/week7/dat/05_PREDICT_REPLAY_week7.ipynb').read_bytes())
     evidence['ready_recipe'] = dict(name=delivered_recipe.name,bytes=recipe.stat().st_size,
                                     sha256=hashlib.sha256(recipe.read_bytes()).hexdigest(),
                                     identical_to_reviewed_source=True,contains_private_data=False)
