@@ -1,23 +1,24 @@
-# Tuần 6 — Đạt: smoke audit và tái sử dụng baseline
+# Tuần 6 — Đạt: full-run audit ngày 14/12
 
-**Kết luận:** ba cấu hình đã qua smoke/artifact audit; bốn full BERT cũ có thể tái sử dụng trên split 504/231 người dùng chọn. **Tuần 6 chưa hoàn tất**: còn ba full RoBERTa NN, saved-version URLs và thống nhất split nhóm.
+**Kết luận:** ba cặp ZIP full mới đã kiểm đạt; kết hợp baseline cũ có **5/7 cấu hình full** trên split người dùng chọn NN504/PV231. **Chưa hoàn tất tuần 6:** thiếu RoBERTa NN seeds43/44, saved-version links và thống nhất split nhóm.
 
-| Run smoke | Train/dev | GPU | Training invocation (giây) | Dev fallback/truncation |
-|---|---:|---|---:|---:|
-| BERT B2 NN seed43 | 16/16 | Tesla T4 | 3,87 | 1/0 |
-| BERT B2 PV seed43 | 16/16 | Tesla T4 | 4,23 | 2/0 |
-| RoBERTa B2 NN seed42 | 16/16 | Tesla T4 | 4,30 | 1/0 |
+| Full run vừa nhận | Dev | Spearman modifier / head / PV | GPU | Phút train invocation | Best epoch |
+|---|---:|---|---|---:|---:|
+| BERT B2 NN seed43 | 504 | 0,4299 / 0,5960 / — | Tesla T4 | 4,26 | 1 |
+| BERT B2 PV seed43 | 231 | — / — / 0,5237 | Tesla T4 | 1,87 | 1 |
+| RoBERTa B2 NN seed42 | 504 | 0,4989 / 0,5624 / — | Tesla T4 | 11,68 | 7 |
 
-Thời gian từ run metadata, không phải wall-clock notebook. Cả ba dùng một epoch; không dùng Spearman smoke làm kết quả nghiên cứu. Saved-version links chưa được cung cấp.
+Thời gian từ metadata, không phải wall-clock Kaggle; epoch trình bày theo 1-based. Full budget 8 epochs, early stopping theo dev. Hai BERT seed43 có toàn bộ dự đoán trùng bản cũ, không phải hai seed độc lập mới. BERT NN/PV seed44 đã được xác minh ở lần audit trước. Chưa có đủ ba seed RoBERTa để kết luận đổi backbone; không dùng official/internal test để chọn model.
 
 ## Bằng chứng
 
-- Sáu ZIP khớp kích thước/hash do người dùng gửi, full CRC/member inventory và results nhúng; ID/order, gold/context khớp reference; metrics tính lại khớp. Không load internal test. Không giải nén/exécute `resume.pt`, chưa kiểm inference từ smoke checkpoint.
-- Bốn full BERT B2 NN/PV seed43/44: cấu hình full khớp notebook, split và toàn bộ dev prediction khớp reference; metrics tính lại khớp các field lịch sử, MAE được tính bổ sung vì export cũ chưa có field này. Model bundle và best.pt hashes khớp; không replay inference lại trong task này.
-- Evidence: [smoke](../../scripts/week6/dat/SMOKE_VERIFICATION.json), [full reuse](../../scripts/week6/dat/EXISTING_FULL_VERIFICATION.json). Không đưa ZIP/weights/context lên Git.
+- ZIP mới khớp kích thước/hash manifest người dùng, CRC toàn bộ members, inventory và results nhúng; config full đúng, không còn smoke row limit. ID/order/gold/context khớp reference, metrics tính lại khớp. PV bản `(1)` cùng hash, không tính thêm run.
+- Train/dev đầy đủ NN2479/504, PV1100/231; không load test. Dev fallback NN14, PV43; truncation 0. Chưa strict-load hoặc inference từ full checkpoint mới; không thực thi resume.pt.
+- Evidence: [full mới](../../scripts/week6/dat/FULL_VERIFICATION.json), [baseline reuse](../../scripts/week6/dat/EXISTING_FULL_VERIFICATION.json), [smoke lịch sử](../../scripts/week6/dat/SMOKE_VERIFICATION.json). ZIP/weights/context giữ ngoài Git.
+- Saved-version URLs chưa được cung cấp. Checklist nhóm hiện yêu cầu 505/236; chưa xác nhận nhóm chấp thuận bundle504/231. Không gộp kết quả hai split hoặc dùng so backbone trực tiếp.
 
-## Còn thiếu và bước tiếp theo
+## Còn thiếu
 
-Chạy RoBERTa NN B2 full seeds42/43/44 bằng [notebook](../../scripts/week6/dat/03_RoBERTa_B2_NN_week6.ipynb), lưu đúng saved version; không cần train lại bốn BERT đã xác minh nếu giữ cùng recipe/split. Split người dùng chọn 504/231 khác plan nhóm 505/236: các run này chưa đáp ứng checklist trên split kia, cần thống nhất trước bảng so backbone. PR/review PREDICT tuần 5 chưa được chứng minh hoàn tất; không tuyên bố recipe tuần 7 đã khóa.
+Chạy [RoBERTa NN B2](../../scripts/week6/dat/03_RoBERTa_B2_NN_week6.ipynb) full với SEED=43 và44, mỗi seed một version, SMOKE=False, test đóng; gửi ZIP và link saved version. Kế hoạch ghi quá hạn GPU mà chưa đủ ba seed thì giữ BERT: hiện chưa có đủ bằng chứng đổi backbone; khóa recipe là quyết định nhóm. PR/review PREDICT tuần5 chưa mở được qua connector403 ở lần thử13/12; chưa có bằng chứng mới về PR.
 
-Kiểm tra notebook và toàn bộ test suite được ghi trong `scripts/week6/dat/DELIVERY_STATUS.json`. Chưa chạy full GPU mới hoặc có điểm official test.
+Kết quả test và delivery: `scripts/week6/dat/DELIVERY_STATUS.json`. Week7 vẫn là preparation, chưa có recipe đã merge hoặc final-run evidence.
