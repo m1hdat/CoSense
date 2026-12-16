@@ -37,7 +37,7 @@ Giữ default API 2.000 draws để tương thích; CLI/bảng cuối dùng mặ
 | RoBERTa–BERT B2 NN/PV | Đủ từng seed và CI gộp3 fitted seeds |
 | Parity comparator cũ trên PV42 thật | PASS với `mae_macro`; không đồng nhất với row MAE |
 | Nhận xét ảnh hưởng `docs/RESULTS.md` | Đã ghi tại mục7; giữ số liệu cũ |
-| PR/review/merge vào main | Chưa; merge main vào nhánh làm việc chưa phải đưa công cụ vào main |
+| PR/review/công cụ vào main | Chưa; main đã được merge vào cuong-week5 bằng commit local, không còn merge pending. Đây không phải merge công cụ theo chiều ngược lại vào main |
 
 [comparisons.md](comparisons.md) có đủ A/B/gain/CI95/win fraction/valid draws/nhãn, cả4 metrics và macro MAE phụ. JSON có nguồn và config; không đưa câu dữ liệu lên Git.
 
@@ -142,7 +142,7 @@ Row MAE PV42 có gain=0.080650994178, CI95=[-0.032359927678; +0.198683163589]; �
 - Full manifest, metadata train/dev IDs, dev ID/gold/context khớp reference lịch sử. Metrics tái tính khớp trong1e-12; cùng một bộ environment metadata cho18 run, config ngoài training seed không đổi ở mỗi phía.
 - Provenance: [GRID_SOURCES.json](../../scripts/week5/cuong/GRID_SOURCES.json); nguồn envmatch/B3/train ban đầu: [SOURCES.json](../../scripts/week5/cuong/SOURCES.json). Không lưu signed URLs. Các endpoint notebook PV từng trả403; nguồn Dataset mới đã giải quyết thiếu dữ liệu, không còn dùng403 làm blocker số liệu.
 - **90 passed,2 skipped**; scorer38, completion6 và dataset14 tests đạt. Hai checkpoint tests cần torch/transformers chưa chạy. Chưa strict-load/replay weights, không khẳng định đã kiểm original model ZIP.
-- Diff/parse/link checks đạt. Implementation Report v0.12.7 chưa build PDF vì không có TeX engine. Không đổi project dependencies; venv phân tích nằm ngoài repo.
+- Diff/parse/link checks đạt. Implementation Report v0.12.9 chưa build PDF vì không có TeX engine. Không đổi project dependencies; venv phân tích nằm ngoài repo.
 
 ### Chạy lại
 
@@ -158,7 +158,7 @@ Giữ recipe và bảng điểm cũ, thêm liên kết CI vào `docs/RESULTS.md`
 ## 8. Bàn giao
 
 - JSON cuối: `results/week5_cuong_final/` (29 comparison JSON và3 file status/source/parity; ngoài Git). Bảng đầy đủ: [comparisons.md](comparisons.md).
-- [Handoff](../../handoff/week5/cuong.md). Đã gỡ các blocker số liệu; chưa PR/peer review/merge vào main. Bàn giao bằng commit local theo yêu cầu người dùng; chưa push.
+- [Handoff](../../handoff/week5/cuong.md). Đã gỡ các blocker số liệu; chưa PR/peer review/merge vào main. Bàn giao bằng commit và push nhánh cuong-week5 theo yêu cầu người dùng.
 - Giữ nguyên notebook của chủ notebook trên main; không merge nhánh Đạt vào workspace. Giờ GPU mới0; giờ làm tay chưa ghi nhận.
 
 ### Rà soát cuối trước commit — 16/12/2026
@@ -166,4 +166,28 @@ Giữ recipe và bảng điểm cũ, thêm liên kết CI vào `docs/RESULTS.md`
 - Thêm guard tự đối chiếu đầy đủ metadata train/dev IDs với manifest, từ chối train thiếu, dev trùng hoặc có partition test. Audit lại18 nguồn thực tế đã đạt.
 - Khi đối chiếu kết quả cũ, chỉ dung sai số thực tối đa1e-12; identity, counts và nhãn kết luận vẫn phải giống hệt. Tránh lỗi giả do roundoff giữa môi trường, vẫn từ chối thay đổi hiệu hoặc nhãn. Không đổi công thức metric/bootstrap, bảng số và29 JSON kết quả.
 - Kiểm độc lập690 fields A/B/gain bằng `evaluate` và macro group-MAE, cùng CI sign/coverage; tất cả đạt.12 JSON cũ giữ nguyên bytes, ma trận29 kết quả và parity thật PV42 qua gate.
-- Full suite90 passed,2 skipped; diff/link/AST và artifact scan đạt. Notebook và phần upstream của Phát khớp nguyên main. Commit bàn giao hoàn tất merge main sau rà soát theo yêu cầu; chưa push.
+- Full suite90 passed,2 skipped; diff/link/AST và artifact scan đạt. Notebook và phần upstream của Phát khớp nguyên main. Commit bàn giao đã hoàn tất merge main; nhánh cuong-week5 được push theo yêu cầu.
+
+## 9. Đối chiếu các mâu thuẫn người dùng gửi — 16/12/2026
+
+Phạm vi task này là tài liệu và mô tả công cụ Cương. Không sửa dữ liệu, manifest, notebook, thuật toán, app hoặc inference pipeline; không merge nhánh Đạt, các chỉnh sửa tài liệu được bàn giao bằng commit/push theo yêu cầu sau lượt rà soát. Điểm chuẩn đối chiếu là commit bàn giao local đã có; source code và artifact đang hiện diện trong workspace.
+
+| Nhận xét | Kết quả xác minh | Xử lý trong task này |
+|---|---|---|
+| Có hai split504/231 và505/236 | Đúng: metadata archive lịch sử có3490/1567 rows và partitions2479/504/507,1100/231/236; source specs builder hiện hành là3480/1557 train rows, các report canonical ghi505/236 dev | Ghi nhãn legacy rõ trong METRICS, RESULTS, design note và docstrings công cụ tái lập.29 CI đã cùng split lịch sử, không phát hiện trộn/cắt giao; không migrate hoặc tính lại |
+| Archive lịch sử chắc chắn là train cộng trial | Chênh đúng10 rows/2 targets mỗi task, phù hợp giả thuyết; chưa có official train/trial TSV riêng tại workspace để đối chiếu từng ID. Chỉ số đếm chưa đủ chứng minh thành phần archive | Làm mềm phát biểu quá chắc trong TeX; không chứng nhận legacy là official train-only và không xóa dòng/đổi split |
+| RESULTS cập nhật16/12 nhưng thiếu điểm canonical | Đúng là trang chỉ tổng hợp lịch sử; đây là thiếu nhãn phạm vi, không phải điểm tính sai | Đổi tiêu đề/phạm vi; dẫn tới report canonical của Phát, không chép/gộp bảng khác protocol |
+| METRICS/design dùng mốc504/231 như mốc hiện tại | Có chỗ diễn đạt dễ gây hiểu nhầm | Đổi thành ví dụ/mốc lịch sử; ghi không dùng làm đối chứng505/236 |
+| Danh sách metric đã xác nhận nhưng scorer parity chưa xác nhận | Hai mệnh đề có thể cùng đúng. Repo ghi nhận danh sách ngày12/11; chưa chứng minh parity số học với official scorer. Parity PV42 tuần5 chỉ so comparator nội bộ | Làm rõ ba phạm vi này trong METRICS, không tuyên bố đã chạy official scorer |
+| Changelog TeX trùng phiên bản | Đúng: bốn số phiên bản xuất hiện ở hai nhánh cục bộ Cương/Phát | Giữ nội dung/ngày/số phiên bản gốc; dùng mã `cuong/v...`, `phat/v...` và sắp theo ngày. Không suy thứ tự giờ trong cùng ngày |
+| Merge đang pending dù đã có commit | Có lỗi current-state trong TeX. Các câu trong log trước commit là ảnh chụp lịch sử; dòng40 của report nói công cụ chưa vào main, không nói merge pending | Sửa current-state và giải thích log. Main đã merge vào cuong-week5; công cụ vẫn chưa merge về main |
+| PDF v0.12.7 chưa build | Đúng, là giới hạn kiểm chứng chứ không phải mâu thuẫn logic | Bản v0.12.8 cũng ghi rõ chưa có PDF vì không có engine; không cài toolchain hoặc giả báo build thành công |
+| docs/README cũ và broken link | Đúng: còn trạng thái “PV chưa có”; đích `results/nn_B1_B2_seed42/README.md` không tồn tại.13 notebook và generator scripts cũng làm một số mô tả root README lỗi thời | Chưa sửa hướng dẫn/lộ trình chung; để người phụ trách cập nhật cùng pipeline |
+| Exporter5 file và3 file khác nhau | Đúng theo source notebook và inventory đã nhận; khác loại ZIP/resume contract, không thể dùng một mô tả chung | Không sửa RUN_GUIDE/exporter/notebook trong task Cương này; ghi để chủ pipeline xử lý |
+| English-only chưa rõ nhưng TeX nói được subset | Văn bản repo diễn đạt khác nhau; quyền dự thi cụ thể cần nguồn/điều kiện/ngày xác minh. Không xác nhận lại luật thi trong lượt này | Để người phụ trách task facts/rules review, không suy kết luận hiện hành từ hai câu trong docs |
+| Web không kiểm backbone khi ghép B1/B2 | Đúng qua static inspection: điều kiện chỉ kiểm model/task/seed, comparator kiểm split nhưng không nhận config backbone | Ngoài scope; giữ nguyên Streamlit và `compare_predictions` |
+| Project chưa có inference pipeline | Nói vậy quá rộng: nhánh này chưa có CLI chung dưới src, nhưng nhánh Đạt có PREDICT/replay/test-rehearsal code và report | Không triển khai hoặc merge pipeline người khác; chưa coi rehearsal là official-test completion |
+| Dev nhỏ, nhiều thử nghiệm dễ selection optimism | Là giới hạn phương pháp có thật, không phải mâu thuẫn hoặc bằng chứng code metric sai | Giữ CI exploratory/unadjusted, chưa đổi recipe hoặc mở test; không tự thiết kế thêm run |
+| System Python không có pytest nên kết quả90 tests không đúng | System Python không có pytest là đúng; venv phân tích tồn tại và full suite vừa đạt90 passed,2 skipped | Phân biệt interpreter/môi trường; không tạo data/, không cài deps vào system hoặc commit venv |
+
+**Kiểm chứng/số liệu giữ nguyên:** lần đối chiếu này full suite90 passed,2 skipped; các sửa `.py` chỉ là docstrings. Không chạy GPU, không tính lại CI;29 JSON kết quả/230 dòng metric giữ nguyên. Những điểm ngoài phạm vi được ghi lại để review, không bị coi là đã khắc phục.

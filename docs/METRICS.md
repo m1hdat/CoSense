@@ -27,7 +27,7 @@ Các công thức dưới tính **riêng từng output**. Gọi gold là $y_i$, 
 | delta MAE | Mức đổi điểm giữa context của cùng expression có đúng không? | 0 đến ∞; thấp tốt | Kiểm tra context benefit ở bên trong expression |
 | variance correlation | Expression nào biến động theo context nhiều/ít, model có nhận ra không? | −1 đến 1; cao tốt, có thể NA | Diagnostic; không dùng một mình để chọn model |
 
-Spearman là lựa chọn **nội bộ** của nghiên cứu, dựa trên mục tiêu ordinal/ranking được [trang Task 5](https://sites.google.com/view/semeval-compartment) mô tả. Chưa xác nhận nó trùng official scorer. Khi có scorer chính thức, báo riêng official score và các diagnostics này. Không cộng năm metric thành một điểm tùy ý.
+Spearman dùng chọn checkpoint **nội bộ**. Theo ghi nhận ngày12/11/2026 trong [RUN_GUIDE](RUN_GUIDE.md), danh sách metric CodaBench gồm Spearman, context-variance Spearman và RMSE. Xác nhận danh sách không đồng nghĩa đã kiểm **parity số học với official scorer**; parity này vẫn chưa được xác minh. MAE/Delta MAE là diagnostics của nghiên cứu. Không cộng năm metric thành một điểm tùy ý hoặc gọi parity với comparator nội bộ là official-scorer parity.
 
 ## 3. MAE và RMSE — sát gold đến đâu?
 
@@ -47,7 +47,7 @@ $$
 
 MAE = (1+0+2)/3 = **1 điểm**. RMSE = √((1+0+4)/3) ≈ **1,29 điểm**. Bình phương làm RMSE nhạy hơn với các lỗi lớn. Cùng tập/mức trọng số, RMSE ≥ MAE. [Công thức MAE](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html), [RMSE](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html).
 
-**RMSE = 0,9 chưa đủ để gọi tốt hay tệ.** Nó có đơn vị điểm nhãn; không có nghĩa chính xác 82% hoặc mọi mẫu lệch 0,9. So với B0 trên cùng output/split mới có ý nghĩa. Modifier dev hiện có B0 = 0,938; B1 = 0,899; B2 = 0,974. B1 cải thiện nhẹ so với đoán trung bình, B2 chưa cải thiện RMSE này.
+**RMSE = 0,9 chưa đủ để gọi tốt hay tệ.** Nó có đơn vị điểm nhãn; không có nghĩa chính xác 82% hoặc mọi mẫu lệch 0,9. So với B0 trên cùng output/split mới có ý nghĩa. Ví dụ pilot lịch sử NN504 dev, seed42: modifier có B0 = 0,938; B1 = 0,899; B2 = 0,974. B1 cải thiện nhẹ so với đoán trung bình, B2 chưa cải thiện RMSE này. Đây không phải mốc của bundle505/236.
 
 Nếu cả gold/prediction nằm trong 0–5 thì MAE/RMSE tối đa 5. Model hiện dùng đầu ra tuyến tính không clipping, nên miền tổng quát không có trần. Không thêm clipping sau khi nhìn test chỉ để tăng điểm.
 
@@ -106,7 +106,9 @@ Nếu gold của expression A biến động nhiều hơn B, model có nhận ra
 
 B1 cho cùng expression cùng prediction nên tất cả predicted SD = 0 → correlation NA, không phải code hỏng. B2 hiện ≈0,225 modifier / 0,181 head: liên hệ dương nhưng chưa đủ kết luận hiểu context tốt. Cần đọc cùng delta MAE và error.
 
-## 7. Áp dụng vào pilot của bạn
+## 7. Ví dụ pilot lịch sử — NN504 dev, seed42
+
+Bảng dưới minh họa trên protocol lịch sử504/231. Không ghép với kết quả505/236; xem [hồ sơ lịch sử](RESULTS.md) và các report được liên kết ở đó để chọn đúng nguồn đối chứng.
 
 | Output/model | Spearman ↑ | MAE ↓ | RMSE ↓ | Var. corr. ↑ | Delta MAE ↓ |
 |---|---:|---:|---:|---:|---:|
@@ -124,7 +126,7 @@ Kết luận được phép: **một seed trên dev, B2 xếp thứ tự tốt h
 - Tính theo từng output, bỏ cặp gold/pred không hữu hạn và báo số mẫu hợp lệ; không âm thầm thay NA bằng 0. SD/delta bỏ expression chỉ có một context hợp lệ.
 - Overall MAE/RMSE/Spearman tính trên rows; delta MAE macro tính đều theo expression. Khi báo macro target MAE hay CI phải ghi rõ cách gộp, không coi chúng là cùng một chỉ số.
 - Mean ± SD qua training seeds đo độ dao động giữa lần train. Target-cluster bootstrap CI mô tả bất định khi lấy mẫu expression. Hai loại này không thay nhau.
-- Các metric context ở đây là thiết kế phân tích nội bộ; official scorer parity chưa xác nhận ngày 23/10/2026.
+- Công thức/coverage ở đây là implementation nội bộ. Danh sách metric đã được repo ghi nhận ngày12/11/2026; parity số học với official scorer vẫn chưa xác nhận. Parity macro MAE PV42 tuần5 chỉ đối chiếu `compare_predictions` nội bộ.
 
 Ví dụ đọc MAE và Spearman (frame có `target` và các cột gold/pred của NN):
 

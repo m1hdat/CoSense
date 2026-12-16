@@ -1,6 +1,8 @@
-# Kết quả hiện tại — bổ sung CI ngày16/12/2026
+# Kết quả split lịch sử504/231 — bổ sung CI ngày16/12/2026
 
 [Trang chính](../README.md) · [Lộ trình](README.md) · [Cách chạy](RUN_GUIDE.md)
+
+**Phạm vi trang:** các bảng dưới thuộc nguồn lịch sử NN504/PV231, không phải bảng tổng hợp toàn bộ kết quả trên `main`. Kết quả thuộc bundle505/236 được ghi riêng trong [report PV RoBERTa](../reports/week4/Phat.md) và [report DeBERTa-v3](../reports/week5/Phat.md). Không ghép hoặc so số trực tiếp giữa hai protocol; giữ nguyên các số lịch sử khi làm rõ phạm vi.
 
 ## Bổ sung CI tuần5 — 16/12/2026
 
