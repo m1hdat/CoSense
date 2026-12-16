@@ -52,12 +52,19 @@ def compare_bundles(a_path, b_path, replicates=2000, seed=42):
 
 def compare_seed_bundles(paths, replicates=10000, seed=42):
     pairs, sources, recipes = [], [], None
+    models = None
     task = None
     for a_path, b_path in paths:
         ma, _, a = _read_system_bundle(a_path); mb, _, b = _read_system_bundle(b_path)
         if ma['task'] != mb['task'] or task is not None and ma['task'] != task:
             raise ValueError('Bundle tasks differ')
         task = ma['task']
+        current_models = (ma.get('model'), mb.get('model'))
+        if any(not isinstance(model, str) or not model.strip() for model in current_models):
+            raise ValueError('Each bundle must identify one model')
+        if models is not None and models != current_models:
+            raise ValueError('Model identity differs across seed pairs')
+        models = current_models
         current = [{k:v for k,v in (meta.get('config') or {}).items() if k!='seed'} for meta in [ma,mb]]
         if recipes is not None and recipes != current:
             raise ValueError('Non-seed recipe differs across seed pairs')

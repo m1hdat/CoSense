@@ -1,6 +1,10 @@
-# Kết quả hiện tại — cập nhật 12/11/2026
+# Kết quả hiện tại — bổ sung CI ngày16/12/2026
 
 [Trang chính](../README.md) · [Lộ trình](README.md) · [Cách chạy](RUN_GUIDE.md)
+
+## Bổ sung CI tuần5 — 16/12/2026
+
+[Báo cáo Cương](../reports/week5/Cuong.md) và [bảng paired bootstrap](../reports/week5/comparisons.md) bổ sung10.000 expression-bootstrap draws/RNG42 trên split lịch sử504/231; các bảng điểm bên dưới giữ nguyên. CI gộp có điều kiện trên fitted models: Spearman B2–B1 NN/PV còn chứa0, NN Delta MAE kém B1 ở hai output, PV RMSE tốt hơn; không diễn giải point estimates thành kết luận tốt hơn toàn diện. Nguồn Dataset v1 được thu hồi16/12, chưa xác nhận là cùng archive gốc hoặc ngày train; không tính bản nguồn lặp thành seed mới và không hồi tố thời điểm hoàn thành. Chưa đổi recipe, mở internal test hoặc thay thế independent confirmation bằng exploratory CI.
 
 ## Kết quả ba seed 42/43/44 — kiểm chứng 12/11
 

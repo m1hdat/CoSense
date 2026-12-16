@@ -296,3 +296,74 @@ def test_pooled_ci_matches_independent_resampling_with_evaluate():
         for key in gains:gains[key].append(np.mean([v[key] for v in seed_metrics]))
     for key,values in gains.items():
         assert observed[key]['pooled_ci95']==pytest.approx(np.quantile(values,[.025,.975]))
+
+
+@pytest.mark.parametrize('side', [0, 1])
+def test_multiseed_rejects_model_change_on_either_side(side):
+    pairs = []
+    for seed in [43, 44]:
+        a = comparison_frame(seed); b = a.copy()
+        a['model'] = 'B2'; b['model'] = 'B1'
+        pairs.append((a, b))
+    # A and B may be different models, but each must stay fixed across seeds.
+    assert compare_systems_multiseed(pairs, 'pv', 5)['training_seeds'] == [43, 44]
+    pairs[1][side]['model'] = 'other'
+    with pytest.raises(ValueError, match='Model identity differs'):
+        compare_systems_multiseed(pairs, 'pv', 5)
+
+
+@pytest.mark.parametrize('model', [None, '', ' ', 'other'])
+def test_multiseed_rejects_invalid_model_column(model):
+    a = comparison_frame(); b = a.copy()
+    if model == 'other':
+        a.loc[0, 'model'] = model
+    else:
+        a['model'] = model
+    with pytest.raises(ValueError, match='one model'):
+        compare_systems_multiseed([(a, b)], 'pv', 5)
+
+
+@pytest.mark.parametrize('side', [0, 1])
+def test_multiseed_rejects_model_column_missing_in_only_one_seed(side):
+    pairs = [(comparison_frame(seed), comparison_frame(seed)) for seed in [43, 44]]
+    pairs[1] = tuple(frame.drop(columns='model') if index == side else frame
+                     for index, frame in enumerate(pairs[1]))
+    with pytest.raises(ValueError, match='Model identity differs'):
+        compare_systems_multiseed(pairs, 'pv', 5)
+
+
+def test_multiseed_accepts_unlabeled_frames_consistently():
+    pairs = [(comparison_frame(seed).drop(columns='model'),
+              comparison_frame(seed).drop(columns='model')) for seed in [43, 44]]
+    assert compare_systems_multiseed(pairs, 'pv', 5)['training_seeds'] == [43, 44]
+
+
+@pytest.mark.parametrize('changed_side', [None, 0, 1])
+def test_cli_checks_model_metadata_across_seeds_without_frame_model(tmp_path, changed_side):
+    import importlib.util
+    import json
+    import zipfile
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location('compare_cli', Path(__file__).resolve().parents[1]/'scripts/compare.py')
+    cli = importlib.util.module_from_spec(spec); spec.loader.exec_module(cli)
+    paths = []
+    for seed in [43, 44]:
+        pair = []
+        for side, model in enumerate(['B2', 'B1']):
+            if seed == 44 and side == changed_side:
+                model = 'other'
+            path = tmp_path/f'{side}_{seed}.zip'
+            frame = comparison_frame(seed).drop(columns='model')
+            with zipfile.ZipFile(path, 'w') as archive:
+                archive.writestr('run_metadata.json', json.dumps(dict(task='pv', model=model,
+                    seed=seed, config={'seed': seed}, output_order=['Avg'])))
+                archive.writestr('metrics.json', '{}')
+                for name in ['predictions.tsv', 'error_analysis.tsv']:
+                    archive.writestr(name, frame.to_csv(sep='\t', index=False))
+            pair.append(path)
+        paths.append(pair)
+    if changed_side is None:
+        assert cli.compare_seed_bundles(paths, 5)['training_seeds'] == [43, 44]
+    else:
+        with pytest.raises(ValueError, match='Model identity differs'):
+            cli.compare_seed_bundles(paths, 5)
