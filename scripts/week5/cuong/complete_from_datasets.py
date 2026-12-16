@@ -1,5 +1,6 @@
 """Close week-5 numeric gates using dev artifacts retrieved from Dataset v1.
 
+Historical NN504/PV231 only; requires the same full manifest as its references.
 Keeps previous results and records supplementary evidence separately. No GPU run.
 """
 import argparse

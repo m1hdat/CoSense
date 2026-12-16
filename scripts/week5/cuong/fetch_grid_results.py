@@ -1,5 +1,7 @@
 """Fetch only version-1 BERT and B2 RoBERTa dev artifacts needed for week 5.
 
+This retriever is intentionally limited to historical NN504/PV231 artifacts;
+it is not the data builder or a retriever for canonical NN505/PV236 runs.
 Sources were discovered in origin/mdat/week6, handoff/week7/dat.md.
 No notebook, checkpoint or original multi-GB model ZIP is downloaded.
 """
