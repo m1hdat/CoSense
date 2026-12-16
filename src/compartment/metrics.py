@@ -213,11 +213,24 @@ def compare_systems_multiseed(pairs, task, replicates=2000, seed=42):
         raise ValueError('At least one seed pair required')
     records, seen = [], set()
     reference = None
+    model_reference = None
     for a, b in pairs:
         aa, bb = _paired_systems(a, b, task)
+        models = []
         for frame in [aa, bb]:
+            model = None
+            if 'model' in frame:
+                if frame.model.isna().any() or frame.model.nunique(dropna=False) != 1:
+                    raise ValueError('Each frame must identify one model')
+                model = frame.model.iloc[0]
+                if not isinstance(model, str) or not model.strip():
+                    raise ValueError('Each frame must identify one model')
+            models.append(model)
             if 'seed' not in frame or frame.seed.nunique(dropna=False) != 1 or frame.seed.isna().any():
                 raise ValueError('Each frame must identify one training seed')
+        if model_reference is not None and models != model_reference:
+            raise ValueError('Model identity differs across seed pairs')
+        model_reference = models
         try:
             training_seed = int(aa.seed.iloc[0])
             other_seed = int(bb.seed.iloc[0])

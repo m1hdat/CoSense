@@ -1,0 +1,303 @@
+{
+  "retrieved_on": "2026-12-16",
+  "discovered_in": "origin/mdat/week6:handoff/week7/dat.md",
+  "scope": "version-1 small dev files and CONTENTS inventory; no weights or model-ZIP audit",
+  "sources": [
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "url": "https://www.kaggle.com/datasets/jamel27/pv-b1-output"
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "url": "https://www.kaggle.com/datasets/jamel27/pv-b2-output"
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "url": "https://www.kaggle.com/datasets/minhdat27/nn-b1-output"
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "url": "https://www.kaggle.com/datasets/minhdat27/nn-b2-output"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "NN_BERT_B1_seed42_full",
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 42,
+      "local_bundle": "bundles/NN_BERT_B1_seed42_full_results.zip",
+      "local_bundle_bytes": 138828,
+      "local_bundle_sha256": "445885592c43c9323bf34023ed7ebbba8c128f9fc8af671b7e1038d387897764",
+      "contents_sha256": "c8da80f4d7ceb06d70df19a16eaeba00f8979044963f2632be9513d091fc8532"
+    },
+    {
+      "tag": "NN_BERT_B1_seed43_full",
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 43,
+      "local_bundle": "bundles/NN_BERT_B1_seed43_full_results.zip",
+      "local_bundle_bytes": 138735,
+      "local_bundle_sha256": "6b2e137489d25a26d3ca2187668b5f7749e9b047e2c02c68d4ea1f28fe3d46d5",
+      "contents_sha256": "75cdfdac1f6f4381390aaae43ddda91a4b3f2ed8761048190100251ad64cf2bc"
+    },
+    {
+      "tag": "NN_BERT_B1_seed44_full",
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 44,
+      "local_bundle": "bundles/NN_BERT_B1_seed44_full_results.zip",
+      "local_bundle_bytes": 138800,
+      "local_bundle_sha256": "64abbf56be56cfd0adf1701a89babf6e0511b2f40a915ae5266b5e94b8ae8d58",
+      "contents_sha256": "6e0d54b66621163301cda20778fe3c3529801288011b61bbd3fcde4ac7f4ee96"
+    },
+    {
+      "tag": "NN_BERT_B2_seed42_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 42,
+      "local_bundle": "bundles/NN_BERT_B2_seed42_full_results.zip",
+      "local_bundle_bytes": 157746,
+      "local_bundle_sha256": "a920a1665184e547f0c1763fa6a83f136899f2c671a890441d4cf45b0dca6902",
+      "contents_sha256": "120fd695cccb6fc5ffc37c558f2227260a30e44a1ce3c6f1522b1452ed90ddf0"
+    },
+    {
+      "tag": "NN_BERT_B2_seed43_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 43,
+      "local_bundle": "bundles/NN_BERT_B2_seed43_full_results.zip",
+      "local_bundle_bytes": 157584,
+      "local_bundle_sha256": "d82ec86e44746de377ae418f5356ce4040f9623067b0c41f1ebdeff3d6338090",
+      "contents_sha256": "99d487bd6c88abfba3677b5e3af77652b6b565b89766fa08bd6baf3206953652"
+    },
+    {
+      "tag": "NN_BERT_B2_seed44_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 44,
+      "local_bundle": "bundles/NN_BERT_B2_seed44_full_results.zip",
+      "local_bundle_bytes": 158090,
+      "local_bundle_sha256": "3dbf2d300b974d081fb603cd7903e006219be39784c97008887221e40858d3b6",
+      "contents_sha256": "4ad9768e7882a31065df40b960feaf4f632b994b9197f2e75ec94cdf229be192"
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed42_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 42,
+      "local_bundle": "bundles/NN_RoBERTa_B2_seed42_full_results.zip",
+      "local_bundle_bytes": 158116,
+      "local_bundle_sha256": "53f6b5d15cb52ad8dcb9fa91917b7ac80b8d9989890286ccca30b757f73ce230",
+      "contents_sha256": "c1db7fcac71314169ab1261ce24570a3db42b95f0115f6a5e81313b36b79cc56"
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed43_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 43,
+      "local_bundle": "bundles/NN_RoBERTa_B2_seed43_full_results.zip",
+      "local_bundle_bytes": 158013,
+      "local_bundle_sha256": "6ec29992b96665188d5542317fc22eda198cedeb487a970a162e4dc8817545da",
+      "contents_sha256": "42651d76055a0835e7a821e2680c159290ac127f75b33b6784c29c354c1de8d2"
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed44_full",
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 44,
+      "local_bundle": "bundles/NN_RoBERTa_B2_seed44_full_results.zip",
+      "local_bundle_bytes": 158005,
+      "local_bundle_sha256": "4309fae36379318ec77616534610f5ba7e53fa893822f6c38dfb79d37ef6eab4",
+      "contents_sha256": "f41ea7b6baee78f4a99155263dfa1f45a7879ec3e1dca3ab08f36c6ad414f25e"
+    },
+    {
+      "tag": "PV_BERT_B1_seed42_full",
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 42,
+      "local_bundle": "bundles/PV_BERT_B1_seed42_full_results.zip",
+      "local_bundle_bytes": 55725,
+      "local_bundle_sha256": "9aacba4f9e7361850297ebe79b8fb4aa89a794e44038f292906268ed8bb764da",
+      "contents_sha256": "1c25cd0cdde303257b5fcb01353887b713a4b8229211ca6cb1f11a830aac4c42"
+    },
+    {
+      "tag": "PV_BERT_B1_seed43_full",
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 43,
+      "local_bundle": "bundles/PV_BERT_B1_seed43_full_results.zip",
+      "local_bundle_bytes": 55790,
+      "local_bundle_sha256": "8cc001aa3abd418ca8f40955d8089e3d349068e4c9f65094d10f4d97f54a3623",
+      "contents_sha256": "00904de85ad7eb57f26bb9e68eabc6956500332ed40117021940eb79eb4fe23f"
+    },
+    {
+      "tag": "PV_BERT_B1_seed44_full",
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 44,
+      "local_bundle": "bundles/PV_BERT_B1_seed44_full_results.zip",
+      "local_bundle_bytes": 55762,
+      "local_bundle_sha256": "c0edf44e05d607294bab00a5faf9ef8a2f80094d3b6e206e4e60255df99215b3",
+      "contents_sha256": "ee8ab3f220519e4e64753e3d663e87c49615dec896e5c9d1047e059599634b9b"
+    },
+    {
+      "tag": "PV_BERT_B2_seed42_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 42,
+      "local_bundle": "bundles/PV_BERT_B2_seed42_full_results.zip",
+      "local_bundle_bytes": 60656,
+      "local_bundle_sha256": "0934d153d8e3ea9712fb46a845bad0b88e0c23eb45be315899d0083dfcf33f25",
+      "contents_sha256": "4a50bdf9de2fc968ba75af50bf4a254bfcc2aaa01182bc4fe977f239c014a128"
+    },
+    {
+      "tag": "PV_BERT_B2_seed43_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 43,
+      "local_bundle": "bundles/PV_BERT_B2_seed43_full_results.zip",
+      "local_bundle_bytes": 60588,
+      "local_bundle_sha256": "5c6ffbb1c7e71f7ffc98f1f0747bd0312183ad7af01176e1aa98029bc9fbc5c3",
+      "contents_sha256": "994bb9be56749667be4806ed265614a6d203bbef946e5b6be623e3f8dac5743a"
+    },
+    {
+      "tag": "PV_BERT_B2_seed44_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 44,
+      "local_bundle": "bundles/PV_BERT_B2_seed44_full_results.zip",
+      "local_bundle_bytes": 60794,
+      "local_bundle_sha256": "fef0e17dc6e68dca9b1398ef66d03213a98a5b0c4d918902b8e817856c753624",
+      "contents_sha256": "65b0a47aef478c0c4dedd4f4134a82a0fde7a91eda4e7d48174638e3a985d737"
+    },
+    {
+      "tag": "PV_RoBERTa_B2_seed42_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 42,
+      "local_bundle": "bundles/PV_RoBERTa_B2_seed42_full_results.zip",
+      "local_bundle_bytes": 60678,
+      "local_bundle_sha256": "7af7da5acb3c223303af75a655a9e396d4922b6728eaf8cf466e2ec19360ee41",
+      "contents_sha256": "283942996055196173944cee855ca299f3690d5290bc24844296fd537b573fc2"
+    },
+    {
+      "tag": "PV_RoBERTa_B2_seed43_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 43,
+      "local_bundle": "bundles/PV_RoBERTa_B2_seed43_full_results.zip",
+      "local_bundle_bytes": 60743,
+      "local_bundle_sha256": "3195ff6f4ffa92ee5b0a91f366bcefc065cc524d32ab131b100c557af68d2b40",
+      "contents_sha256": "eacacf759639dbcfe25e63b1f167a9a20c87d06b371ae5ea1c724b5e3a1d39cf"
+    },
+    {
+      "tag": "PV_RoBERTa_B2_seed44_full",
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 44,
+      "local_bundle": "bundles/PV_RoBERTa_B2_seed44_full_results.zip",
+      "local_bundle_bytes": 60815,
+      "local_bundle_sha256": "2099c717bc1df9516ddba48aa92c48e20307c093c4ca9c17dc3701351ecceb3e",
+      "contents_sha256": "4f30842fca5d96df5d439ba629e92f23c7cc4fbd98c599d19b30c765d84f2d7a"
+    }
+  ],
+  "same_original_archives_or_training_dates_proven": false,
+  "model_weights_downloaded": false,
+  "verified_runs": 18,
+  "full_manifest_gold_text_match": true,
+  "actual_train_dev_ids_verified": true,
+  "dev_metrics_recomputed": true,
+  "environment_count": 1,
+  "historical_prediction_checks": [
+    {
+      "tag": "NN_BERT_B1_seed42_full",
+      "maximum_prediction_difference": 0.0,
+      "exact_prediction_match": true,
+      "same_original_archive_proven": false
+    },
+    {
+      "tag": "NN_BERT_B2_seed42_full",
+      "maximum_prediction_difference": 0.0,
+      "exact_prediction_match": true,
+      "same_original_archive_proven": false
+    },
+    {
+      "tag": "NN_BERT_B2_seed43_full",
+      "maximum_prediction_difference": 0.0,
+      "exact_prediction_match": true,
+      "same_original_archive_proven": false
+    },
+    {
+      "tag": "NN_BERT_B2_seed44_full",
+      "maximum_prediction_difference": 0.0,
+      "exact_prediction_match": true,
+      "same_original_archive_proven": false
+    },
+    {
+      "tag": "PV_BERT_B2_seed43_full",
+      "maximum_prediction_difference": 0.0,
+      "exact_prediction_match": true,
+      "same_original_archive_proven": false
+    }
+  ],
+  "test_used": false
+}
