@@ -5,6 +5,7 @@
 !/reports/week3/
 !/reports/week4/
 !/reports/week5/
+!/reports/week6/
 /reports/week3/*
 !/reports/week3/*.md
 /reports/week4/*
@@ -13,6 +14,9 @@
 /reports/week5/*
 !/reports/week5/*.md
 !/reports/week5/.gitkeep
+/reports/week6/*
+!/reports/week6/*.md
+!/reports/week6/.gitkeep
 /results/
 /checkpoints/
 /.runtime/

@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.12.9}
+\rhead{Implementation Report v0.13.3}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.12.9 --- Cập nhật lần cuối: 16/12/2026}
+\date{Phiên bản 0.13.3 --- Cập nhật lần cuối: 17/12/2026}
 
 \begin{document}
 \maketitle
@@ -65,6 +65,8 @@ Tuần5 đã áp dụng expression-bootstrap percentile95, strict pairing, row/m
 Rà soát ngày 16/12: CI gộp từ chối đổi model ở mỗi phía A/B giữa các seed; CLI kiểm metadata kể cả khi frame thiếu cột model. Đã hoàn tất merge main vào cuong-week5 bằng commit bàn giao local; không còn merge pending; nhánh cuong-week5 được bàn giao bằng commit và push theo yêu cầu. Công cụ CI vẫn chưa được merge theo chiều ngược lại vào main. Kết quả kiểm thử hiện hành được ghi ở mục Kiểm thử và bằng chứng.
 
 Bổ sung v0.12.6 ngày16/12: phát hiện nguồn từ handoff tuần7 trên nhánh Đạt, thu hồi18 bộ dev từ bốn Kaggle Dataset version1. Từng member khớp CONTENTS inventory; full manifest/metadata train-dev IDs, dev gold/context và metric recomputation đạt. Năm nguồn BERT đối chiếu khớp từng prediction cũ. Chưa chứng minh các archive/ngày train là bản gốc tuần3: đây là bằng chứng bổ sung16/12, không hồi tố tiến độ. Không tải weights, train mới hoặc sửa notebook; không merge nhánh Đạt. NN B2--B1 Delta MAE gộp kém hơn B1 ở hai output, PV RMSE tốt hơn; CI Spearman gộp còn chứa0. RoBERTa giảm RMSE/MAE modifier NN nhưng chưa hơn Spearman rõ. Giữ recipe hiện tại.
+
+Ngày17/12 người dùng chọn dataset Đạt504/231 cho phân tích tuần6. Đủ18 nguồn B2 và4 nhóm CI,120 metric rows; theo rule đề xuất DeBERTa-v3 cho NN, giữ BERT cho PV vì CI Spearman gộp của PV còn chứa0 dù mean cao hơn. Không thay kế hoạch nhóm505/236 hoặc trộn hai split. Chưa peer review/recipe approval; internal test đóng và không có GPU run mới.
 
 \section{Mục đích và phạm vi}
 
@@ -587,15 +589,29 @@ File & Vai trò thay đổi \\
 
 Rà soát v0.12.7: metadata train/dev IDs được đối chiếu đầy đủ với frozen manifest; kết quả cũ chỉ chấp nhận float roundoff tối đa1e-12, identity/counts/labels vẫn exact. Audit lại18 nguồn và690 point fields A/B/gain độc lập qua evaluate/group-MAE đạt; các CI sign/coverage đạt. Không đổi29 comparison JSON hoặc bảng230 metric rows.
 
+\section{Tuần6: so backbone B2 trên dataset Đạt theo lựa chọn người dùng}
+
+Ngày17/12 người dùng chọn dataset Đạt, thay scope phân tích Cương từ canonical505/236 sang split504 NN/231 PV. \code{plan/week6.md} trên plans vẫn ghi505/236; đây là điều chỉnh được người dùng cho phép trên nhánh Cương, chưa chứng nhận nhóm đã đổi kế hoạch hoặc phê duyệt recipe. Không trộn các split trong cùng so sánh. Lượt0/18 ngày16/12 ở scope canonical là lịch sử đã bị thay thế, không còn là blocker của scope mới.
+
+Protocol v2 pin B2, BERT/RoBERTa/DeBERTa-v3 seeds42/43/44, frozen train/dev/test NN2479/504/507 và PV1100/231/236. BERT42 mỗi task làm reference; full manifest fingerprint được giữ trong JSON metadata, không đưa vào tài liệu này. Giữ fixed config và rule đã ghi từ v1; chỉ thay split theo yêu cầu. Đã xem báo cáo tuần5 và của Đạt trước phép tính, không coi là prospective preregistration.
+
+\code{scripts/week6/cuong/fetch_dat_results.py} lấy file dev version1 từ \code{minhdat27/nn-b2-output} và \code{jamel27/pv-b2-output}; tái sử dụng cache cũ khi member hiện diện. Đủ18 nguồn, mỗi nguồn8 members khớp CONTENTS inventory; tổng5,652,384 bytes member gốc, local results-only ZIP tổng1,967,699 bytes. ZIP local được đóng lại từ member gốc, không giả là archive gốc hoặc model ZIP đã kiểm. Không tải weights hoặc chạy GPU. Full manifest, metadata train/dev IDs, ID/gold/context, non-backbone config, pinned revisions, checkpoint theo Spearman và metrics recomputation đều đạt. Metadata18 run cùng ghi Tesla T4 và cùng dictionary Python/packages; không suy rộng thành xác minh độc lập toàn bộ môi trường GPU.
+
+CI đã hoàn tất cho4 nhóm task/candidate,12 so sánh từng seed và4 pooled, tổng120 metric rows. Dùng paired expression bootstrap10,000 draws/RNG42, percentile95, conditional trên fitted seeds; mọi CI có đủ valid draws. NN có67 expression clusters, PV24; không bootstrap row độc lập hoặc dùng CI như bất định của training tương lai. Bảng đầy đủ ở \code{reports/week6/backbone.md}; số liệu máy đọc ở \code{scripts/week6/cuong/comparison_metrics.csv}, độc lập với kết quả canonical trên main.
+
+NN DeBERTa-v3 tăng Spearman ở mọi output/seed; pooled HeadAvg gain0.086070 với CI95 $[0.033592,0.138773]$, ModAvg gain0.065291 với CI95 $[-0.004857,0.129926]$. RMSE pooled gains dương, CI hai output đều trên0. Theo rule, đề xuất DeBERTa-v3 cho NN; không tuyên bố CI Spearman ModAvg đã loại0. Delta MAE NN point estimates xấu hơn nhẹ nhưng CI chứa0, không kết luận mọi metric cải thiện. PV DeBERTa-v3 tăng Spearman cả3 seed, mean0.609294 so với BERT0.497219 nhưng pooled gain CI95 $[-0.018996,0.270835]$ chứa0; giữ BERT theo rule. RoBERTa không đạt điều kiện Spearman dương cả3 seed ở cả hai task. Đề xuất này theo bằng chứng scope người dùng chọn, chưa phải group recipe hoặc xác nhận deadline.
+
+Full suite114 passed,2 skipped;24 tests tuần6 đạt. Hai checkpoint tests cần PyTorch/Transformers chưa chạy. So lại RoBERTa với tuần5:420 numeric fields pooled/per-seed khớp trong1e-12, categorical fields exact; không đổi API hoặc formula metric. Diễn giải NN theo từng output là lựa chọn bảo thủ cần peer review. Hậu kiểm trước commit:18 nguồn đạt liên kết metric export với đúng selected epoch;360 point fields A/B/gain và các CI endpoints khớp CSV/JSON. Bổ sung lưu nguyên byte protocol để snapshot khớp checksum của đầu vào, cùng metadata phiên bản thư viện phân tích; không đổi số liệu/CI hoặc đề xuất. Khang phụ trách recipe nhóm; chưa PR/review, chưa ghi recipe cuối hoặc mở internal test. Saved notebook versions và thời điểm train trước hạn GPU chưa xác minh; Dataset version không thay thế hai bằng chứng này và không tự gia hạn deadline.
+
 \section{Kiểm thử và bằng chứng}
 
 \small
 \begin{longtable}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}p{0.16\textwidth}@{}}
-\caption{Trạng thái validation cập nhật ngày 16/12/2026}\\
+\caption{Trạng thái validation cập nhật ngày 17/12/2026}\\
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Core pytest & Full Linux suite: 90 passed, 2 skipped do thiếu PyTorch/Transformers; scorer38, completion6 và Dataset14 tests đạt & \statusok \\
+Core pytest & Full Linux suite: 114 passed, 2 skipped do thiếu PyTorch/Transformers;24 tests tuần6 đạt & \statusok \\
 Python parse & Toàn bộ source Python trong src/scripts/tests parse bằng AST & \statusok \\
 Whitespace/diff & \code{git diff --check} không báo lỗi & \statusok \\
 Kaggle ZIP & Đúng 6 root members; split summary được xác minh lại & \statusok \\
@@ -616,12 +632,12 @@ RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP q
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
 DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
 DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
-LaTeX build & v0.12.9 chưa build PDF vì phiên Linux hiện tại không có TeX engine; bản v0.12.3 đã build ở môi trường trước & \statuspartial \\
+LaTeX build & v0.13.3 chưa build PDF vì phiên Linux hiện tại không có TeX engine; bản v0.12.3 đã build ở môi trường trước & \statuspartial \\
 \bottomrule
 \end{longtable}
 \normalsize
 
-Ngày 16/12, Linux suite đạt 90 passed và 2 skipped; hai checkpoint tests chưa chạy vì thiếu PyTorch/Transformers trong venv hiện tại. Lỗi shared-code RoBERTa trước đây đã được chủ notebook sửa trên main và được tiếp nhận qua merge. Kết quả 37 passed trong Windows ngày 11/12 là bằng chứng lịch sử ở môi trường và tập tests trước.
+Ngày 17/12, Linux suite đạt 114 passed và 2 skipped; hai checkpoint tests chưa chạy vì thiếu PyTorch/Transformers trong venv hiện tại. Lỗi shared-code RoBERTa trước đây đã được chủ notebook sửa trên main và được tiếp nhận qua merge. Kết quả 37 passed trong Windows ngày 11/12 là bằng chứng lịch sử ở môi trường và tập tests trước.
 
 \subsection{Phạm vi kiểm tra nhất quán trên nhánh Cương}
 
@@ -631,11 +647,16 @@ Xác nhận danh sách metric theo ghi nhận RUN\_GUIDE ngày12/11 khác với 
 
 \section{Trạng thái hiện tại và bước tiếp theo}
 
+Theo yêu cầu ngày17/12, đổi tên nhánh local cuong-week6 thành \code{week6+7} và đóng gói phần tuần6 đã hậu kiểm bằng commit thông thường. Chưa push hoặc tạo PR.
+
+Hai mục đầu là bàn giao phân tích Cương trên504/231. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical riêng; không là điều kiện phải chạy thêm GPU để tạo bảng CI tuần6 đã hoàn tất.
+
 \begin{enumerate}
+  \item Tuần6: review bảng120 rows và kết luận NN DeBERTa/PV BERT trên18 sources504/231 đã được người dùng chọn; review rule NN, saved versions/deadline rồi bàn giao Khang. Không cần nhận thêm canonical505/236 cho scope mới; chưa có PR được review.
   \item Nhờ Đạt peer review protocol CI exploratory và fixed-fitted-seed CI đã được người dùng chọn; không coi đó là CI cho training tương lai hoặc quyết định recipe chung. Chưa có PR/review bên ngoài. Số liệu B0/B1/PV/B3/RoBERTa và parity thật đã hoàn tất; review29 bộ kết quả và provenance nguồn bổ sung trước khi merge. Không thay CI macro MAE bằng CI row MAE khi đối chiếu.
 
 
-  \item Results và complete ZIP DeBERTa-v3 đã hậu kiểm; best checkpoints strict-load PASS. Review ngân sách trước khi mở seeds 43/44 và giữ kết luận một seed là tạm thời. Chỉ thử resume khi cần xác minh khôi phục training state.
+  \item Đối với pilot canonical505/236: results và complete ZIP DeBERTa-v3 đã hậu kiểm, best checkpoints strict-load PASS. Nếu nhóm muốn bổ sung seeds43/44 canonical thì review ngân sách; kết luận pilot này vẫn chỉ một seed, tách với18 nguồn504/231 đã đủ cho phân tích tuần6. Chỉ thử resume khi cần xác minh khôi phục training state.
   \item Tải hai PV model ZIP về workspace riêng tư, strict-load checkpoint và chạy một forward pass offline như quy trình NN; results ZIP và paired identity đã được xác minh.
   \item Thực hiện H1 và H2 theo thứ tự trên bản copy notebook, chạy preprocessing gate trước GPU. Không sửa \code{align}, gold hoặc \code{IRREGULAR}; không gộp nhiều thay đổi trong một run.
   \item Nếu cần xác minh checkpoint, tải model ZIP RoBERTa về workspace riêng tư, strict-load từng B1/B2 và chạy forward pass offline; không commit model ZIP.
@@ -1139,6 +1160,62 @@ Các mã \code{cuong/v...} và \code{phat/v...} là phiên bản cục bộ củ
 \textbf{Known limitations.} Chưa PR/peer review hoặc merge vào main. Những vấn đề pipeline, dữ liệu và hướng dẫn chung ngoài phạm vi vẫn được ghi trong report; không đánh dấu đã sửa. Hai checkpoint tests còn skip như entry trước.
 
 \textbf{Next action.} Đạt review PR khi được mở; xử lý pipeline/canonical data theo phạm vi riêng, không trộn hai split.
+
+\subsection*{2026-12-16 --- v0.13.0 --- Kiểm đầu vào và rule so backbone tuần6 của Cương}
+
+\textbf{Scope.} Triển khai phân tích B2 canonical505/236 trên nhánh cuong-week6; không thay notebook/pipeline, kết quả tuần5 hoặc metric chung. Không commit/push trong task này.
+
+\textbf{Files.} \code{scripts/week6/cuong/} chứa protocol, registry ví dụ18 slots, CLI, hướng dẫn và audit metadata; \code{tests/test_week6_cuong.py} kiểm gate đầu vào/rule. Bỏ placeholder rỗng handoff tuần6 khi đã có Markdown; cập nhật ignore cho Markdown report tuần6, \code{reports/week6/backbone.md}, \code{reports/week6/Cuong.md}, \code{handoff/week6/cuong.md} và current state trong tài liệu này.
+
+\textbf{Evidence.} Full suite109 passed,2 skipped;19 tests tuần6 gồm reference/full-manifest parity, sai split/B1/smoke/revision/train IDs, checkpoint RMSE không hợp lệ, metric recomputation, CI chạm0/thiếu draws/RMSE harm/tie/thiếu seeds. Synthetic CLI hợp lệ tạo một so sánh một seed nhưng từ chối đổi backbone; lượt thật không có nguồn canonical,0/18 slots và28 ZIP bị loại. Không nhầm fixture với kết quả thực nghiệm. Diff check không báo lỗi.
+
+\textbf{Artifact.} Input audit \code{week6-cuong-input-audit-v1}; local \code{STATUS.json}8,240 bytes và \code{PROTOCOL.json}2,308 bytes, tổng10,548 bytes; \code{backbone.md}3,108 bytes. Không có comparison JSON canonical, model hoặc GPU run mới. Không có TeX engine nên chưa build PDF v0.13.0.
+
+\textbf{Known limitations.} Nguồn canonical được tham chiếu trả HTTP403 trong lượt truy cập; chưa được cung cấp hai reference BERT42 hoặc18 results ZIP đúng split. Không khẳng định nguồn không tồn tại. Chưa kiểm thời điểm chạy trước hạn hoặc có PR/review. Rule NN theo từng output là diễn giải bảo thủ cần thống nhất; CI exploratory conditional trên fitted seeds. BERT là fallback thiếu bằng chứng, không phải score winner hoặc recipe chính thức. Hai checkpoint tests vẫn skip vì thiếu PyTorch/Transformers.
+
+\textbf{Next action.} Nhận canonical sources và saved versions, xác nhận deadline/rule, chạy CI10,000 draws và gửi peer review; Khang xử lý recipe sau đồng thuận. Giữ internal test đóng.
+
+\subsection*{2026-12-17 --- v0.13.1 --- Dùng dataset Đạt và hoàn tất CI backbone tuần6}
+
+\textbf{Scope.} Theo yêu cầu người dùng, đổi scope phân tích Cương sang frozen NN504/PV231 của Đạt. Kế hoạch nhóm505/236 vẫn là phạm vi khác; không trộn source, sửa notebook/pipeline của người khác hoặc hồi tố thời điểm hoàn thành run. Không chạy GPU, refit hoặc mở test; không commit/push trong task này.
+
+\textbf{Files.} Protocol v2, CLI và retriever trong \code{scripts/week6/cuong/}; audit metadata và CSV120 rows cùng thư mục. Cập nhật22 tests tuần6, README tái lập, \code{reports/week6/Cuong.md}, \code{backbone.md}, \code{handoff/week6/cuong.md} và current state của tài liệu này. Giữ nguyên metric API và kết quả tuần5.
+
+\textbf{Evidence.}18/18 bộ nguồn B2, mỗi bộ8 members, khớp CONTENTS inventory; full manifest/metadata ID/gold/context/config/revision/checkpoint Spearman/metric recomputation đạt.4 nhóm pooled và12 so sánh từng seed,10,000 expression draws/RNG42, không invalid draws. Full suite112 passed,2 skipped;420 numeric fields RoBERTa khớp tuần5 trong1e-12 và categorical fields exact. Diff check đạt. Metadata nguồn cùng ghi Tesla T4/Python/packages; không chứng nhận toàn bộ runtime độc lập.
+
+\textbf{Artifact.} Protocol \code{week6-cuong-backbone-v2-dat-split}; source audit \code{week6-cuong-dat-audit-v2}.18 local results-only ZIP tổng1,967,699 bytes,144 members tổng5,652,384 bytes.4 comparison JSON local tổng118,947 bytes; CSV120 rows18,442 bytes; backbone Markdown26,092 bytes. ZIP local được đóng từ original members, không coi là model ZIP gốc đã kiểm. Không tải weights. PDF v0.13.1 chưa build vì thiếu TeX engine.
+
+\textbf{Known limitations.} Phân tích exploratory, unadjusted, conditional trên fitted seeds; đã đọc báo cáo nguồn trước phép tính. NN rule dương theo từng output cần peer review. PV chỉ24 clusters nên dù gain Spearman dương mọi seed, pooled CI còn chứa0; không đổi BERT theo rule. Delta MAE NN của DeBERTa chưa cải thiện rõ. Saved notebook versions và thời điểm train trước deadline chưa xác minh; Dataset URLs không thay bằng chứng đó. Chưa PR/review, group recipe hoặc plan amendment. Hai checkpoint tests skip do thiếu PyTorch/Transformers.
+
+\textbf{Next action.} Người dùng review scope/số liệu; peer review CI và rule, bổ sung saved versions/deadline khi có; Khang khóa recipe sau đồng thuận. Giữ internal test đóng; không cần chạy lại GPU để tạo các bảng hiện có.
+
+\subsection*{2026-12-17 --- v0.13.2 --- Hậu kiểm trước commit phần tuần6 của Cương}
+
+\textbf{Scope.} Rà code, nguồn, số liệu và tài liệu nội bộ. Bổ sung kiểm selected-checkpoint export và tính toàn vẹn protocol snapshot; phân biệt các bước tiếp theo của canonical505/236 với scope504/231 đã được người dùng chọn. Không thay metric, notebook, dataset hoặc quy tắc chọn backbone; chưa commit/push.
+
+\textbf{Files.} \code{scripts/week6/cuong/compare_backbones.py}, README, audit metadata và \code{tests/test_week6_cuong.py}; report/handoff Cương và tài liệu này. Sắp lại nhóm ignore tuần6 cho dễ đọc, giữ hành vi. Protocol v2 và CSV số liệu giữ nguyên.
+
+\textbf{Evidence.}18/18 nguồn qua guard mới: Spearman/RMSE tái tính khớp đúng selected epoch.360 point fields A/B/gain kiểm bằng công thức độc lập; CSV và toàn bộ CI endpoints khớp raw comparison JSON. Hai regression cases từ chối predictions/metrics tự khớp nhưng khác selected history. Test integration xác nhận snapshot giữ nguyên byte và checksum đầu vào. Full suite114 passed,2 skipped;24 tests tuần6 đạt. Diff check đạt. Không tính lại bootstrap vì numerical code/source/parameters giữ nguyên.
+
+\textbf{Artifact.} Source audit \code{week6-cuong-dat-audit-v3} và STATUS local bổ sung metadata môi trường phân tích; audit ghi kết quả hậu kiểm.120 CSV rows18,442 bytes và4 comparison JSON118,947 bytes không đổi; sửa serialization local protocol snapshot, nội dung JSON và checksum nguồn đã ghi giữ nguyên. Không tạo model hoặc GPU run mới. Chưa build PDF v0.13.2 vì thiếu TeX engine.
+
+\textbf{Known limitations.} NN rule theo từng output còn cần peer review; saved versions và thời điểm train trước deadline chưa được xác minh. Người dùng đã chọn dataset504/231; chưa coi là nhóm sửa kế hoạch505/236 hoặc khóa recipe. Hai checkpoint tests còn skip vì thiếu PyTorch/Transformers. Không sửa pipeline/nhánh người khác.
+
+\textbf{Next action.} Có thể commit phần Cương sau lượt review này; tiếp tục peer review và bàn giao Khang. Không yêu cầu chạy lại GPU để tái tạo số liệu hiện tại; giữ internal test đóng.
+
+\subsection*{2026-12-17 --- v0.13.3 --- Đổi tên nhánh và bàn giao commit tuần6}
+
+\textbf{Scope.} Theo yêu cầu người dùng, đổi nhánh local cuong-week6 thành \code{week6+7} và commit phần tuần6 đã rà soát. Không push, tạo PR, merge nhánh khác hoặc thay numerical code/results.
+
+\textbf{Files.} Đóng gói script/protocol/audit/CSV, tests, report/handoff tuần6, ignore và tài liệu triển khai đã hậu kiểm. Cập nhật trạng thái bàn giao trong report/handoff; không thay notebook hoặc context data.
+
+\textbf{Evidence.} Branch name qua Git ref-format check; fetch origin thành công và không cập nhật refs. Validation mới nhất114 passed,2 skipped; không có executable change sau lượt đó. Diff check và kiểm danh sách file staged không có ZIP/model/predictions hoặc credentials.
+
+\textbf{Artifact.} Không tạo số liệu/model mới; CSV120 rows18,442 bytes và4 comparison JSON local118,947 bytes giữ nguyên. PDF v0.13.3 chưa build do thiếu TeX engine.
+
+\textbf{Known limitations.} Chưa push/PR/review, group recipe hoặc deadline evidence. Nhánh Đạt có grid dev rộng hơn nhưng chưa phải bằng chứng12 final runs đã khóa recipe. Không mở internal test trong bước bàn giao.
+
+\textbf{Next action.} Đọc kế hoạch tuần7 mới nhất và kiểm recipe-final gate; chuẩn bị việc của Cương trên cùng nhánh, không coi chuẩn bị là final-run evidence.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
