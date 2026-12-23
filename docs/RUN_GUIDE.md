@@ -137,7 +137,15 @@ Ngày 04/12/2026 đã kiểm output Kaggle trên Tesla T4: NN504 dev mất 11,04
 
 Đây là bundle lịch sử NN504/PV231 dev, không phải bundle hiện hành NN505/PV236 bên dưới. Không gộp metric hoặc thay manifest giữa hai bộ. Notebook không chấm internal test; kết quả replay dev chưa xác nhận official-test inference hoặc scorer parity. Saved notebook URLs đã có, fixed `scriptVersionId` còn thiếu.
 
-### Quy trình nộp bài chính thức
+### Tuần 5: rehearsal trên test không gold
+
+Hai notebook riêng nằm trong [scripts/week5/dat/](../scripts/week5/dat/), hướng dẫn đầy đủ ở [handoff Đạt tuần 5](../handoff/week5/dat.md). Dùng nguyên model B2 seed43 NN/PV tuần 4; tạo Dataset Private từ hai TSV `nn_test_unlabeled.tsv`, `pv_test_unlabeled.tsv` và manifest tại `results/week5_dat/kaggle_inputs/` (hoặc ZIP nhỏ `week5_test_inputs.zip`). Các input này chỉ có features của frozen historical test NN507/PV236, không gold/Std; không dùng TSV dev hoặc bundle main mới.
+
+Add Input Dataset model đúng task + Dataset TSV test mới. Điền hai path ở ô đầu, bật T4/Internet, Save & Run All. Guard hash kiểm đúng TSV trước khi load model; không bỏ guard. Chờ `WEEK5_TEST_REHEARSAL_READY`, tải ZIP output theo task và giữ fixed-version URL. Mỗi ZIP chỉ chứa submission TSV, predictions TSV và manifest, không weights. Notebook không train và không chấm điểm test; không bật `EVALUATE_LOCAL_TEST=True`.
+
+Đã kiểm hai ZIP GPU ngày 04/12: NN507 test mất **16,54 giây T4**, PV236 test mất **9,69 giây T4**, đều 0 ID thiếu và qua validator. Dev T4 tuần 4 tương ứng 11,04/11,55 giây. CPU rehearsal cũ đạt 86,68/40,44 giây; không ghi CPU timing thành GPU. Input/model load, tokenize và inference được tính giờ, TSV read/export không tính. CRC, output/input hash, ID/order và serialization đều đạt; không tính test metric. Hai output GPU và ZIP gộp `week5_submission_rehearsal.zip` nằm trong `results/week5_dat/received_kaggle/`; đây là rehearsal, chưa nộp official platform. Link notebook và mã kiểm ZIP ở [handoff tuần 5](../handoff/week5/dat.md). Phần chạy đã đủ, không cần rerun; fixed version ID/review còn tách riêng, Drive/Sheet do người dùng tự cập nhật.
+
+### Checklist nộp chính thức
 
 | Bước | Điều kiện hoàn thành |
 |---|---|
