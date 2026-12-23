@@ -1,0 +1,123 @@
+{
+  "prepared_on": "2026-12-15",
+  "branch": "mdat/week6",
+  "tests": {
+    "full_suite_passed": 56,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "streamlit not installed; web test module skipped",
+    "new_contract_tests_passed": 21
+  },
+  "week6": {
+    "status": "RUNS_AND_REPORT_COMPLETE_ON_SELECTED_SPLIT",
+    "smoke_runs_verified": 3,
+    "received_full_runs": 5,
+    "reusable_existing_bert_full_runs": 4,
+    "distinct_required_full_runs_verified": 7,
+    "required_full_runs": 7,
+    "remaining_roberta_nn_full_seeds": [],
+    "saved_version_urls_missing": true,
+    "evidence_handoff": "user_confirmed_uploaded_to_drive",
+    "drive_independently_verified": false,
+    "additional_kaggle_urls_required_by_user": false,
+    "user_selected_dev_rows": {
+      "nn": 504,
+      "pv": 231
+    },
+    "team_plan_dev_rows": {
+      "nn": 505,
+      "pv": 236
+    },
+    "team_plan_satisfied": false,
+    "source_notebooks_default_smoke": false,
+    "week5_pr_created": false,
+    "week5_pr_error": "GitHub connector 403 Resource not accessible by integration"
+  },
+  "week7": {
+    "status": "GRID_DEV_RESULTS_VERIFIED_REPLAY_PENDING",
+    "final_recipe_verified_merged": false,
+    "gpu_training_executed_by_agent": 0,
+    "user_gpu_runs_reported_completed": 36,
+    "dev_results_independently_verified": 36,
+    "templates": 4,
+    "predict_notebooks": 1,
+    "backbones": [
+      "BERT",
+      "RoBERTa",
+      "DeBERTaV3"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "runs_per_notebook": 9,
+    "full_grid_runs_required": 36,
+    "output_zips_per_notebook": 9,
+    "default_smoke": false,
+    "evaluate_local_test": false,
+    "requires_approval_json": false,
+    "ready_json": "recipe_final.json",
+    "embedded_json_fallback": true,
+    "reference_backbone": {
+      "nn": "BERT",
+      "pv": "BERT"
+    },
+    "primary_research_candidate": "DeBERTaV3",
+    "final_model_selected": false,
+    "excludes_resume_from_downloads": true,
+    "local_tiny_model_queue_jobs_tested": 18,
+    "tiny_fixture_backbone": "random BERT; not pretrained-family performance validation",
+    "pretrained_model_weights_independently_verified": false,
+    "actual_dev_replay_executed": false,
+    "dataset_sources_version": 1,
+    "results_audit": "scripts/week7/dat/GRID_RESULTS_AUDIT.json",
+    "predict_accepts_expanded_reference_folder": true,
+    "predict_model_auto_discovery": true
+  },
+  "pretrained_checkpoint_inference_executed_this_task": false,
+  "synthetic_checkpoint_inference_tested": true,
+  "native_tex_available": false,
+  "pdf_built": false,
+  "packages": [
+    {
+      "name": "week6_dat_full_ready_20261214.zip",
+      "version": "week6_dat_full_ready_20261214",
+      "bytes": 75252,
+      "sha256": "4d537122319824cf6eb4eb92823638ec2d38e47c3674b03c3f5ed3e05255f1a8",
+      "crc_ok": true,
+      "notebook_count": 3,
+      "members": [
+        "01_BERT_B2_NN_week6.ipynb",
+        "02_BERT_B2_PV_week6.ipynb",
+        "03_RoBERTa_B2_NN_week6.ipynb",
+        "README.md"
+      ]
+    },
+    {
+      "name": "week7_dat_3backbones_3seeds_20261215.zip",
+      "version": "week7_dat_3backbones_3seeds_20261215",
+      "bytes": 132952,
+      "sha256": "aa0a1a6d8987a28682a8d5d0f667bbc200ef24f1856f37abf34c1dba3193f782",
+      "crc_ok": true,
+      "notebook_count": 5,
+      "members": [
+        "01_NN_B1_GRID_week7.ipynb",
+        "02_NN_B2_GRID_week7.ipynb",
+        "03_PV_B1_GRID_week7.ipynb",
+        "04_PV_B2_GRID_week7.ipynb",
+        "05_PREDICT_REPLAY_week7.ipynb",
+        "README.md",
+        "recipe_final.json",
+        "BACKBONE_DECISION.md"
+      ]
+    }
+  ],
+  "ready_recipe": {
+    "name": "recipe_final.json",
+    "bytes": 2173,
+    "sha256": "bf97452c6e270d6c25b1f5b2017f601ee721f5a259be3e02b39f7e65ed6a6c91",
+    "identical_to_reviewed_source": true,
+    "contains_private_data": false
+  }
+}

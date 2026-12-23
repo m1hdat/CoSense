@@ -1,0 +1,3051 @@
+{
+  "verified_on": "2026-12-15",
+  "sources": [
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "url": "https://www.kaggle.com/datasets/minhdat27/nn-b2-output",
+      "version": 1,
+      "queue_status": "COMPLETE",
+      "run_count": 9,
+      "last_updated": "2026-12-14T17:49:58.927Z"
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "url": "https://www.kaggle.com/datasets/minhdat27/nn-b1-output",
+      "version": 1,
+      "queue_status": "COMPLETE",
+      "run_count": 9,
+      "last_updated": "2026-12-14T17:49:24.193Z"
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "url": "https://www.kaggle.com/datasets/jamel27/pv-b1-output",
+      "version": 1,
+      "queue_status": "COMPLETE",
+      "run_count": 9,
+      "last_updated": "2026-12-14T17:52:00.013Z"
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "url": "https://www.kaggle.com/datasets/jamel27/pv-b2-output",
+      "version": 1,
+      "queue_status": "COMPLETE",
+      "run_count": 9,
+      "last_updated": "2026-12-14T17:51:21.843Z"
+    }
+  ],
+  "runs_verified": 36,
+  "validation_scope": "version-pinned small files, original member inventory fingerprints and independent dev metric recomputation; no weights or model-ZIP verification",
+  "total_small_member_bytes": 8506256,
+  "same_environment_all_runs": true,
+  "checkpoint_inference_executed": false,
+  "test_used": false,
+  "runs": [
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_BERT_B1_seed42_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.4463916226290731,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.89929584002269,
+            "mae": 0.6759407748174515,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5487842968132695,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7943358953968024,
+            "mae": 0.5823096894803121,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.4975879597211713,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 636.3603763240001,
+      "best_epoch_index": 6,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "d5a427b08a5c981222ef42203ec728fdf3df6f03af55e10c1bca90cdc0d2134d",
+      "original_zip_bytes_reported_by_queue": 438524119
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_BERT_B1_seed43_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.4603556953486395,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9890644035586471,
+            "mae": 0.7443677043191819,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5502863973545616,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.774864436163559,
+            "mae": 0.5660267025974819,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5053210463516006,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 477.14631354000005,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "f9a623bd9ce1fb2e2d607712893eaa4d08420447d418ddfa9661dc96ca0c0873",
+      "original_zip_bytes_reported_by_queue": 438523860
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_BERT_B1_seed44_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.43120230533575765,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8869813024028338,
+            "mae": 0.6604046641868108,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5722836261316662,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.779962885168784,
+            "mae": 0.5641943664387294,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5017429657337119,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 556.478517277,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "1ba34ef74056cf6bc9306b4d522d18a32922d55032ffb307dcaf8107d0b247ea",
+      "original_zip_bytes_reported_by_queue": 438524024
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B1_seed42_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5458223448971451,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7760196239985488,
+            "mae": 0.5895192441520085,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.6172092133554558,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.6930228890556022,
+            "mae": 0.5262780749669151,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5815157791263004,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 835.5971169950003,
+      "best_epoch_index": 5,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "02bca83f4fd15bfab5fb80fd330c5963b5e13157b9bdc19d04dcedb5f655db68",
+      "original_zip_bytes_reported_by_queue": 737502105
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B1_seed43_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.565968277979311,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7501328628832551,
+            "mae": 0.5754507630624318,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.6015652495841052,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.729829007937467,
+            "mae": 0.548228538137012,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5837667637817081,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 833.6857930409997,
+      "best_epoch_index": 6,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "7227c3b7f5fc50be0c42ae11763e9bcef2feaf711e6156798f84d3bbadbfb796",
+      "original_zip_bytes_reported_by_queue": 737502037
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B1_seed44_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5235657054398088,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8786348474426813,
+            "mae": 0.66934212645234,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5939471121352902,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7837705546930364,
+            "mae": 0.5731092939405593,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5587564087875495,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 521.7207764190007,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "a0e3055ea36603dbe3ae5cbf89142bdeb83217d99905bb8221060359b549342d",
+      "original_zip_bytes_reported_by_queue": 737501541
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B1_seed42_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.32370461557775865,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9208407372814176,
+            "mae": 0.7214604231871348,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.46902563896567634,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8358014229623116,
+            "mae": 0.5978465889780862,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.39636512727171747,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 485.99120050299985,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "0fc87adaf8f150a0ebf59d61d026ad7e62040a3ee7732b308916ae0930962f05",
+      "original_zip_bytes_reported_by_queue": 499615648
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B1_seed43_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.2552013500216065,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9971995072653836,
+            "mae": 0.762235621215336,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.4655989222532321,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8289231442402271,
+            "mae": 0.6065675827185313,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.3604001361374193,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 568.6107103250001,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "14e5240834ec9cc46ff0623a4b66746da151189d0155332ee1ca9b1d0899baf0",
+      "original_zip_bytes_reported_by_queue": 499615537
+    },
+    {
+      "dataset": "minhdat27/nn-b1-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B1_seed44_full",
+      "task": "nn",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.33298716379342996,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 1.1051561383423467,
+            "mae": 0.8157373902641629,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5852336923004027,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.49568682095092503,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9017670191361739,
+            "mae": 0.6347384393627681,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": null,
+              "n": 67,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.5461151651267472,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.41433699237217747,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 404.6957874249997,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "38f001cc299201e419526c30caa81fb6c3c3261996aa8451a1fc309d7d718c2f",
+      "original_zip_bytes_reported_by_queue": 499615194
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_BERT_B2_seed42_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5025273591755965,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.974335958846344,
+            "mae": 0.7210613851851359,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.22503791204405782,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.601554873481606,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5519839214097846,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8078876067623293,
+            "mae": 0.6019771875595668,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1808204964482401,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6006280648090884,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5272556402926906,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 418.39409202900003,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "c1f5dcf4861642ace7abe98749824da92a35b31c4e5c6dad305b05ad292780ae",
+      "original_zip_bytes_reported_by_queue": 438561854
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_BERT_B2_seed43_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.42987612302158135,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9338398529749528,
+            "mae": 0.7179892194969542,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.13285178386144147,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6228732818238023,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5960223038083258,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7292240820447723,
+            "mae": 0.5653906203226059,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.30062255567084367,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5642008042028274,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5129492134149536,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 251.29999089199998,
+      "best_epoch_index": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "1ce59204f256a612488037a3b523003a2c5e3316182535b910756b283fc50e06",
+      "original_zip_bytes_reported_by_queue": 438561445
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_BERT_B2_seed44_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.47036444531228516,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8773053923212191,
+            "mae": 0.6633859665489802,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.22563652326602288,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.630160677436084,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5966991721422871,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7319817171948318,
+            "mae": 0.5622442734416326,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.37157793918109994,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5851052951609395,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5335318087272861,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 420.399157059,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "c0153b0878f2e16c9ad14857e1a01b26cd3902d013966cddb17ac42de1abf6be",
+      "original_zip_bytes_reported_by_queue": 438562531
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B2_seed42_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5279428414640099,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7420897639790236,
+            "mae": 0.5653365907721898,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.055670843642748824,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6233639697022734,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.6697920386404204,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.6628699987254306,
+            "mae": 0.49648701992201427,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.32708117168169853,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6146367207099709,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5988674400522151,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 661.6582357420002,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "c8315e7863cde6337b28844ac4d51a1810848c84939a9029ead0f5c451ebe0e6",
+      "original_zip_bytes_reported_by_queue": 737540265
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B2_seed43_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5378673688931123,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.787608927568558,
+            "mae": 0.6061137207950713,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1771091068720569,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6407548773248684,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.6766692329625987,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.637574752663993,
+            "mae": 0.4857366388361795,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.24431319339133215,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6058127031057531,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.6072683009278554,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 657.1113491649994,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "426b119a7783e0c00569e7d02befe4fee75ae0e628ef8651f1d93b1400dc9564",
+      "original_zip_bytes_reported_by_queue": 737540420
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_DeBERTaV3_B2_seed44_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5328315100093931,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.757361333536659,
+            "mae": 0.5766229282566327,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.16513688243275604,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.612021865470032,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.6564540544410484,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.6661396546231559,
+            "mae": 0.508923843276917,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.2769574586958257,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6116311523316669,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5946427822252207,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 656.6068503309998,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "7f667c9b4490854b098d333ba87f66ebffcf4c6723e609dd47b2ffbbe069accd",
+      "original_zip_bytes_reported_by_queue": 737540304
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B2_seed42_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 42,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.49885753580156267,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.839041654686378,
+            "mae": 0.6276676537653605,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1720408651927528,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6614538474247839,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5624190374430542,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7194493597283229,
+            "mae": 0.5525035133541956,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1869662383270812,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.617052864343112,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5306382866223085,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 683.1375448199999,
+      "best_epoch_index": 6,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "a328958651d10c31c84340213aa164e5ecbadfed78128fb877b44518815e36c2",
+      "original_zip_bytes_reported_by_queue": 499654006
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B2_seed43_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 43,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5007056044238218,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8682965518912894,
+            "mae": 0.6523970345998038,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.08895362758400512,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6259092975287526,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5204562032030323,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7103988381808445,
+            "mae": 0.5527352063225185,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.3162662622715301,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5842361707652104,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.510580903813427,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 510.396149917,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "6bb84dc5ab9f29c174f9234a06915ad513d3742579d8202315f393e34b3d9037",
+      "original_zip_bytes_reported_by_queue": 499653708
+    },
+    {
+      "dataset": "minhdat27/nn-b2-output",
+      "version": 1,
+      "tag": "NN_RoBERTa_B2_seed44_full",
+      "task": "nn",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 44,
+      "rows": 504,
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5307934280371652,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7772527392992553,
+            "mae": 0.6023376511830981,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.10020751855694789,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6305041014806954,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.564787748217246,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7255700137432384,
+            "mae": 0.5452064939539016,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.21889217016521673,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6064757525991392,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5477905881272056,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 511.4880584340003,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "e21d8b98c327d60f1b1720460b8787fe383b23227cb50224c0635bc6f7a0d28d",
+      "original_zip_bytes_reported_by_queue": 499653698
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_BERT_B1_seed42_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.38701323748676253,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.0234345404531755,
+            "mae": 0.8264120271591914,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.38701323748676253,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 100.771045982,
+      "best_epoch_index": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "4a6edffec9da3e75100b8412e093a1c4caba8441bff0ca02d073a615abf7ecc8",
+      "original_zip_bytes_reported_by_queue": 438338976
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_BERT_B1_seed43_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.34625617419439375,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.0295445962876848,
+            "mae": 0.8336095887789375,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.34625617419439375,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 137.65675421500003,
+      "best_epoch_index": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "dfb563c1ac8e2b6ca2efff0725ee4d681e518aa4d08a36e594f37a2f0a1e5729",
+      "original_zip_bytes_reported_by_queue": 438339150
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_BERT_B1_seed44_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "BERT",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.35633980316014774,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.0368261177827542,
+            "mae": 0.8442701577504477,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.35633980316014774,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 139.91527395999998,
+      "best_epoch_index": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "b9a4392e117404ae6a167a98df3ba4a1aa340191e075778664f3d387d617c15e",
+      "original_zip_bytes_reported_by_queue": 438339092
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B1_seed42_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.3653658451343268,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.0541872276584563,
+            "mae": 0.8852554607629156,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.3653658451343268,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 235.20949275199996,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "710f6b722b1eccc5173f61a50de661dd3091c5015938e3948a888501d42f1a0a",
+      "original_zip_bytes_reported_by_queue": 737317138
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B1_seed43_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.46634103446587555,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.9317313698775814,
+            "mae": 0.774574645579945,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.46634103446587555,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 186.22626133699987,
+      "best_epoch_index": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "b65b1420aed3a7f6f10a586719345335b12bb73b12d435c338a29aa129f51ef2",
+      "original_zip_bytes_reported_by_queue": 737317135
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B1_seed44_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.43930092319096187,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.9814946877983487,
+            "mae": 0.7903126538502088,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.43930092319096187,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 377.20578476800006,
+      "best_epoch_index": 7,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "a23db007b168dd449a8e87e8bd18c1132cf84f91701e52fd7ce7b14457698ccc",
+      "original_zip_bytes_reported_by_queue": 737317647
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B1_seed42_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.3245644314197307,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.1481312831838355,
+            "mae": 0.8813441138018984,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.3245644314197307,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 253.99412007500007,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "3bebc5ecbbfe34b41a9cf89d11f9a49dff9599430c15e38901409156475da088",
+      "original_zip_bytes_reported_by_queue": 499430878
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B1_seed43_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.23366897211571808,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 1.0780376560151415,
+            "mae": 0.8568975269680932,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.23366897211571808,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 143.593312556,
+      "best_epoch_index": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "6a2fc17633b54a5c3c691ef91e729fd7ee79b3ac60dfc7d9750109fbf301bf11",
+      "original_zip_bytes_reported_by_queue": 499430555
+    },
+    {
+      "dataset": "jamel27/pv-b1-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B1_seed44_full",
+      "task": "pv",
+      "model": "B1",
+      "family": "RoBERTa",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.40498441846710154,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.995650514808061,
+            "mae": 0.7829712822720085,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": null,
+              "n": 24,
+              "reason": "constant"
+            },
+            "delta_mae_macro": 0.7878475092592593,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.40498441846710154,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 291.25229597199996,
+      "best_epoch_index": 7,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "686b73596be90a77646d3a2fee80b010eec073ce87a52ed6ca336f4d342c539b",
+      "original_zip_bytes_reported_by_queue": 499430959
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_BERT_B2_seed42_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.48415640096592105,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.9181902693634978,
+            "mae": 0.7457610329808817,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.40869565217391296,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7343054536848775,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.48415640096592105,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 158.70357247600003,
+      "best_epoch_index": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "54fecf6ef0e4ecd6d2d550a1c90ab8c00546f914b691f8a3d03f9c9106cfa48f",
+      "original_zip_bytes_reported_by_queue": 438348893
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_BERT_B2_seed43_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5236682073757785,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.911808273422022,
+            "mae": 0.7428305722922784,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.3521739130434782,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7695293482959534,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5236682073757785,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 120.93856306999999,
+      "best_epoch_index": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "7d4456ff41e413009f1a87ae50641e6358df34e654a4b7eb2793315232fac80c",
+      "original_zip_bytes_reported_by_queue": 438348716
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_BERT_B2_seed44_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "BERT",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.48383307167211925,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.916846195797341,
+            "mae": 0.7393493260224249,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.49217391304347824,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.758432844332907,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.48383307167211925,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 282.605953969,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "43e9d1a68f8ed27d74de8db3153d68b1b7b12c902b21b215016082f1e79a86fa",
+      "original_zip_bytes_reported_by_queue": 438349300
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B2_seed42_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.6095580119651896,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.848783514530495,
+            "mae": 0.6784089491001146,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.4321739130434783,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.712354599269655,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.6095580119651896,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 162.39457962999995,
+      "best_epoch_index": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "1574fa1d553ed6ce30ce4b3e3bb82aeed5b158098c3a05e3e7b2ff73e768846d",
+      "original_zip_bytes_reported_by_queue": 737326838
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B2_seed43_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5671565888983378,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.8895769914790519,
+            "mae": 0.7162691827448725,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.3930434782608695,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7286189676059441,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5671565888983378,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 380.522476759,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "8f569d5c642b0db62741853fab9345f7792dcad61ceded91f020e65f969e76d2",
+      "original_zip_bytes_reported_by_queue": 737327178
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_DeBERTaV3_B2_seed44_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.6511686416990079,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.8379497243677596,
+            "mae": 0.6608771714021427,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.1826086956521739,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7242312964054037,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.6511686416990079,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 270.93738605,
+      "best_epoch_index": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "e8c65dcfae66d1147f0fa9b03171495151ba7c986f6bbc916e6b0b45a1415173",
+      "original_zip_bytes_reported_by_queue": 737326947
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B2_seed42_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 42,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5333224182338215,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.9663768189698753,
+            "mae": 0.7525061047054474,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.5904347826086956,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.8058263629473581,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5333224182338215,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 287.3655245460001,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "14f4539531ab9d49c77fa29b66c102f7a40b75d63373745e089f869938f84af2",
+      "original_zip_bytes_reported_by_queue": 499440353
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B2_seed43_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 43,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5156021225549878,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.9775059895199223,
+            "mae": 0.7884005117402345,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.6339130434782608,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7695114712692012,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5156021225549878,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 245.835711641,
+      "best_epoch_index": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "af0ebf0e5c5bb2eae0b462593ff903378f5dbb264f9ee5548cc3620b405a8175",
+      "original_zip_bytes_reported_by_queue": 499440429
+    },
+    {
+      "dataset": "jamel27/pv-b2-output",
+      "version": 1,
+      "tag": "PV_RoBERTa_B2_seed44_full",
+      "task": "pv",
+      "model": "B2",
+      "family": "RoBERTa",
+      "seed": 44,
+      "rows": 231,
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5326781943547554,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.8965711022020362,
+            "mae": 0.7294108106652792,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.3817391304347826,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7966309085052985,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5326781943547554,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "seconds": 285.9927397570002,
+      "best_epoch_index": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "small_member_hashes_match_original_inventory": true,
+      "source_ids_gold_context_match": true,
+      "full_train_dev_coverage": true,
+      "test_loaded": false,
+      "model_weights_downloaded": false,
+      "model_weights_independently_verified": false,
+      "original_zip_sha256_reported_by_queue": "b629c7e4d00cd9360fe3ffd038e12ddaecbafb5c9868b44361ceb7f6b5a5fe46",
+      "original_zip_bytes_reported_by_queue": 499440615
+    }
+  ]
+}

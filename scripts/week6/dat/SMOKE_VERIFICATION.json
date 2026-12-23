@@ -1,0 +1,317 @@
+{
+  "verified_on": "2026-12-13",
+  "scope": "three smoke runs only; not Week 6 full completion",
+  "full_runs_received": 0,
+  "user_selected_dataset": "minhdat27/cosense-data",
+  "differs_from_team_week6_plan": true,
+  "runs": [
+    {
+      "tag": "NN_B2_seed43",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "status": "SMOKE_ARCHIVES_VERIFIED",
+      "smoke": true,
+      "train_rows": 16,
+      "dev_rows": 16,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 3.866506092999998,
+      "preprocessing": {
+        "train": {
+          "rows": 16,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 16,
+          "fallback": 1,
+          "truncated": 0
+        }
+      },
+      "smoke_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.11695300224421476,
+              "n": 16,
+              "reason": null
+            },
+            "rmse": 3.9725308956199346,
+            "mae": 3.913203655392863,
+            "n_valid": 16,
+            "n_total": 16,
+            "context_variance": {
+              "value": 0.9999999999999999,
+              "n": 2,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5061235047090383,
+            "delta_targets": 2,
+            "delta_pairs": 55
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": -0.4079877219909213,
+              "n": 16,
+              "reason": null
+            },
+            "rmse": 4.72471309384866,
+            "mae": 4.670866869576275,
+            "n_valid": 16,
+            "n_total": 16,
+            "context_variance": {
+              "value": -0.9999999999999999,
+              "n": 2,
+              "reason": null
+            },
+            "delta_mae_macro": 0.40471726170844513,
+            "delta_targets": 2,
+            "delta_pairs": 55
+          }
+        },
+        "mean_valid_output_spearman": -0.1455173598733533,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "files": {
+        "complete": {
+          "name": "NN_B2_seed43_smoke_complete.zip",
+          "bytes": 1747725488,
+          "sha256": "43035c72e0ca608a99a65f552b9bc23f9c4079268064773b2b94ceee3ccfc086"
+        },
+        "results": {
+          "name": "NN_B2_seed43_smoke_results.zip",
+          "bytes": 21603,
+          "sha256": "6ecf21e0a9fc540183756e6c35256e457a39f2da8c6450b6021471e1cc1a428d"
+        }
+      }
+    },
+    {
+      "tag": "PV_B2_seed43",
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "status": "SMOKE_ARCHIVES_VERIFIED",
+      "smoke": true,
+      "train_rows": 16,
+      "dev_rows": 16,
+      "full_partition_rows": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 4.233457337000004,
+      "preprocessing": {
+        "train": {
+          "rows": 16,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 16,
+          "fallback": 2,
+          "truncated": 0
+        }
+      },
+      "smoke_metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.4650479551871556,
+              "n": 16,
+              "reason": null
+            },
+            "rmse": 1.9080055507821645,
+            "mae": 1.7882205293198674,
+            "n_valid": 16,
+            "n_total": 16,
+            "context_variance": {
+              "value": 1.0,
+              "n": 3,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5864519238865943,
+            "delta_targets": 3,
+            "delta_pairs": 39
+          }
+        },
+        "mean_valid_output_spearman": 0.4650479551871556,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "files": {
+        "complete": {
+          "name": "PV_B2_seed43_smoke_complete.zip",
+          "bytes": 1747632313,
+          "sha256": "9a608062ae08d65400cd88c4e2646e48f183c73ac2fe2435519e2157336e4d48"
+        },
+        "results": {
+          "name": "PV_B2_seed43_smoke_results.zip",
+          "bytes": 12530,
+          "sha256": "ace7f40c8fd36979a83570a28ea4218acadf1e77abd07d2c43bd0728d7548d18"
+        }
+      }
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed42",
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "FacebookAI/roberta-base",
+      "status": "SMOKE_ARCHIVES_VERIFIED",
+      "smoke": true,
+      "train_rows": 16,
+      "dev_rows": 16,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 4.295532688000009,
+      "preprocessing": {
+        "train": {
+          "rows": 16,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 16,
+          "fallback": 1,
+          "truncated": 0
+        }
+      },
+      "smoke_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.17765012999121227,
+              "n": 16,
+              "reason": null
+            },
+            "rmse": 3.938136702657679,
+            "mae": 3.8811865925672464,
+            "n_valid": 16,
+            "n_total": 16,
+            "context_variance": {
+              "value": -0.9999999999999999,
+              "n": 2,
+              "reason": null
+            },
+            "delta_mae_macro": 0.45005772287439955,
+            "delta_targets": 2,
+            "delta_pairs": 55
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": -0.5439836293212285,
+              "n": 16,
+              "reason": null
+            },
+            "rmse": 4.463086752660405,
+            "mae": 4.412586337927496,
+            "n_valid": 16,
+            "n_total": 16,
+            "context_variance": {
+              "value": -0.9999999999999999,
+              "n": 2,
+              "reason": null
+            },
+            "delta_mae_macro": 0.3173052236468842,
+            "delta_targets": 2,
+            "delta_pairs": 55
+          }
+        },
+        "mean_valid_output_spearman": -0.1831667496650081,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "files": {
+        "complete": {
+          "name": "NN_RoBERTa_B2_seed42_smoke_complete.zip",
+          "bytes": 1990777558,
+          "sha256": "5dabe06203b5d81cfa66e0171866e4b128df1044b0987c1a479866bed2c946e1"
+        },
+        "results": {
+          "name": "NN_RoBERTa_B2_seed42_smoke_results.zip",
+          "bytes": 21629,
+          "sha256": "be338c7aaee4852baa535cff9543373d419ae3cfd9689edd0ed93c21ca99f899"
+        }
+      }
+    }
+  ]
+}

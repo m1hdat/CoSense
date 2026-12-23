@@ -1,0 +1,593 @@
+{
+  "verified_on": "2026-12-14",
+  "status": "COMPLETE_SEVEN_FULL_RUNS_ON_USER_SELECTED_SPLIT",
+  "user_selected_dataset": "minhdat27/cosense-data",
+  "dev_rows": {
+    "nn": 504,
+    "pv": 231
+  },
+  "team_plan_505_236_satisfied": false,
+  "saved_version_urls_missing": true,
+  "new_full_archives_verified": 5,
+  "coverage": {
+    "distinct_required_full_runs_verified": 7,
+    "required_full_runs": 7,
+    "remaining": [],
+    "rerun_task_seed_not_counted_as_new_seed": true
+  },
+  "reusable_evidence_file": "EXISTING_FULL_VERIFICATION.json",
+  "reusable_evidence_sha256": "1e14925587987cbe759875df90a7c74ce43dcfb21489910d1adcc047849514fa",
+  "checkpoint_inference_executed": false,
+  "test_loaded": false,
+  "runs": [
+    {
+      "tag": "NN_B2_seed43",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "status": "FULL_ARCHIVES_VERIFIED",
+      "smoke": false,
+      "train_rows": 2479,
+      "dev_rows": 504,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 255.69397849299997,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "full_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.42987612302158135,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9338398529749528,
+            "mae": 0.7179892194969542,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.13285178386144147,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6228732818238023,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5960223038083258,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7292240820447723,
+            "mae": 0.5653906203226059,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.30062255567084367,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5642008042028274,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5129492134149536,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "best_epoch_index": 0,
+      "epochs_executed": 3,
+      "files": {
+        "complete": {
+          "name": "NN_B2_seed43_full_complete.zip",
+          "bytes": 1748005276,
+          "sha256": "c75d12a0a72042afdb2bcb56caa15b0d6f67fe7d5ea0afe2a66c5f8e56ae4872"
+        },
+        "results": {
+          "name": "NN_B2_seed43_full_results.zip",
+          "bytes": 157580,
+          "sha256": "b697071fcc426be1750523f32f91b1deca323a5b37f3caeb9fce2f3409984e45"
+        }
+      },
+      "digest_origin": "user_supplied_manifest",
+      "archive_fingerprints_match": true,
+      "prior_same_seed_prediction_comparison": {
+        "ids_order_match": true,
+        "max_absolute_difference": 0.0,
+        "predictions_identical": true
+      },
+      "duplicate_results_files": []
+    },
+    {
+      "tag": "PV_B2_seed43",
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "status": "FULL_ARCHIVES_VERIFIED",
+      "smoke": false,
+      "train_rows": 1100,
+      "dev_rows": 231,
+      "full_partition_rows": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 111.97472062499997,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "full_metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5236682073757785,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.911808273422022,
+            "mae": 0.7428305722922784,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.3521739130434782,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7695293482959534,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5236682073757785,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "best_epoch_index": 0,
+      "epochs_executed": 3,
+      "files": {
+        "complete": {
+          "name": "PV_B2_seed43_full_complete.zip",
+          "bytes": 1747731979,
+          "sha256": "1652106e05ab207df1bc28128fbdb4d5ba1eedc47e3a127fd1a1db910b084f78"
+        },
+        "results": {
+          "name": "PV_B2_seed43_full_results.zip",
+          "bytes": 60589,
+          "sha256": "c3cddcff93c91166d4889ddaec91afc6c6d7186bc615a521bef13529c30236d9"
+        }
+      },
+      "digest_origin": "user_supplied_manifest",
+      "archive_fingerprints_match": true,
+      "prior_same_seed_prediction_comparison": {
+        "ids_order_match": true,
+        "max_absolute_difference": 0.0,
+        "predictions_identical": true
+      },
+      "duplicate_results_files": [
+        {
+          "name": "PV_B2_seed43_full_results (1).zip",
+          "same_bytes_hash": true
+        }
+      ]
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed42",
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "FacebookAI/roberta-base",
+      "status": "FULL_ARCHIVES_VERIFIED",
+      "smoke": false,
+      "train_rows": 2479,
+      "dev_rows": 504,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": true,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 700.953369384,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "full_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.49885753580156267,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.839041654686378,
+            "mae": 0.6276676537653605,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1720408651927528,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6614538474247839,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5624190374430542,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7194493597283229,
+            "mae": 0.5525035133541956,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.1869662383270812,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.617052864343112,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5306382866223085,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "best_epoch_index": 6,
+      "epochs_executed": 8,
+      "files": {
+        "complete": {
+          "name": "NN_RoBERTa_B2_seed42_full_complete.zip",
+          "bytes": 1991058909,
+          "sha256": "c7b531303865b5bbdaacd01bc468d7a66958bd85300939b8b7828a5312909c16"
+        },
+        "results": {
+          "name": "NN_RoBERTa_B2_seed42_full_results.zip",
+          "bytes": 158115,
+          "sha256": "f2f90eec7802884d12a2191b46d6b71b167a424d20f3586f6f0608a7e326d98d"
+        }
+      },
+      "digest_origin": "user_supplied_manifest",
+      "archive_fingerprints_match": true,
+      "duplicate_results_files": []
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed43",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "FacebookAI/roberta-base",
+      "status": "FULL_ARCHIVES_VERIFIED",
+      "smoke": false,
+      "train_rows": 2479,
+      "dev_rows": 504,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": null,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 521.065444662,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "full_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5007056044238218,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8682965518912894,
+            "mae": 0.6523970345998038,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.08895362758400512,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6259092975287526,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5204562032030323,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7103988381808445,
+            "mae": 0.5527352063225185,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.3162662622715301,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5842361707652104,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.510580903813427,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "best_epoch_index": 3,
+      "epochs_executed": 6,
+      "files": {
+        "complete": {
+          "name": "NN_RoBERTa_B2_seed43_full_complete.zip",
+          "bytes": 1991058460,
+          "sha256": "533ce78c97a79050649eb74c14359542a1e72f01bd466c948a9d996d9c723287"
+        },
+        "results": {
+          "name": "NN_RoBERTa_B2_seed43_full_results.zip",
+          "bytes": 158003,
+          "sha256": "5cbf36bad0299e4685893621ea6b4bc54661faad0882228de02e82247d8cd2a6"
+        }
+      },
+      "digest_origin": "locally_fingerprinted_before_audit",
+      "archive_fingerprints_match": true,
+      "duplicate_results_files": []
+    },
+    {
+      "tag": "NN_RoBERTa_B2_seed44",
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "backbone": "FacebookAI/roberta-base",
+      "status": "FULL_ARCHIVES_VERIFIED",
+      "smoke": false,
+      "train_rows": 2479,
+      "dev_rows": 504,
+      "full_partition_rows": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "user_sizes_hashes_match": null,
+      "complete_crc_inventory_ok": true,
+      "embedded_results_match": true,
+      "reference_ids_gold_context_match": true,
+      "metrics_recomputed_match": true,
+      "test_loaded": false,
+      "checkpoint_inference_tested": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "elapsed_seconds": 504.20551756300006,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "full_metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.5307934280371652,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7772527392992553,
+            "mae": 0.6023376511830981,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.10020751855694789,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6305041014806954,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.564787748217246,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7255700137432384,
+            "mae": 0.5452064939539016,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.21889217016521673,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6064757525991392,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5477905881272056,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      },
+      "best_epoch_index": 3,
+      "epochs_executed": 6,
+      "files": {
+        "complete": {
+          "name": "NN_RoBERTa_B2_seed44_full_complete.zip",
+          "bytes": 1991058479,
+          "sha256": "085f41e155137d5f25aee50a9724c9faae949ce798847785a5ed07be5702679f"
+        },
+        "results": {
+          "name": "NN_RoBERTa_B2_seed44_full_results.zip",
+          "bytes": 158004,
+          "sha256": "5cd5cb5fbe5d202d40ac5c02b4688cf9fb2028f577f8aaa15a32c04a2c0819be"
+        }
+      },
+      "digest_origin": "locally_fingerprinted_before_audit",
+      "archive_fingerprints_match": true,
+      "duplicate_results_files": []
+    }
+  ],
+  "evidence_handoff": "user_confirmed_uploaded_to_drive",
+  "drive_independently_verified": false,
+  "additional_kaggle_urls_required_by_user": false
+}

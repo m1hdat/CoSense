@@ -1,0 +1,34 @@
+{
+  "status": "pending",
+  "source_commit": null,
+  "approved_by": [],
+  "checkpoint_metric": "dev_spearman",
+  "refit": false,
+  "params": {
+    "lr": 2e-05,
+    "batch_size": 8,
+    "accumulation": 2,
+    "epochs": 8,
+    "patience": 2,
+    "max_length": 128,
+    "layer": -1,
+    "fallback": "expression"
+  },
+  "note": "Preparation only. Populate from the actual merged and approved final recipe; never invent approval metadata.",
+  "tasks": {
+    "nn": {
+      "family": null,
+      "backbone": null,
+      "revision": null,
+      "manifest_sha256": "96296ff399e9c3cd6e23fd80837e1a2ddd0c2c9afb64ecd95e4015e470c6aa1b",
+      "dev_rows": 504
+    },
+    "pv": {
+      "family": null,
+      "backbone": null,
+      "revision": null,
+      "manifest_sha256": "994eb85304b12feea9c465bfffa36ba7e33d0d93bd10d61d0f4698d3322cf2fa",
+      "dev_rows": 231
+    }
+  }
+}

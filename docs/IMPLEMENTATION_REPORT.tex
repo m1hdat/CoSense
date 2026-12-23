@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.12.12}
+\rhead{Implementation Report v0.16.1}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.12.12 --- Cập nhật lần cuối: 23/12/2026}
+\date{Phiên bản 0.16.1 --- Cập nhật lần cuối: 23/12/2026}
 
 \begin{document}
 \maketitle
@@ -672,6 +672,32 @@ Xác nhận danh sách metric theo ghi nhận RUN\_GUIDE ngày12/11 khác với 
   \item Hoàn thành pipeline nạp checkpoint và tạo prediction cho official test khi phát hành; tiếp tục theo dõi submission quota, Terms và scorer trên CodaBench.
 \end{enumerate}
 
+\section{Week 6 audit và Week 7 preparation của Đạt}
+
+Trên branch làm việc của Đạt, người dùng chọn tiếp tục Dataset \code{minhdat27/cosense-data}, frozen dev NN504/PV231. Đây là bundle khác NN505/PV236 mà kế hoạch nhóm đang ghi; không thay đổi dữ liệu hoặc manifest và không gộp các kết quả hai split. Chưa có bằng chứng cả nhóm đã đồng ý đổi protocol hoặc đã merge recipe cuối.
+
+Ba smoke run BERT B2 NN seed43, BERT B2 PV seed43 và RoBERTa B2 NN seed42 đều dùng 16 train/16 dev, một epoch, Tesla T4. Sáu results/complete ZIP qua đối chiếu kích thước, digest người dùng cung cấp, CRC, inventory, results nhúng, source ID/gold/context và metrics tính lại. Chưa strict-load hay inference lại smoke checkpoint; không dùng điểm smoke chọn model. Không load internal test và không thực thi resume checkpoint.
+
+Bốn full BERT B2 NN/PV seed43/44 đã có từ trước được kiểm tra lại trên bundle người dùng chọn: cùng full config, split, toàn bộ dev IDs/predictions, metrics lịch sử, model bundle và best checkpoint digests. Không tính là bốn run mới hoặc inference replay mới. Có thể reuse cho bundle504/231, chưa đáp ứng checklist trên bundle505/236.
+
+Cập nhật cuối 14/12: đủ bảy cấu hình full trên bundle người dùng chọn: BERT B2 NN/PV seed43/44 và RoBERTa B2 NN seed42/43/44. Năm cặp full results/complete ZIP nhận trong các lượt bàn giao đều qua fingerprint, full CRC/member inventory, embedded results, config, source ID/gold/context và metrics tính lại. Fingerprint cho hai run RoBERTa cuối được agent tính từ file nhận, không giả là manifest Kaggle chưa được cung cấp. BERT seed43 tái lập dự đoán cũ, không tính thêm seed. BERT seed44 được reuse và kiểm lại. Các run chỉ load train/dev, không load test; chưa strict-load/inference checkpoint mới hoặc thực thi resume.
+
+Phần chạy, audit và report tuần 6 của Đạt trên bundle504/231 hoàn thành. Người dùng xác nhận bằng chứng đã upload Drive và không yêu cầu thêm Kaggle URLs; agent không truy cập/xác minh upload đó. Audit không xác nhận nhóm đã chấp thuận thay split505/236 hoặc đã khóa recipe cuối. Metadata đầy đủ ở \code{scripts/week6/dat/FULL_VERIFICATION.json}; không sửa raw data hoặc split.
+
+So NN cùng dev504, config ngoài backbone và môi trường (BERT seed42 dùng bản envmatch tuần4), ba seed42/43/44: RoBERTa modifier Spearman mean $0{,}5101\pm0{,}0179$ so với BERT $0{,}4676\pm0{,}0364$; head $0{,}5492\pm0{,}0249$ so với $0{,}5816\pm0{,}0256$. Gain modifier âm ở seed42, head âm ở43/44, nên không đạt điều kiện tăng Spearman cả ba seed. Chưa có bằng chứng thay BERT bằng RoBERTa NN theo rule; không tính CI hoặc khẳng định ý nghĩa thống kê, không quyết định recipe thay nhóm. Bảng từng seed và summary nằm trong metadata tuần6.
+
+Theo yêu cầu mới ngày14/12, bốn notebook tuần7 được viết lại thành full dev grid: NN/PV $\times$ B1/B2, mỗi file chạy tuần tự BERT/RoBERTa/DeBERTa-v3 $\times$ seed42/43/44, chín run/file và tổng36 run. Run All chạy full, không smoke, không yêu cầu approval JSON. JSON ready tự được tìm trong Dataset hoặc dùng bản embedded giống hệt. Test giữ đóng vì người dùng tiếp tục so backbone; đây không phải12 final run mở test trong plan cũ hoặc xác nhận nhóm đã merge recipe cuối. Dữ liệu504/231 và checkpoint revisions được pin. DeBERTa dùng master weights FP32, head dtype và finite guards của pilot.
+
+Mỗi run xuất đúng một ZIP giữ best.pt, tokenizer/encoder config, metadata và dev results (gồm dev/results_bundle.zip), bỏ resume.pt. Sau khi checksum/CRC/identity đạt, chỉ scratch thuộc run đó mới được xóa; archive đã hoàn tất được xác minh rồi skip khi rerun. Partial run giữ nguyên, không tự overwrite/resume. Working free-space guard6GiB trước mỗi run. Mỗi notebook dùng session riêng, tích lũy chín ZIP và progress/metrics metadata. Không tuyên bố một Kaggle session chắc chắn đủ thời gian/quota cho36 run.
+
+Backbone reference chốt là BERT cho NN/PV theo bằng chứng cùng split hiện có, primary research candidate là DeBERTa-v3. Paper DeBERTa-v3 công bố tại ICLR2023, venue xếp A* trong CORE2023; RoBERTa original được ghi đúng là arXiv, không gán A* giả. Literature chỉ tạo cơ sở thử nghiệm; winner cuối vẫn cần dev cùng split. Không sử dụng kết quả DeBERTa505/236 để khẳng định thắng trực tiếp trên504/231. Lập luận và primary source links ở \code{BACKBONE_DECISION.md}.
+
+Ngày15/12 đã đọc bốn output Dataset version1 do người dùng cung cấp, đủ36 full dev run. Ban đầu API403, lần kiểm lại đọc được; không suy ra trạng thái hiện tại từ lần lỗi trước. Agent tải8.506.256 bytes file nhỏ, kiểm fingerprint theo CONTENTS inventory gốc, source ID/order/gold/context, config/split và metrics tính lại khớp cho36/36 run; cùng environment, test không load. Không tải weights hoặc kiểm độc lập full model archive CRC/digest; thông tin model ZIP trong queue chỉ là exporter-reported. Chưa replay pretrained checkpoint.
+
+B2 mean Spearman trên dev504/231: BERT modifier/head/PV0,4676/0,5816/0,4972; RoBERTa0,5101/0,5492/0,5272; DeBERTa-v3 0,5329/0,6676/0,6093. DeBERTa-v3 dẫn đầu trong nhóm B2 trên ba output, nhưng B1 DeBERTa modifier0,5451 cao hơn B2; không kết luận context luôn giúp. Đây là mean qua ba seed, chưa có CI hoặc official-test evidence. CSV và audit metadata nằm ở \code{scripts/week7/dat/GRID_*}; context-bearing downloads chỉ cache ngoài Git.
+
+PREDICT xử lý một checkpoint/seed, replay dev với reference cùng split/config, phải khớp bốn chữ số và fallback từng dòng. Kaggle đã giải nén cả model và nested results_bundle; file05 được sửa auto-find folder theo TASK/MODEL/FAMILY/SEED, nhận reference ZIP hoặc folder và thêm FAMILY vào output path. Raw Dataset và output Dataset được dùng trực tiếp trong Kaggle, không cần tải/upload lại hàng GB. Bốn train notebook byte-identical, không train lại. Không tự score test/nộp CodaBench/ensemble. Source delivery không chứa data/weights; PR/review tuần5 chưa được xác nhận ở task này.
+
 \section{Change log}
 
 Các mã \code{cuong/v...} và \code{phat/v...} là phiên bản cục bộ của hai nhánh trước khi gộp tài liệu; giữ số và ngày gốc, không coi là cùng một release. Entry được xếp theo ngày, rồi số phiên bản/mã nhánh để tra cứu; không suy giờ thực hiện trong cùng ngày. Các câu ``chưa commit''/``merge pending'' trong log là ảnh chụp tại lúc ghi entry, không thay thế trạng thái Git hiện hành ở phần trên.
@@ -1270,6 +1296,75 @@ connector tạo PR trước đó bị 403. PDF chưa build vì không có TeX en
 \textbf{Next action.} Không cần chạy thêm notebook cho tuần 5. Người dùng tự cập
 nhật Drive/Sheet; bổ sung immutable version IDs và review riêng. Không nộp file
 rehearsal lên official platform khi chưa được yêu cầu.
+\subsection*{2026-12-13 --- v0.13.0 --- Dat smoke verification, baseline reuse và final-run preparation}
+
+\textbf{Scope.} Audit ba smoke result/model pairs; xác minh lại bốn full BERT cũ để reuse trên split người dùng chọn; chuẩn bị full-ready Week 6 notebooks và gated Week 7 training/PREDICT.
+
+\textbf{Files.} Thêm \code{scripts/week6/dat/}, \code{scripts/week7/dat/}, tests, reports/handoff tuần 6 và 7; mở Git ignore cho Markdown reports hai tuần; cập nhật báo cáo triển khai.
+
+\textbf{Evidence.} Full suite đạt 45 passed, 1 skipped; 10 contract/gate/replay checks mới đạt. Tính lại smoke/full dev metrics và đối chiếu archive inventory, CRC, embedded results, source data và checkpoint digests. Chi tiết số liệu, artifact sizes và exact identities chỉ ở machine-readable audit/delivery metadata. Không rerun GPU training hoặc checkpoint inference trong task này.
+
+\textbf{Artifact.} Source package versions \code{week6-full-ready-20261213} (ba notebooks) và \code{week7-preparation-20261213} (bốn train, một predict); tên và exact bytes được ghi trong \code{scripts/week6/dat/DELIVERY_STATUS.json}. Chỉ source, hướng dẫn và template, không private data/weights.
+
+\textbf{Known limitations.} Week 6 chưa xong, còn full RoBERTa, URLs và bất đồng split; Week 7 recipe chưa khóa, chưa có GPU/final run/replay evidence. Một test module bị skip trong môi trường hiện tại; không suy ra mọi UI/runtime đã được kiểm. Native TeX không có, chưa build PDF của bản này. PR PREDICT tuần 5 bị connector 403; branch push không đồng nghĩa PR/review/merge.
+
+\textbf{Next action.} Chạy ba full RoBERTa trên split đã thống nhất, bổ sung saved versions; mở/review PR PREDICT bằng tài khoản có quyền; khóa/merge recipe thật trước final runs và dev replay.
+
+\subsection*{2026-12-14 --- v0.13.1 --- Full archive audit và distinct-run coverage}
+
+\textbf{Scope.} Kiểm ba cặp full ZIP vừa nhận, PV duplicate và đếm cấu hình riêng biệt; không tính rerun cùng task/backbone/seed là seed mới.
+
+\textbf{Files.} Generalize archive checker sang full mode, thêm \code{check_full_outputs.py}, full metadata và hai regression tests; cập nhật README/report/handoff tuần 6 và delivery metadata.
+
+\textbf{Evidence.} Ba cặp ZIP qua digest, size, CRC toàn bộ members, inventory, embedded results, config, source/reference và recomputed dev metrics. PV duplicate cùng hash; hai BERT seed43 có max prediction difference bằng 0 so với bản cũ. Full suite đạt 47 passed, 1 skipped; test mới chặn smoke giả tên full và duplicate run counting. Không chạy GPU hoặc checkpoint inference mới.
+
+\textbf{Artifact.} Các complete ZIP NN BERT, PV BERT và NN RoBERTa lần lượt 1.748.005.276, 1.747.731.979 và 1.991.058.909 bytes; results ZIP 157.580, 60.589 và 158.115 bytes. Giữ private ngoài Git. Source delivery \code{week6_dat_full_ready_20261214.zip}; exact bytes/version ở \code{DELIVERY_STATUS.json}.
+
+\textbf{Known limitations.} Còn RoBERTa NN seed43/44, version URLs, đồng thuận split và PR/review tuần 5; Week 7 recipe chưa khóa. Môi trường native không có TeX, chưa build PDF; Streamlit không có nên một test module skip. Kết quả chưa phải official test.
+
+\textbf{Next action.} Theo fallback rule của plan khi thiếu ba seed trước hạn GPU, chưa có bằng chứng thay BERT. Nhóm quyết định còn chạy hai seed hay giữ BERT; không tự khóa recipe từ một run hoặc gộp khác split. Bổ sung saved-version links và hoàn tất review.
+
+\subsection*{2026-12-14 --- v0.14.0 --- Complete selected-split Week 6 runs and report}
+
+\textbf{Scope.} Hoàn tất audit hai full RoBERTa NN seed43/44; đủ7/7 cấu hình trên bundle504/231 người dùng chọn. Bằng chứng Drive theo xác nhận người dùng; không yêu cầu thêm URLs.
+
+\textbf{Files.} Update full checker/evidence, thêm \code{summarize_roberta_nn.py}, CSV/summary, regression test quyết định per-seed, report/handoff/README và delivery status.
+
+\textbf{Evidence.} Hai complete ZIP mới CRC/inventory/results nhúng đạt, fingerprint đã lưu; cùng source/manifest/order/gold, config và environment, metrics tái tính khớp. Baseline cũ kiểm lại; cùng-seed comparison dùng NN seed42 envmatch. Full suite48 passed,1 skipped. Không dùng test, không execute checkpoint/resume, không xác minh Drive bằng connector.
+
+\textbf{Artifact.} NN RoBERTa seed43/44 complete ZIP lần lượt1.991.058.460 và1.991.058.479 bytes, results158.003 và158.004 bytes, giữ private ngoài Git. Source delivery version14/12, exact bytes ở \code{DELIVERY_STATUS.json}.
+
+\textbf{Known limitations.} Dữ liệu người dùng chọn khác plan nhóm; không gộp kết quả. RoBERTa không đạt necessary per-seed gain condition; CI chưa tính. PR/review tuần5 và recipe tuần7 chưa được audit này xác nhận hoàn tất. Native TeX không có, chưa build PDF; Streamlit không có nên web module skip.
+
+\textbf{Next action.} Nhóm dùng bảng so sánh để chốt backbone/split/recipe; notebook tuần7 chỉ chuyển full sau recipe lock. Không cần train thêm cho bảy cấu hình tuần6 đã chọn.
+
+\subsection*{2026-12-14 --- v0.15.0 --- Full nine-run standalone grid and ready experiment JSON}
+
+\textbf{Scope.} Viết lại4 notebook theo yêu cầu RunAll: full3backbones $\times$3seeds, mỗi file9 ZIP checkpoint/dev, tổng36 run; đóng internal test trong giai đoạn chọn backbone. Không tự xác nhận team final recipe.
+
+\textbf{Files.} Đổi tên4 train notebooks sang GRID, thêm embedded \code{grid_runner.py}, JSON ready, paper decision và queue tests; update builder, README/report/handoff tuần7 và delivery metadata. File05 PREDICT giữ chức năng replay/inference.
+
+\textbf{Evidence.} Full suite53 passed,1 skipped. CPU fixtures dùng tiny random BERT train/export/reload qua9 queue identities cho cả B1/B2; kiểm verified skip, corrupted ZIP, thấp dung lượng và bảo vệ partial/unowned paths. Identity/config/source/coverage gates, finite predictions và cleanup sau verify được kiểm. Không phải benchmark ba pretrained encoder, chưa có Kaggle GPU grid runtime.
+
+\textbf{Artifact.} \code{week7_dat_3backbones_3seeds_20261214.zip} gồm4 grid train notebooks,1 PREDICT, README, JSON ready và backbone/paper decision. JSON standalone \code{recipe_final.json} byte-identical source; exact bytes/digests chỉ ở \code{DELIVERY_STATUS.json}. Không chứa data/weights và không phải competition submission.
+
+\textbf{Known limitations.} Nine full runs/file có thể bị giới hạn bởi tài nguyên session; completed ZIP được bảo toàn nhưng partial không tự resume. Downloads bỏ optimizer/resume state để giảm disk. Dataset người dùng chọn khác plan nhóm; kết quả cần ghi đúng split. Streamlit không có nên web test skip, native TeX không có nên chưa build PDF.
+
+\textbf{Next action.} Người dùng upload JSON mới vào Dataset hiện tại, import từng GRID notebook vào session riêng, GPU/Internet, SaveAndRunAll; phân tích dev của36 runs để chọn hệ cuối trước khi mở test.
+
+\subsection*{2026-12-15 --- v0.16.0 --- Verify all Kaggle dev results and support expanded references}
+
+\textbf{Scope.} Audit36 runs từ bốn Dataset version1 bằng file nhỏ; sửa file05 cho cấu trúc Kaggle-expanded model/results. Không tải weights hoặc chạy train.
+
+\textbf{Files.} Thêm \code{audit_kaggle_results.py}, audit metadata và CSV run/summary; update predict runner/builder/notebook, README/report/handoff và delivery status. Bốn GRID notebooks giữ nguyên byte.
+
+\textbf{Evidence.}36/36 dev metrics tái tính khớp; source/manifest/config/order/gold/context và small-file fingerprints khớp; same environment, no test. Tải8.506.256 bytes thay vì khoảng20GB weights. Full suite56 passed,1 skipped; regression tests cho expanded folder/ZIP, auto-find đúng model và duplicate-folder rejection.
+
+\textbf{Artifact.} \code{week7_dat_3backbones_3seeds_20261215.zip} và standalone \code{05_PREDICT_REPLAY_week7.ipynb}; exact bytes/version ở delivery metadata. Không có pretrained inference result mới.
+
+\textbf{Known limitations.} Chưa independently verify model weights/archive integrity hoặc replay checkpoint; CI chưa tính, không khóa final/test từ mean dev. API quyền đọc có thể thay đổi; audit pin version1. Native TeX không có, chưa build PDF; Streamlit thiếu nên web module skip.
+
+\textbf{Next action.} File05 AddInput raw Dataset và output Dataset, chọn TASK/MODEL/FAMILY/SEED, RunAll để kiểm pretrained DEV_REPLAY_PASS; phân tích uncertainty trước quyết định final. Không cần train lại4 notebook.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
@@ -1308,6 +1403,18 @@ Khi trạng thái hiện hành thay đổi, phải sửa cả section tương �
 \textbf{Evidence.} Hai test file tuần 5 mới đạt 4 passed. Full suite chưa chạy lại sau merge; chưa build PDF.
 
 \textbf{Known limitations.} Entry v0.13.0 của nhánh Đạt có thể nói về trạng thái cũ hơn các entry v0.12.x của main; chưa rà soát lại các mục current-state.
+
+\textbf{Next action.} Chạy full suite, rà current-state, rồi push main khi người dùng xác nhận.
+
+\subsection*{2026-12-23 --- merge/v0.16.1 --- Merge mdat/week6 vào main}
+
+\textbf{Scope.} Merge nhánh \code{mdat/week6} (Đạt: audit Kaggle tuần 6, grid backbone tuần 7) vào \code{main}. Không train, không đổi recipe.
+
+\textbf{Files.} Conflict ở \code{.gitignore} (giữ allowlist tuần 5 của main và thêm tuần 6/7) và báo cáo này (giữ cả hai chuỗi change log; version nâng lên 0.16.1 vì nhánh Đạt đã ở 0.16.0). Thêm \code{scripts/week6/dat/}, \code{scripts/week7/dat/}, tests tuần 6/7, report/handoff Đạt tuần 6--7.
+
+\textbf{Evidence.} Chưa chạy test sau merge; chưa build PDF.
+
+\textbf{Known limitations.} Các entry của hai nhánh xen kẽ không theo thứ tự ngày; chưa rà current-state sau khi gộp.
 
 \textbf{Next action.} Chạy full suite, rà current-state, rồi push main khi người dùng xác nhận.
 

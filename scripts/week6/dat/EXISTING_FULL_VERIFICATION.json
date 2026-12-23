@@ -1,0 +1,279 @@
+{
+  "verified_on": "2026-12-14",
+  "status": "FOUR_BERT_FULL_RUNS_REUSABLE_FOR_504_231",
+  "team_plan_505_236_satisfied": false,
+  "remaining_full_runs": [
+    "RoBERTa NN B2 seed42",
+    "RoBERTa NN B2 seed43",
+    "RoBERTa NN B2 seed44"
+  ],
+  "saved_version_urls_still_missing": true,
+  "runs": [
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "status": "REUSABLE_ON_USER_SELECTED_SPLIT_ONLY",
+      "dev_rows": 504,
+      "config_matches": true,
+      "manifest_matches": true,
+      "metrics_recomputed": true,
+      "checkpoint_archive": "results/nn/models_seeds43_44.zip",
+      "checkpoint_prefix": "NN_B2_seed43_full/",
+      "checkpoint_sha256": "8ee8ea4bd45ac8bee34cd6342b5e83610572bf412f93eb0a47aeb6841c735f59",
+      "test_loaded": false,
+      "inference_replayed_this_task": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.42987612302158135,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.9338398529749528,
+            "mae": 0.7179892194969542,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.13285178386144147,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.6228732818238023,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5960223038083258,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7292240820447723,
+            "mae": 0.5653906203226059,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.30062255567084367,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5642008042028274,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5129492134149536,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      }
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "status": "REUSABLE_ON_USER_SELECTED_SPLIT_ONLY",
+      "dev_rows": 504,
+      "config_matches": true,
+      "manifest_matches": true,
+      "metrics_recomputed": true,
+      "checkpoint_archive": "results/nn/models_seeds43_44.zip",
+      "checkpoint_prefix": "NN_B2_seed44_full/",
+      "checkpoint_sha256": "0ec44acce6f5f45fa69ad53729d39706b08feb47f3a7f6d8bde24c6782752acf",
+      "test_loaded": false,
+      "inference_replayed_this_task": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "metrics": {
+        "outputs": {
+          "ModAvg": {
+            "spearman": {
+              "value": 0.47036444531228516,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.8773053923212191,
+            "mae": 0.6633859665489802,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.22563652326602288,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.630160677436084,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          },
+          "HeadAvg": {
+            "spearman": {
+              "value": 0.5966991721422871,
+              "n": 504,
+              "reason": null
+            },
+            "rmse": 0.7319817171948318,
+            "mae": 0.5622442734416326,
+            "n_valid": 504,
+            "n_total": 504,
+            "context_variance": {
+              "value": 0.37157793918109994,
+              "n": 67,
+              "reason": null
+            },
+            "delta_mae_macro": 0.5851052951609395,
+            "delta_targets": 67,
+            "delta_pairs": 1820
+          }
+        },
+        "mean_valid_output_spearman": 0.5335318087272861,
+        "valid_spearman_outputs": 2,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      }
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "status": "REUSABLE_ON_USER_SELECTED_SPLIT_ONLY",
+      "dev_rows": 231,
+      "config_matches": true,
+      "manifest_matches": true,
+      "metrics_recomputed": true,
+      "checkpoint_archive": "results/pv/models_seeds43_44.zip",
+      "checkpoint_prefix": "PV_B2_seed43_full/",
+      "checkpoint_sha256": "756d2f2f4580d1d19d485b57e70428710b8ee4c18a7fbe28d417678e85f2ccfe",
+      "test_loaded": false,
+      "inference_replayed_this_task": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.5236682073757785,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.911808273422022,
+            "mae": 0.7428305722922784,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.3521739130434782,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.7695293482959534,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.5236682073757785,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      }
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 44,
+      "status": "REUSABLE_ON_USER_SELECTED_SPLIT_ONLY",
+      "dev_rows": 231,
+      "config_matches": true,
+      "manifest_matches": true,
+      "metrics_recomputed": true,
+      "checkpoint_archive": "results/pv/models_seeds43_44.zip",
+      "checkpoint_prefix": "PV_B2_seed44_full/",
+      "checkpoint_sha256": "777033783cefba01b3d7cb55dc61de200435993b6e0566624ea7dbfeec657d83",
+      "test_loaded": false,
+      "inference_replayed_this_task": false,
+      "saved_version_url": null,
+      "device": "Tesla T4",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "metrics": {
+        "outputs": {
+          "Avg": {
+            "spearman": {
+              "value": 0.48383307167211925,
+              "n": 231,
+              "reason": null
+            },
+            "rmse": 0.916846195797341,
+            "mae": 0.7393493260224249,
+            "n_valid": 231,
+            "n_total": 231,
+            "context_variance": {
+              "value": 0.49217391304347824,
+              "n": 24,
+              "reason": null
+            },
+            "delta_mae_macro": 0.758432844332907,
+            "delta_targets": 24,
+            "delta_pairs": 1015
+          }
+        },
+        "mean_valid_output_spearman": 0.48383307167211925,
+        "valid_spearman_outputs": 1,
+        "policy": {
+          "ddof": 0,
+          "ties": "average ranks",
+          "missing": "pairwise finite",
+          "singletons": "excluded from SD and deltas",
+          "undefined": "null with reason and coverage"
+        }
+      }
+    }
+  ]
+}
