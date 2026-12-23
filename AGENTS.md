@@ -4,7 +4,7 @@
 
 Sau mỗi task có thay đổi repo hoặc có run mới, tạo hoặc cập nhật `handoff/week<N>/<ten>.md` ngay trong task đó. Task chỉ hỏi đáp thì không cần.
 
-- `<N>` là số tuần theo kế hoạch (`plan/week<N>.md` trên branch `plans`). `<ten>` là `khang`, `dat`, `cuong` hoặc `phat`. Không rõ tuần hay người làm thì hỏi, đừng đoán.
+- `<N>` là số tuần theo kế hoạch (`plan/week<N>.md`). `<ten>` là `khang`, `dat`, `cuong` hoặc `phat`. Không rõ tuần hay người làm thì hỏi, đừng đoán.
 - Mỗi người một file mỗi tuần. Đã có file thì sửa hoặc thêm vào đó, bỏ thông tin đã cũ. Không tạo thư mục theo tên.
 - Tối thiểu phải có:
   - Đã làm hoặc chạy gì.
