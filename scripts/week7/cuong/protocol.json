@@ -1,0 +1,98 @@
+{
+  "version": "week7-cuong-dev-v1",
+  "recorded_on": "2026-12-17",
+  "plan_source": "origin/plans:plan/week7.md",
+  "plan_commit": "41b1a2e",
+  "scope": "Development analysis on user-selected Dat NN504/PV231; provisional week6 backbone choices",
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "partitions": {
+    "nn": {
+      "train": 2479,
+      "dev": 504,
+      "test": 507
+    },
+    "pv": {
+      "train": 1100,
+      "dev": 231,
+      "test": 236
+    }
+  },
+  "backbones": {
+    "BERT": {
+      "name": "bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "RoBERTa": {
+      "name": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    },
+    "DeBERTaV3": {
+      "name": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+    }
+  },
+  "fixed_config": {
+    "lr": 2e-05,
+    "batch_size": 8,
+    "accumulation": 2,
+    "epochs": 8,
+    "patience": 2,
+    "max_length": 128,
+    "layer": -1,
+    "fallback": "expression",
+    "smoke": false
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "protocol": "cosense-expression-percentile-v1"
+  },
+  "knowledge_limit": "Development results and Dat reports already observed; exploratory analysis, not prospective preregistration",
+  "internal_test": "closed",
+  "scope_authorization": "User: dùng dataset của đạt đi (2026-12-17)",
+  "dataset": "minhdat27/cosense-data",
+  "reference_manifests": {
+    "nn": "6793e0931eefe65591c8d8006067f2fa6fe09e1cfa454bfd6d0d63992084bc44",
+    "pv": "cc643964a9ea3af72d685e2e77a7f6c7815a48aeab064ca38a5947d617345ddc"
+  },
+  "plan_difference": "Using Dat split as authorized; group plan/recipe is unchanged. This report cannot certify final runs or test performance.",
+  "evaluation_split": "dev",
+  "chosen_backbones": {
+    "nn": "DeBERTaV3",
+    "pv": "BERT"
+  },
+  "models": [
+    "B1",
+    "B2"
+  ],
+  "final_recipe_merged": false,
+  "final_runs_verified": false,
+  "selection_fixed_from": "week6 NN DeBERTa-v3 / PV BERT recommendation; not a merged group recipe",
+  "parent_policy_sha256": "496bf643e74e9ba6ba5c7ce84aa876e4b764c802b3c6bae93a603042b21b549c",
+  "datasets": {
+    "nn": {
+      "B1": {
+        "ref": "minhdat27/nn-b1-output",
+        "version": 1
+      },
+      "B2": {
+        "ref": "minhdat27/nn-b2-output",
+        "version": 1
+      }
+    },
+    "pv": {
+      "B1": {
+        "ref": "jamel27/pv-b1-output",
+        "version": 1
+      },
+      "B2": {
+        "ref": "jamel27/pv-b2-output",
+        "version": 1
+      }
+    }
+  }
+}

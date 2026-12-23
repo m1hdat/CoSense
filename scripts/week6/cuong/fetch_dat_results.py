@@ -17,13 +17,15 @@ sys.path.insert(0, str(ROOT/'scripts/week5/cuong'))
 from fetch_grid_results import MEMBERS, check_member, check_split_membership, digest, small_file
 
 
-def fetch_run(job, root, reuse, policy):
+def fetch_run(job, root, reuse, policy, model='B2'):
     task, family, seed = job
     source = policy['source_datasets'][task]
     ref = source['ref']
     if source['version'] != 1:
         raise ValueError('Retriever supports only explicitly pinned Dataset version1')
-    tag = f'{task.upper()}_{family}_B2_seed{seed}_full'
+    if model not in {'B1', 'B2'}:
+        raise ValueError('Expected B1 or B2 dev source')
+    tag = f'{task.upper()}_{family}_{model}_seed{seed}_full'
     def read(name):
         relative = Path(ref.replace('/', '__'))/'v1'/name
         existing = reuse/relative if reuse else None
@@ -31,7 +33,7 @@ def fetch_run(job, root, reuse, policy):
     contents_bytes = read(tag+'/CONTENTS.json')
     contents = json.loads(contents_bytes)
     if any(contents['identity'].get(k) != value for k, value in
-           [('task', task), ('model', 'B2'), ('family', family), ('seed', seed)]):
+           [('task', task), ('model', model), ('family', family), ('seed', seed)]):
         raise ValueError('Dataset CONTENTS identity differs from requested slot')
     inventory = {item['name']: item for item in contents['files']}
     files, records = {}, []
@@ -44,7 +46,7 @@ def fetch_run(job, root, reuse, policy):
         files[member] = data
         records.append(dict(name=remote, bytes=len(data), sha256=digest(data)))
     meta, manifest = [json.loads(files[name]) for name in ['run_metadata.json', 'split_manifest.json']]
-    if (meta['task'], meta['model'], meta['seed']) != (task, 'B2', seed):
+    if (meta['task'], meta['model'], meta['seed']) != (task, model, seed):
         raise ValueError('Dev metadata identity mismatch')
     if meta['config'].get('smoke') is not False or meta['config']['backbone'] != policy['backbones'][family]['name']:
         raise ValueError('Unexpected smoke/backbone config')
