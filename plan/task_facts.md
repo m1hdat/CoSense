@@ -24,7 +24,8 @@ Kiểm lần này: **22/12/2026**, đọc trực tiếp hai trang công khai (kh
 | Số lượt nộp (mỗi ngày / tổng) | — | — | **Chưa xác nhận** (nằm ở Codabench). |
 | Format file nộp (cột, tên file, nén) | — | Trang Task 5 chỉ nói chi tiết ở Codabench | **Chưa xác nhận**. Nhóm đang theo `write_submission` / `validate_submission` trong repo; chưa đối chiếu với Codabench. |
 | Official metric | — | không có trên hai trang | **Chưa xác nhận**. Repo dùng Spearman, RMSE, MAE; chưa có scorer chính thức. |
-| English-only có đủ không | Trang nói hệ thống được phép chỉ làm một số tổ hợp subtask/ngôn ngữ, và BTC dự kiến có ranking riêng cho từng tổ hợp | trang Task 5, 22/12 | **Chưa xác nhận** có xếp hạng riêng cho English; phải hỏi BTC. |
+| Phạm vi task | 1.539 expression; 2 subtask (noun compound, particle verb); 2 ngôn ngữ (English, German); corpus hiện đại và lịch sử; mỗi expression khoảng 10 câu, điểm thứ tự 0–5 | trang Task 5, 22/12 | Xác nhận. |
+| English-only có đủ không | Trang nói hệ thống được phép chỉ làm một số tổ hợp subtask/ngôn ngữ, "especially encourage" nộp đủ mọi tổ hợp, và báo cáo task có "a dedicated ranking across subtask/language combinations" | trang Task 5, 22/12 | Được phép nộp một phần. **Chưa xác nhận** English-only có bảng xếp hạng chính thức riêng không; phải hỏi BTC. |
 | Bắt buộc system paper | — | trang không nói | **Chưa xác nhận** (quy tắc SemEval chung chưa kiểm). |
 | Liên hệ BTC | semeval-compartment@ims.uni-stuttgart.de | trang Task 5, 22/12 | Xác nhận. Chưa gửi email. |
 
