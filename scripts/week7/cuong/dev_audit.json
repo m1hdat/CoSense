@@ -1,0 +1,767 @@
+{
+  "version": "week7-cuong-dev-analysis-v2",
+  "scope": "Development analysis on user-selected Dat NN504/PV231; provisional week6 backbone choices",
+  "policy_sha256": "b0b3a7dbd45f8647452040521da6da92fb001b73626cc4f9ad0f1f3b795f8bb8",
+  "source_count": 12,
+  "sources": [
+    {
+      "filename": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+      "sha256": "e81b1724ed7bf2e52d9a2c74cab23389d870c61d99482eca09e5ea6d6034fd4c",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 42,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 835.5971169950003,
+      "best_epoch": 5,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+      "sha256": "774b70a2b320f35955882dddba96bcaf7fb83bc8479179dc5af3a5bbfe5b1c5c",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 43,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 833.6857930409997,
+      "best_epoch": 6,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "NN_DeBERTaV3_B1_seed44_full_results.zip",
+      "sha256": "10316289ba08db82355687a2240a2397d3a3ebaa55822943862d83ec5ab59194",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 44,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 521.7207764190007,
+      "best_epoch": 2,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "NN_DeBERTaV3_B2_seed42_full_results.zip",
+      "sha256": "2defa271d98849b57d543d65cbebc2fb05ec7b03632d4f02c413db949852ca5b",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 42,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 42,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 661.6582357420002,
+      "best_epoch": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    },
+    {
+      "filename": "NN_DeBERTaV3_B2_seed43_full_results.zip",
+      "sha256": "a48a46971cb341c00a30d146f96a1ccd175154b2c6d93e36dc19e4b7340c2260",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 43,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 43,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 657.1113491649994,
+      "best_epoch": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    },
+    {
+      "filename": "NN_DeBERTaV3_B2_seed44_full_results.zip",
+      "sha256": "de70b314f9c826f4e59dc98d1cc18391feadbc1f06304ecf47642aa5fa527e95",
+      "task": "nn",
+      "family": "DeBERTaV3",
+      "seed": 44,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "seed": 44,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 656.6068503309998,
+      "best_epoch": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 2479,
+          "fallback": 68,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 504,
+          "fallback": 14,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/minhdat27/nn-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    },
+    {
+      "filename": "PV_BERT_B1_seed42_full_results.zip",
+      "sha256": "9aacba4f9e7361850297ebe79b8fb4aa89a794e44038f292906268ed8bb764da",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 42,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 42,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 100.771045982,
+      "best_epoch": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "PV_BERT_B1_seed43_full_results.zip",
+      "sha256": "8cc001aa3abd418ca8f40955d8089e3d349068e4c9f65094d10f4d97f54a3623",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 43,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 43,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 137.65675421500003,
+      "best_epoch": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "PV_BERT_B1_seed44_full_results.zip",
+      "sha256": "c0edf44e05d607294bab00a5faf9ef8a2f80094d3b6e206e4e60255df99215b3",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 44,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 44,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 139.91527395999998,
+      "best_epoch": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 0,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 0,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b1-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B1"
+    },
+    {
+      "filename": "PV_BERT_B2_seed42_full_results.zip",
+      "sha256": "0934d153d8e3ea9712fb46a845bad0b88e0c23eb45be315899d0083dfcf33f25",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 42,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 42,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 158.70357247600003,
+      "best_epoch": 1,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    },
+    {
+      "filename": "PV_BERT_B2_seed43_full_results.zip",
+      "sha256": "5c6ffbb1c7e71f7ffc98f1f0747bd0312183ad7af01176e1aa98029bc9fbc5c3",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 43,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 43,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 120.93856306999999,
+      "best_epoch": 0,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    },
+    {
+      "filename": "PV_BERT_B2_seed44_full_results.zip",
+      "sha256": "fef0e17dc6e68dca9b1398ef66d03213a98a5b0c4d918902b8e817856c753624",
+      "task": "pv",
+      "family": "BERT",
+      "seed": 44,
+      "config": {
+        "lr": 2e-05,
+        "batch_size": 8,
+        "accumulation": 2,
+        "epochs": 8,
+        "patience": 2,
+        "max_length": 128,
+        "layer": -1,
+        "fallback": "expression",
+        "backbone": "bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "seed": 44,
+        "smoke": false,
+        "allow_cpu": false,
+        "log_every_batches": 20
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "device": "Tesla T4",
+      "seconds": 282.605953969,
+      "best_epoch": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        }
+      },
+      "saved_version_url": null,
+      "source_url": "https://www.kaggle.com/datasets/jamel27/pv-b2-output/versions/1",
+      "recomputed_missing_published_metrics": [],
+      "model": "B2"
+    }
+  ],
+  "b0": {
+    "nn": {
+      "model": "B0",
+      "method": "manifest train-label mean",
+      "train_rows": 2479,
+      "train_means": {
+        "ModAvg": 3.6867307664380795,
+        "HeadAvg": 3.8949329874949576
+      },
+      "source_sha256": "98ca6db405a5cdea6cebaaed323ef6e50e3ddd2926b908bbfded8badeee8d895",
+      "dataset_filename": "cosense-data.zip",
+      "fitted_on_dev_or_test": false
+    },
+    "pv": {
+      "model": "B0",
+      "method": "manifest train-label mean",
+      "train_rows": 1100,
+      "train_means": {
+        "Avg": 2.4709274772727277
+      },
+      "source_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+      "dataset_filename": "cosense-data.zip",
+      "fitted_on_dev_or_test": false
+    }
+  },
+  "analysis_environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "fitted_training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "protocol": "cosense-expression-percentile-v1"
+  },
+  "final_recipe_merged": false,
+  "final_runs_verified": 0,
+  "internal_test_used": false,
+  "gpu_training_executed": false,
+  "local_output": "results/week7_cuong_dev",
+  "final_recipe_check": "2026-12-23: recipe_final.md absent on origin/main and origin/plans; final runs not attested",
+  "overleaf_plugin_search": "No matching plugin returned",
+  "overleaf_project_created": false,
+  "source_inventory_verified": true,
+  "source_member_bytes": 3740185,
+  "source_results_zip_bytes": 1239338,
+  "per_seed_metric_rows": 21,
+  "summary_metric_rows": 9,
+  "comparison_metric_rows": 60,
+  "validation": {
+    "full_suite_passed": 132,
+    "full_suite_skipped": 2,
+    "week7_tests": 18,
+    "independent_point_fields": 180,
+    "pv_prior_pooled_scalar_checks": 30,
+    "pv_prior_pooled_ci_checks": 5,
+    "b0_train_means_match_prior": true,
+    "revalidated_sources_on_finalization": 12,
+    "recomputed_summary_fields": 90,
+    "ci_recomputed_in_finalization": false,
+    "numerical_artifacts_unchanged": true
+  },
+  "paper_build": {
+    "version": "2026-12-23",
+    "engine": "Tectonic0.17.0",
+    "pdf": "results/week7_paper_20261223/main.pdf",
+    "pdf_pages": 3,
+    "pdf_bytes": 37495,
+    "pdf_sha256": "4056146a9155aeef80df96dd6b2f2000a933dacd0039b0b3b301ea933b596ef7",
+    "text_sections_verified": true,
+    "unresolved_citations": false,
+    "overleaf_status": "deferred_by_user"
+  },
+  "implementation_pdf_built": true,
+  "source_code_sha256": {
+    "scripts/week7/cuong/build_dev_tables.py": "7cf502ef01f6fa5cc5dadddfb3b5ea3a26e4823a43e09ba6795fb6c614628049",
+    "scripts/week7/cuong/fetch_dev_sources.py": "67ee91052c022a7a69ba3d3c5e69767098d8b398b969a8347212a823828a19ff",
+    "src/compartment/metrics.py": "72840f2b6af28ed8c712d3f406724a885d8c146f5e7e82343680e7017eb40599",
+    "scripts/week6/cuong/compare_backbones.py": "23ad369040a14d5bc47451f4809ed94eeb825e0ef79e41f477015dc83347889b",
+    "scripts/week6/cuong/fetch_dat_results.py": "716ed67e0640bdb16872203e047dd611cef6abe048deb546496f1d65032943eb"
+  },
+  "implementation_build": {
+    "engine": "Tectonic0.17.0",
+    "pdf": "results/implementation_v0_14_3/IMPLEMENTATION_REPORT.pdf",
+    "version": "0.14.3",
+    "pages": 36,
+    "bytes": 229687,
+    "sha256": "5de101986bb552074ce23d93fd629205ecd006bbcb6c97719aa0366e1bf9504e",
+    "missing_glyphs": false,
+    "layout_warnings_present": true
+  },
+  "ci_analysis_code_sha256": {
+    "scripts/week7/cuong/build_dev_tables.py": "7f2969c2a2d022dc6360f64043a6476419afa5bfd7da6306351000f6fe8927d3",
+    "scripts/week7/cuong/fetch_dev_sources.py": "67ee91052c022a7a69ba3d3c5e69767098d8b398b969a8347212a823828a19ff",
+    "src/compartment/metrics.py": "72840f2b6af28ed8c712d3f406724a885d8c146f5e7e82343680e7017eb40599",
+    "scripts/week6/cuong/compare_backbones.py": "23ad369040a14d5bc47451f4809ed94eeb825e0ef79e41f477015dc83347889b",
+    "scripts/week6/cuong/fetch_dat_results.py": "716ed67e0640bdb16872203e047dd611cef6abe048deb546496f1d65032943eb"
+  },
+  "ci_analyzed_on": "2026-12-17",
+  "finalized_on": "2026-12-23",
+  "overleaf_status": "deferred_by_user",
+  "overleaf_deferred_on": "2026-12-23",
+  "github_pull": {
+    "observed_on": "2026-12-23",
+    "command": "git pull --ff-only origin main",
+    "result": "Already up to date",
+    "main": "0e6718c4219a0a09a11c7ed0415f2b036dbed41c",
+    "plans": "41b1a2e511c72ccb78de13f72887e53e7ce32b11",
+    "local_changes_preserved": true
+  },
+  "numeric_artifact_sha256": {
+    "summary_metrics.csv": "1350507b30c99ea7b9d5fd4d441719e646e1eef0c0383a797533e8cf5c37ed13",
+    "per_seed_metrics.csv": "5618a22893fbc4a32ba7959e7cb11c64648ee903e968d8edd7604fb3d89daf53",
+    "comparison_metrics.csv": "4d7aeb4a48627981b257b880ecf208ee1dcf6cf28936fd70217d41995916cb9c",
+    "nn_B2_vs_B1.json": "7b0036ae57a08ec0c11a287bccefe42a4c2c52b9c68785885de8327e25e70733",
+    "pv_B2_vs_B1.json": "daadf639963aa86fd5f4ef93a4f210793bbbd1061823a6c11053c324315c852b"
+  },
+  "previous_paper_build": {
+    "engine": "Tectonic0.17.0",
+    "engine_directory": ".runtime/tex",
+    "pdf": "results/week7_paper_build/main.pdf",
+    "pdf_pages": 3,
+    "pdf_bytes": 37343,
+    "pdf_sha256": "c85425cc782e777497d0de7bcbb3438b8db95b9cf317973756580ed4487764be",
+    "text_sections_verified": true,
+    "unresolved_citations": false,
+    "overleaf_source_zip": "results/week7_paper_build/overleaf_week7_dev.zip",
+    "source_zip_bytes": 4054,
+    "source_zip_sha256": "9d71cd62553cb619af7aefbfb2cd1df82caf8f3f3af5dfac4953da44c25ee8b0"
+  },
+  "previous_implementation_build": {
+    "engine": "Tectonic0.17.0",
+    "pdf": "results/implementation_v0_14_1/IMPLEMENTATION_REPORT.pdf",
+    "version": "0.14.1",
+    "pages": 35,
+    "bytes": 225743,
+    "sha256": "cd8a202e1db7a2b7796239217173a5cc5d5cf24425e5105f938999287b4c8a43",
+    "missing_glyphs": false,
+    "layout_warnings_present": true
+  },
+  "overleaf_plugin_search_observed_on": "2026-12-17"
+}

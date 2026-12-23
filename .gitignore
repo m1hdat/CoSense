@@ -6,6 +6,7 @@
 !/reports/week4/
 !/reports/week5/
 !/reports/week6/
+!/reports/week7/
 /reports/week3/*
 !/reports/week3/*.md
 /reports/week4/*
@@ -17,6 +18,9 @@
 /reports/week6/*
 !/reports/week6/*.md
 !/reports/week6/.gitkeep
+/reports/week7/*
+!/reports/week7/*.md
+!/reports/week7/.gitkeep
 /results/
 /checkpoints/
 /.runtime/
@@ -39,3 +43,12 @@ __pycache__/
 
 # Keep reference PDFs local; research notes link to the official papers.
 /literature-review/*.pdf
+
+# Local paper builds; keep source and bibliography in Git.
+/scripts/week7/cuong/paper/*.aux
+/scripts/week7/cuong/paper/*.bbl
+/scripts/week7/cuong/paper/*.blg
+/scripts/week7/cuong/paper/*.log
+/scripts/week7/cuong/paper/*.out
+/scripts/week7/cuong/paper/*.pdf
+/scripts/week7/cuong/paper/*.synctex.gz

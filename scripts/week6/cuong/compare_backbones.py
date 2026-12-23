@@ -28,7 +28,8 @@ def file_digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def inspect_bundle(path, policy, reference=None, expected=None, source_url=None, saved_version_url=None):
+def inspect_bundle(path, policy, reference=None, expected=None, source_url=None, saved_version_url=None,
+                   expected_model='B2'):
     path = Path(path)
     with zipfile.ZipFile(path) as archive:
         if sum(item.file_size for item in archive.infolist()) > 20_000_000:
@@ -41,8 +42,8 @@ def inspect_bundle(path, policy, reference=None, expected=None, source_url=None,
     task, seed = meta['task'], meta['seed']
     if task not in policy['partitions'] or type(seed) is not int or seed not in policy['training_seeds']:
         raise ValueError('Unexpected task/training seed')
-    if meta['model'] != 'B2':
-        raise ValueError('Week6 accepts only B2')
+    if expected_model not in {'B1', 'B2'} or meta['model'] != expected_model:
+        raise ValueError('Expected only '+expected_model)
     cfg = meta['config']
     family = next((name for name, item in policy['backbones'].items() if item['name'] == cfg.get('backbone')), None)
     if family is None:
@@ -67,7 +68,7 @@ def inspect_bundle(path, policy, reference=None, expected=None, source_url=None,
             raise ValueError('Metadata '+split+' order/coverage differs from manifest')
     if set(frame.context_id.astype(str)) != set(map(str, partitions['dev'])):
         raise ValueError('Prediction IDs do not cover full dev')
-    for column, value in [('task', task), ('split', 'dev'), ('model', 'B2'), ('seed', seed)]:
+    for column, value in [('task', task), ('split', 'dev'), ('model', expected_model), ('seed', seed)]:
         if column not in frame or frame[column].isna().any() or set(frame[column]) != {value}:
             raise ValueError('Prediction identity mismatch: '+column)
     for name, value in policy['fixed_config'].items():
