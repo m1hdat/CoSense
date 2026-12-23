@@ -1,0 +1,21 @@
+{
+  "note": "User-provided notebook URLs; immutable scriptVersionId not supplied. Execution verified from received output archive, not the live website.",
+  "envmatch_nn_seed42": {
+    "url": "https://www.kaggle.com/code/jamel27/01-nn-b1-b2-seed42-envmatch",
+    "scriptVersionId": null,
+    "models": ["B1", "B2"],
+    "seed": 42
+  },
+  "predict_nn_b2_seed43": {
+    "url": "https://www.kaggle.com/code/minhdat27/02-predict-nn-b2-seed43",
+    "scriptVersionId": null,
+    "task": "nn",
+    "seed": 43
+  },
+  "predict_pv_b2_seed43": {
+    "url": "https://www.kaggle.com/code/minhdat27/03-predict-pv-b2-seed43",
+    "scriptVersionId": null,
+    "task": "pv",
+    "seed": 43
+  }
+}
