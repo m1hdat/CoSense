@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llrrrr}
+\hline
+Output & Model & Spearman & RMSE & MAE & $\Delta$ MAE \\
+\hline
+NN/HeadAvg & B0 & NA & 0.9336 & 0.7355 & 0.5461 \\
+NN/ModAvg & B0 & NA & 0.9376 & 0.7178 & 0.5852 \\
+NN/HeadAvg & B1 & $0.6042 \pm 0.0119$ & $0.7355 \pm 0.0456$ & $0.5492 \pm 0.0234$ & $0.5461 \pm 0.0000$ \\
+NN/ModAvg & B1 & $0.5451 \pm 0.0212$ & $0.8016 \pm 0.0680$ & $0.6114 \pm 0.0506$ & $0.5852 \pm 0.0000$ \\
+NN/HeadAvg & B2 & $0.6676 \pm 0.0103$ & $0.6555 \pm 0.0156$ & $0.4970 \pm 0.0116$ & $0.6107 \pm 0.0045$ \\
+NN/ModAvg & B2 & $0.5329 \pm 0.0050$ & $0.7624 \pm 0.0232$ & $0.5827 \pm 0.0211$ & $0.6254 \pm 0.0145$ \\
+PV/Avg & B0 & NA & 1.0849 & 0.9039 & 0.7878 \\
+PV/Avg & B1 & $0.3632 \pm 0.0212$ & $1.0299 \pm 0.0067$ & $0.8348 \pm 0.0090$ & $0.7878 \pm 0.0000$ \\
+PV/Avg & B2 & $0.4972 \pm 0.0229$ & $0.9156 \pm 0.0034$ & $0.7426 \pm 0.0032$ & $0.7541 \pm 0.0180$ \\
+\hline
+\end{tabular}
+\caption{Provisional development results on the selected split (NN504/PV231). NN uses DeBERTa-v3; PV uses BERT. B1/B2 are mean $\pm$ sample SD over 3 fitted seeds. B0 is deterministic: error values are point estimates and Spearman is undefined. These are not final-run or internal-test results.}
+\label{tab:dev}
+\end{table}

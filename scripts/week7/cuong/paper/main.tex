@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+
+\title{CoSense: Studying Context in Compositionality Prediction}
+\author{CoSense team}
+\date{Development draft --- 23 December 2026}
+
+\begin{document}
+\maketitle
+\noindent\textbf{Draft status.} These sections frame the study. The final recipe,
+internal-test results and submission choice remain to be confirmed. Results below use development data only.
+
+\section{Introduction}
+
+CoSense investigates whether sentence context helps predict judgments of lexical
+compositionality for English noun compounds and particle verbs. This study addresses
+the setting of SemEval-2027 Task~5, ComPartMent \citep{compartment2027};
+our experiments here cover its English tasks. We evaluate the
+modifier and head scores of noun compounds separately, and report particle-verb
+scores as a distinct task. Our central comparison asks how predictions change
+when a system receives the sentence containing an expression, compared with a
+system that receives only its canonical expression.
+
+Pretrained encoders provide a common basis for this comparison. BERT uses
+representations conditioned on both preceding and following text and supports
+task-specific fine-tuning \citep{devlin2019bert}. This capacity motivates a
+controlled comparison of inputs; it does not establish that sentence context
+improves the particular judgments studied here. A stronger encoder can also
+improve predictions independently of access to sentence context, so encoder
+selection and the comparison of expression-only and sentence inputs are separate
+questions.
+
+Our evaluation design uses a train-label mean baseline, an expression-only
+regressor, and a sentence-conditioned regressor. Within each task, fitted systems
+are compared on the same frozen partitions and paired examples. We distinguish
+variation across fitted seeds from uncertainty due to the sampled expressions,
+and report output-specific effects rather than a single score combining both
+tasks. Final empirical claims will be added after the recipe is locked and the
+required runs have been verified; this draft makes no internal-test or official-test performance claim.
+
+\section{Background}
+
+\subsection{Operational comparison of context}
+
+In this study, compositionality prediction is a regression problem with supplied
+human scores. The constant baseline, B0, uses training labels only. B1 reads the
+canonical expression; B2 reads its sentence, with the recorded expression fallback
+when alignment fails. The B2--B1 difference is our operational measure of the
+effect of providing sentence context under the fixed modeling recipe. Fallback
+coverage must accompany its interpretation, since affected examples do not retain
+the intended sentence input. Unseen task expressions also do not establish that
+an encoder never encountered those expressions during pretraining.
+
+\subsection{Encoder alternatives}
+
+BERT is our initial encoder reference \citep{devlin2019bert}. RoBERTa examines
+how pretraining choices and data scale affect BERT-style models
+\citep{liu2019roberta}. DeBERTaV3 instead uses replaced-token detection and a
+method that separates gradients in shared embeddings \citep{he2023debertav3}.
+These studies motivate encoder alternatives without determining their ranking
+on our task. Holding the downstream recipe fixed does not match pretraining
+data, parameter counts, or the optimal learning rate of different encoders.
+
+\subsection{Evaluation and uncertainty}
+
+We use Spearman correlation to describe ranking agreement and error metrics to
+describe prediction accuracy on the score scale. A constant B0 predictor has
+undefined Spearman correlation, which is reported as missing rather than zero.
+For paired differences, our development bootstrap samples whole expressions so that
+contexts of the same expression remain together. Intervals pooled over fitted
+seeds describe expression-sampling uncertainty conditional on those models;
+they do not estimate variation from future training runs. Development-based
+model selection and unadjusted intervals limit the strength of subsequent claims.
+
+\section{Development analysis (provisional)}
+
+The following development estimates use the user-selected Dat partitions:
+504 noun-compound instances in 67 expression groups and 231 particle-verb
+instances in 24 groups. We use DeBERTa-v3 for noun compounds and BERT for
+particle verbs following the earlier development comparison. The shared final
+recipe is not yet merged, so these estimates do not certify the twelve final
+runs requested by the project plan. B0 means are fitted on the corresponding
+training partitions only.
+
+\input{dev_results}
+
+For noun compounds, the pooled B2--B1 Spearman difference is positive for the
+head score (0.0634; percentile 95\% interval [0.0034, 0.1354]), while the modifier
+interval contains zero. Context-difference MAE is worse for B2 at both noun
+outputs, with intervals entirely in the negative direction for B2 gain. For
+particle verbs, B2 reduces RMSE (gain 0.1143; interval [0.0027, 0.2272]), but the
+Spearman-difference interval includes zero. Each interval uses 10,000 paired
+expression draws with random seed 42, shared across fitted seed pairs. These
+unadjusted development intervals are conditional on the supplied fitted models;
+they do not establish uniform benefits of context or future-training uncertainty.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
