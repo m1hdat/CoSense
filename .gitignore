@@ -12,6 +12,7 @@
 !/reports/week4/.gitkeep
 /reports/week5/*
 !/reports/week5/*.md
+!/reports/week5/.gitkeep
 /results/
 /checkpoints/
 /.runtime/

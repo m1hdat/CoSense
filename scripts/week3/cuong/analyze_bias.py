@@ -1,4 +1,7 @@
-"""Verify supplied bias artifacts and compare NN dev runs with paired baselines."""
+"""Verify historical NN504 bias artifacts and compare paired baselines.
+
+This reproduces the original week-3 protocol; it does not migrate to NN505.
+"""
 import argparse
 import hashlib
 import io

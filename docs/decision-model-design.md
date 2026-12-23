@@ -218,16 +218,18 @@ Hybrid kiểu khác (một encoder, hai head MSE và phân phối, train chung) 
 ## 7. Đánh giá và quyết định
 
 - Metric: Spearman, RMSE, MAE, Delta MAE, báo riêng NN ModAvg, NN HeadAvg, PV Avg; mean ± SD qua 3 seed.
-- CI95: bootstrap ghép cặp theo expression, bằng `compare_systems` (việc tuần 5; `main` hiện chưa có).
+- CI95: bootstrap ghép cặp theo expression, bằng `compare_systems` (đã triển khai tuần 5; đã chọn protocol exploratory và fixed-fitted-seed cluster CI, không đo training tương lai; xem `reports/week5/Cuong.md`).
 - Giữ/bỏ: theo quy tắc chung của tuần 6. Giữ khi hiệu Spearman dương ở cả 3 seed, CI gộp không chứa 0 ở ít nhất một output, và không output nào có RMSE kém đi rõ.
 
-**Mốc B2 hiện có** (dev, 3 seed, seed 42 khác môi trường):
+**Mốc B2 lịch sử — NN504/PV231** (dev,3 seed, seed42 khác môi trường; chỉ để tham khảo):
 
 | Output | Spearman | RMSE | MAE | Delta MAE |
 |---|---:|---:|---:|---:|
 | NN ModAvg | 0,4676 ± 0,0364 | 0,9285 | 0,7008 | 0,6182 |
 | NN HeadAvg | 0,5816 ± 0,0256 | 0,7564 | 0,5765 | 0,5833 |
 | PV Avg | 0,4972 ± 0,0229 | 0,9156 | 0,7426 | 0,7541 |
+
+Bảng này không phải đối chứng cho bundle505/236 trong kế hoạch mới. Khi triển khai thiết kế phải lấy artifacts cùng full manifest với ứng viên; không cắt giao ID hoặc chuyển kết luận giữa hai split. Xem [phạm vi kết quả lịch sử](RESULTS.md) và [báo cáo CI tuần5](../reports/week5/Cuong.md).
 
 ## 8. Phân tích cho paper
 

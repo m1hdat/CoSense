@@ -1,0 +1,68 @@
+{
+  "retrieved_on": "2026-12-16",
+  "note": "No GPU run. B3/dataset version numbers unresolved; exact downloaded bytes pinned. Signed download URLs are not retained.",
+  "sources": [
+    {
+      "kind": "kernel",
+      "owner": "jamel27",
+      "slug": "01-nn-b1-b2-seed42-envmatch",
+      "version_number": 2,
+      "url": "https://www.kaggle.com/code/jamel27/01-nn-b1-b2-seed42-envmatch",
+      "files": [
+        {
+          "path": "envmatch/NN_B1_seed42_full_ARTIFACTS.json",
+          "bytes": 622,
+          "sha256": "4f0c9643a120746f51fe1c67a1e4c832a55ae6b761f2ba4b371007d6066cd880"
+        },
+        {
+          "path": "envmatch/NN_B1_seed42_full_results.zip",
+          "bytes": 138796,
+          "sha256": "baeb1ce21da5243edcb5349faf4a7b8ec8528f4e713cd920c63d60076aec4ebf"
+        },
+        {
+          "path": "envmatch/NN_B2_seed42_full_ARTIFACTS.json",
+          "bytes": 622,
+          "sha256": "71986482336f788414e7715da30a1087ada2288813a59039838708d3892122ca"
+        },
+        {
+          "path": "envmatch/NN_B2_seed42_full_results.zip",
+          "bytes": 157716,
+          "sha256": "3d391a738b26d7bcf256d77ce6c656e5e9882270e196e6aa8262e0a9b7e690ed"
+        }
+      ]
+    },
+    {
+      "kind": "kernel",
+      "owner": "thaonguyencute",
+      "slug": "b3-kaggle",
+      "version_number": null,
+      "url": "https://www.kaggle.com/code/thaonguyencute/b3-kaggle",
+      "files": [
+        {
+          "path": "b3_nn/NN_B3_seed42_full_ARTIFACTS.json",
+          "bytes": 620,
+          "sha256": "42b961a72d2f9c20eaac6baf117a7ea2afe7ce0edfae0e5b62dc95e5b9342246"
+        },
+        {
+          "path": "b3_nn/NN_B3_seed42_full_results.zip",
+          "bytes": 157934,
+          "sha256": "a6ff8674ad9d0e51daa7ae9931139ba33ab14e2c9f4e2a0c8748273dcee94a82"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "owner": "minhdat27",
+      "slug": "cosense-data",
+      "version_number": null,
+      "url": "https://www.kaggle.com/datasets/minhdat27/cosense-data",
+      "files": [
+        {
+          "path": "cosense-data.zip",
+          "bytes": 394355,
+          "sha256": "0f920005c657d78953bb0f5004dbd52373144e74b736dbb196d2d9c0b46f59bd"
+        }
+      ]
+    }
+  ]
+}
