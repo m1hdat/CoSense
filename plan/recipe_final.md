@@ -1,4 +1,4 @@
-# Recipe cuối (khóa) — NHÁP, Khang đã chọn split và backbone, chờ review lần cuối
+# Recipe cuối (khóa) — Khang đã duyệt
 
 Nguồn: `plan/week6.md`, `reports/week6/backbone.md`, `docs/RUN_GUIDE.md`. Khang đã chọn split (mục 1) và duyệt backbone (mục 2).
 
@@ -7,7 +7,7 @@ Nguồn: `plan/week6.md`, `reports/week6/backbone.md`, `docs/RUN_GUIDE.md`. Khan
 - **Bundle của Đạt: 504 NN / 231 PV** (Khang chọn). `week6.md` ghi 505/236 trên `main`, nhưng mọi run tuần 6 chạy trên 504/231. Số trên 505/236 không đưa vào bảng.
 - Split theo expression, seed 42, không đổi khi đổi seed train. Internal test đóng cho đến 12 run cuối.
 
-## 2. Backbone (theo `backbone.md`; Khang đã duyệt, 3 người còn lại chưa)
+## 2. Backbone (theo `backbone.md`; Khang đã duyệt)
 
 | Task | Backbone | Revision |
 |---|---|---|
@@ -36,5 +36,4 @@ Lỗi buộc phải sửa recipe: dừng, báo cả nhóm, ghi lý do vào file 
 
 ## 6. Duyệt
 
-- [ ] Khang (đã review nháp)
-- [ ] Đạt · [ ] Cương · [ ] Phát (approve hoặc comment trước 20:00 Thứ Ba 15/12)
+- [x] Khang duyệt (quyết định của Khang; không cần người khác approve).

@@ -14,3 +14,7 @@ Theo [hướng dẫn](../../scripts/week6/cuong/README.md): fetch Dataset v1, d�
 Full suite114 passed,2 skipped;24 tests tuần6 gồm cache DeBERTa/inventory corruption, pinned-reference mismatch, split/config/checkpoint/metric guards và rule. Hai checkpoint tests skip do thiếu PyTorch/Transformers. CSV đủ120 dòng, mọi CI có10,000 valid draws;420 numeric fields RoBERTa khớp tuần5 trong1e-12, categorical fields exact. Không đổi API/formula metric. Không có TeX engine nên chưa build PDF.
 
 Hậu kiểm trước commit ngày17/12: bổ sung guard export/history và byte-exact protocol snapshot;18 nguồn đạt,360 point fields cùng các CI endpoints khớp CSV/JSON. Sửa cách ghi phạm vi canonical trong danh sách bước tiếp theo; không thay120 dòng số liệu, kết luận hoặc notebook. Phiên bản thư viện phân tích nằm trong audit metadata.
+
+## Review của Khang (23/12)
+
+Đồng ý áp rule và đề xuất NN DeBERTa, PV BERT; `pytest -q` lỗi 7 test trên Windows do mở file không chỉ định UTF-8, đạt 159 passed, 4 skipped khi `PYTHONUTF8=1`. Chi tiết ở [reports/week6/Khang.md](../../reports/week6/Khang.md).
