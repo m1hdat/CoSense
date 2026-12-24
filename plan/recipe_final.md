@@ -28,7 +28,7 @@ Nguồn: `plan/week6.md`, `reports/week6/backbone.md`, `docs/RUN_GUIDE.md`. Khan
 
 ## 4. 12 run cuối
 
-NN/PV × B1/B2 × seed 42, 43, 44; NN dùng DeBERTa, PV dùng BERT. Chỉ 12 run này đặt `EVALUATE_LOCAL_TEST=True`. `SMOKE=True` trước mỗi cấu hình mới (B1 DeBERTa NN chưa có smoke trong repo, chưa kiểm).
+NN/PV × B1/B2 × seed 42, 43, 44; NN dùng DeBERTa, PV dùng BERT. Chỉ 12 run này đặt `EVALUATE_LOCAL_TEST=True`. `SMOKE=True` trước mỗi cấu hình mới. B1 DeBERTa NN: smoke seed 42 chạy không lỗi ngày 24/12 trên Kaggle ([report](../reports/week6/Khang.md) mục 6); notebook trong repo chưa chạy lại.
 
 ## 5. Đổi recipe
 
@@ -36,4 +36,4 @@ Lỗi buộc phải sửa recipe: dừng, báo cả nhóm, ghi lý do vào file 
 
 ## 6. Duyệt
 
-- [x] Khang duyệt (quyết định của Khang; không cần người khác approve).
+- [x] Khang duyệt (24/12: chỉ cần Khang duyệt; Cương, Đạt, Phát không cần approve).

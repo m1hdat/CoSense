@@ -78,12 +78,13 @@ Hoàn thành khi:
 
 1. `plan/task_facts.md`: format nộp, official metric, ngày phát test, số lượt nộp; mỗi mục có nguồn và ngày, chưa có thì ghi "chưa xác nhận".
 2. `plan/recipe_final.md`: split, backbone và revision cho NN và PV, tiền xử lý, `lr`, batch, epochs, patience, `max_length`, chọn checkpoint theo dev Spearman, không refit, danh sách 12 run cuối.
-3. Mở PR, mỗi người approve hoặc comment trước 20:00 Thứ Ba 15/12.
+3. Mở PR; Khang duyệt là đủ (quyết định 24/12), không cần 3 người còn lại approve.
 
 Hoàn thành khi:
 
-- [ ] `task_facts.md` đủ mục
-- [ ] `recipe_final.md` đủ 4 người đồng ý và đã merge
+- [x] `task_facts.md` đủ mục (mục chưa có nguồn ghi "chưa xác nhận"; Codabench chưa đọc được)
+- [x] `recipe_final.md` Khang duyệt
+- [ ] `recipe_final.md` đã merge vào `main`
 
 ## 4. Report
 

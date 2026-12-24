@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.16.3}
+\rhead{Implementation Report v0.16.4}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.16.3 --- Cập nhật lần cuối: 24/12/2026}
+\date{Phiên bản 0.16.4 --- Cập nhật lần cuối: 24/12/2026}
 
 \begin{document}
 \maketitle
@@ -674,7 +674,7 @@ RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP q
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
 DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
 DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
-LaTeX build & v0.16.3 chưa build PDF vì phiên Linux hiện tại không có TeX engine; bản v0.12.3 đã build ở môi trường trước & \statuspartial \\
+LaTeX build & v0.16.4 chưa build PDF vì phiên Linux hiện tại không có TeX engine; bản v0.12.3 đã build ở môi trường trước & \statuspartial \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -1593,5 +1593,17 @@ Khi trạng thái hiện hành thay đổi, phải sửa cả section tương �
 \textbf{Known limitations.} Chưa có scriptVersionId nên chưa biết Version. Notebook trong repo khác bản đã smoke (guard dtype, tên file xuất) và chưa chạy trên Kaggle. Chưa kiểm số fallback. Bản smoke có \code{tag} ở cell 9 lệch cell 7 nên export chạy hai lần (suy ra từ log); bản repo đã khớp. Không có TeX engine trong phiên này nên chưa build PDF. Test: \code{tests/test\_week6\_khang.py}, \code{tests/test\_week5\_phat.py}, \code{tests/test\_notebooks.py}, \code{tests/test\_notebook\_outputs.py} cho 9 passed, 2 skipped; chưa chạy full suite.
 
 \textbf{Next action.} Chạy lại smoke bằng notebook trong repo, lấy link saved version, báo Đạt chạy 12 run cuối.
+
+\subsection*{2026-12-24 --- khang/v0.16.4 --- Chỉ cần Khang duyệt recipe}
+
+\textbf{Scope.} Theo quyết định của Khang, \code{plan/recipe\_final.md} chỉ cần Khang duyệt; bỏ yêu cầu bốn người đồng ý. Chỉ sửa tài liệu kế hoạch cho khớp, không đổi recipe, code hay data.
+
+\textbf{Files.} \code{plan/recipe\_final.md} (mục 4 ghi smoke B1 DeBERTa NN đã chạy, mục 6), \code{plan/week6.md} (tiêu chí mục 3.4), \code{plan/KeHoach\_SemEval2027\_Task5.md}, \code{handoff/week6/khang.md}, báo cáo này.
+
+\textbf{Evidence.} Chỉ sửa văn bản; \code{git diff --check} sạch. Chưa build PDF (không có TeX engine). \code{task\_facts.md} không sửa: file đủ mục theo kiểm ngày 22/12, các mục luật Codabench vẫn ghi "chưa xác nhận".
+
+\textbf{Known limitations.} \code{recipe\_final.md} chưa merge vào \code{main} (đang ở nhánh \code{khang/recipe-final}). Các nhóm Cương/Đạt/Phát chưa đọc recipe; phân công 12 run vẫn là đề xuất. Các tài liệu tuần 7 chưa rà lại theo quyết định này.
+
+\textbf{Next action.} Merge nhánh, báo nhóm, chạy lại smoke bằng notebook trong repo.
 
 \end{document}
