@@ -658,7 +658,7 @@ Cuối tuần này recipe được khóa (01/12). Sau đó không đổi backbon
 **Hoàn thành khi:**
 
 - [ ] Mỗi thay đổi có kết quả riêng và quyết định giữ/bỏ kèm số liệu
-- [ ] `recipe_final.md` đã được cả nhóm đồng ý trong họp 01/12
+- [x] `recipe_final.md` đã được Khang duyệt (24/12: không cần cả nhóm đồng ý; thay họp 01/12)
 
 ### Phát: LLM v3 (nếu giữ L) hoặc nhãn hiện tượng
 
