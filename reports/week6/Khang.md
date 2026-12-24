@@ -47,4 +47,29 @@ Ba backbone cho cùng số fallback và truncation ở mọi seed. PV dev fallba
 
 Chạy smoke B1 DeBERTa NN trước 12 run cuối. Vấn đề → có thể B1 DeBERTa lỗi tokenizer/offset khi bỏ cột câu → chạy `SMOKE=True` 16 dòng → chỉ số: không lỗi, fallback bằng B2 → bỏ nếu lỗi và báo nhóm trước khi đổi recipe.
 
-Giờ làm tay: chưa ghi · Giờ GPU đã dùng: 0
+## 6. Smoke B1 DeBERTa-v3 NN (24/12)
+
+Nguồn: log và notebook tải về từ [Kaggle](https://www.kaggle.com/code/thaonguyencute/smoke-b1-debrta-nn) (không có scriptVersionId, chưa biết là Version nào). NN, B1, seed 42, `SMOKE=True`, `microsoft/deberta-v3-base`, `EVALUATE_LOCAL_TEST=False`. Môi trường: Tesla T4, torch 2.11.0+cu130, transformers 5.20.2.
+
+| Mục | Kết quả |
+|---|---|
+| Dữ liệu | split 2479/504/507; alignment exact 2478, inflection 914, ambiguous 98 (toàn bộ train+dev+test) |
+| Smoke | 16 dòng train, 16 dòng dev, 1 epoch, 2 batch, 1 optimizer step |
+| Train loss | 19,763 (batch 1), 19,465 (trung bình epoch) |
+| Dev ModAvg | Spearman -0,052, RMSE 3,761, Delta MAE 0,469 |
+| Dev HeadAvg | Spearman -0,377, RMSE 3,437, Delta MAE 0,281 |
+| Thời gian | train 6,41 s; cả notebook 149 s (papermill) |
+| Output | `OUTPUTS_READY`; complete ZIP 2807,3 MiB, results ZIP 0,0 MiB (làm tròn) |
+
+**Kết luận:** smoke chạy hết từ đọc split đến xuất ZIP, không lỗi tokenizer/offset với B1 DeBERTa. Đủ để mở cổng cho 12 run cuối về mặt "chạy được". Metric của smoke (16 dòng, 1 epoch, loss ~19) không nói gì về chất lượng; không so với BERT.
+
+**Chưa kiểm:**
+- Tiêu chí "fallback bằng B2" ở mục 5: log không in số fallback (nằm trong `run_metadata.json` của ZIP, chưa mở). B1 luôn dùng expression nên không có fallback theo định nghĩa trong `encode`, đây là suy luận từ code.
+- PV với DeBERTa (recipe chốt PV dùng BERT nên không cần).
+- Notebook Kaggle đã smoke không giống hệt bản đưa vào repo (`notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb`, sinh bằng `scripts/week6/khang/build_nn_deberta_b1_notebook.py`): bản repo thêm guard dtype giống B2 DeBERTa (ép forward về dtype của head, kiểm dự đoán hữu hạn) và đổi tên file xuất. Các guard không đổi số khi encoder đã FP32, nhưng bản repo chưa chạy trên Kaggle; test chỉ kiểm hợp đồng chuỗi và biên dịch code, không train.
+
+**Lưu ý nhỏ:** cell 9 tìm `NN_DeBERTaV3_B1_seed42_smoke_ARTIFACTS.json` nhưng cell 7 xuất tên `NN_B1_seed42_smoke_ARTIFACTS.json`, nên log thấy export chạy hai lần (thêm ~35 s, ZIP 2,8 GB ghi lại). Không gây lỗi, nhưng bản trong repo đã sửa: tên `tag` ở cell kiểm tra khớp cell xuất.
+
+Giờ GPU dùng thêm: khoảng 2,5 phút (149 s) trên T4.
+
+Giờ làm tay: chưa ghi · Giờ GPU đã dùng: ~2,5 phút (smoke 24/12)
