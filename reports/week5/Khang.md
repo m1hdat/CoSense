@@ -11,8 +11,8 @@
 
 | Sản phẩm | Đường dẫn |
 |---|---|
-| `task_facts.md` | [plan/task_facts.md](../../plan/task_facts.md) (đã commit lên main; bản 23/12 chưa commit) |
-| `midterm.md` | [plan/midterm.md](../../plan/midterm.md) (đã commit lên main; bản cập nhật 23/12 chưa commit) |
+| `task_facts.md` | [plan/task_facts.md](../../plan/task_facts.md) (đã commit lên main, gồm bản 23/12) |
+| `midterm.md` | [plan/midterm.md](../../plan/midterm.md) (đã commit lên main, gồm bản cập nhật 23/12) |
 | Không chạy GPU | — |
 
 ## 3. Phần riêng
