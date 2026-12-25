@@ -24,9 +24,13 @@
 !/reports/week8/
 /reports/week8/*
 !/reports/week8/*.md
+!/reports/week9/
+/reports/week9/*
+!/reports/week9/*.md
 !/reports/week6/.gitkeep
 !/reports/week7/.gitkeep
 !/reports/week8/.gitkeep
+!/reports/week9/.gitkeep
 /results/
 /checkpoints/
 /.runtime/
