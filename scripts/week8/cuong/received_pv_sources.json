@@ -1,0 +1,173 @@
+{
+  "version": "week8-pv-received-audit-v1",
+  "observed_on": "2026-12-25",
+  "recipe": "week8-cuong-final-test-v1",
+  "received_run_pairs": 2,
+  "received_files": 6,
+  "input_files": [
+    {
+      "filename": "PV_B2_seed42_full_results.zip",
+      "bytes": 61320,
+      "sha256": "2bc7abc70019fbf028749b51a20c403f4299bf99609e2288c21e7d218000a73e"
+    },
+    {
+      "filename": "PV_B2_seed42_full_test_results.zip",
+      "bytes": 62273,
+      "sha256": "24b3e81106360b0f634391ac4abc5b536fa6ec2dacb48603fdcaa48cc98be182"
+    },
+    {
+      "filename": "PV_B2_seed42_full_FINAL_RUN.json",
+      "bytes": 807,
+      "sha256": "abb221b720d4990da245f014f0d506863e3fb51cb6885208c98066c3ccb96fc2"
+    },
+    {
+      "filename": "PV_B2_seed43_full_results.zip",
+      "bytes": 61258,
+      "sha256": "15f2b6c7c1a3473f128734252cd4ccf2fbcd8fb861775a086984eca09c914ac9"
+    },
+    {
+      "filename": "PV_B2_seed43_full_test_results.zip",
+      "bytes": 62191,
+      "sha256": "7923429c902429e8b568165498432556e42dca99342a9147575bdc8dd08cbc54"
+    },
+    {
+      "filename": "PV_B2_seed43_full_FINAL_RUN.json",
+      "bytes": 807,
+      "sha256": "1fdab135b463a65683cafec60201a6772bb43d5a2c22bc91ecc4ce2740b3d69b"
+    }
+  ],
+  "runs": [
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 42,
+      "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388007743",
+      "url_mapping_source": "user_provided",
+      "saved_version_access_verified": false,
+      "gpu": "Tesla T4",
+      "training_seconds": 153.50919797200004,
+      "training_minutes": 2.5584866328666673,
+      "duration_scope": "Training invocation only; not total notebook wall time",
+      "best_epoch_0based": 1,
+      "best_epoch_1based": 2,
+      "completed_epochs": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        },
+        "test": {
+          "rows": 236,
+          "fallback": 31,
+          "truncated": 0
+        }
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "marker_identity_recipe_test_digest_verified": true,
+      "exporter_reports_best_checkpoint_present": true,
+      "best_checkpoint_independently_verified": false
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388013354",
+      "url_mapping_source": "user_provided",
+      "saved_version_access_verified": false,
+      "gpu": "Tesla T4",
+      "training_seconds": 114.74186119800001,
+      "training_minutes": 1.9123643533,
+      "duration_scope": "Training invocation only; not total notebook wall time",
+      "best_epoch_0based": 0,
+      "best_epoch_1based": 1,
+      "completed_epochs": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        },
+        "test": {
+          "rows": 236,
+          "fallback": 31,
+          "truncated": 0
+        }
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "python": "3.13.16",
+      "marker_identity_recipe_test_digest_verified": true,
+      "exporter_reports_best_checkpoint_present": true,
+      "best_checkpoint_independently_verified": false
+    }
+  ],
+  "checks": {
+    "results_zip_layout_crc": true,
+    "pinned_recipe_and_revisions": true,
+    "full_manifest_and_actual_ids": true,
+    "dev_test_metadata_history_parity": true,
+    "dev_spearman_checkpoint_history_link": true,
+    "published_metrics_recomputed": true,
+    "raw_source_gold_text_checked": true,
+    "train_only_b0": true,
+    "aggregate_mean_and_sample_sd_recomputed": true
+  },
+  "raw_dataset_filename": "cosense-data.zip",
+  "b0": {
+    "method": "manifest_train_mean",
+    "train_rows": 1100,
+    "train_means": {
+      "Avg": 2.4709274772727277
+    },
+    "source_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+    "fitted_on_dev_or_test": false,
+    "raw_dev_test_gold_text_checked": true
+  },
+  "analysis_environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "analysis_output": "results/week8_cuong_pv_test_20261225",
+  "internal_test_evaluated": true,
+  "bootstrap_executed": false,
+  "missing_final_run_slots": 10,
+  "gpu_training_executed_by_agent": false,
+  "saved_version_access": {
+    "attempted": true,
+    "verified": false,
+    "reason": "Both Kaggle saved-version pages were inaccessible through the web tool"
+  },
+  "limitations": [
+    "Only two PV B2 seeds, not a full three-seed result",
+    "B1 test absent: no B2-minus-B1 confidence interval",
+    "best.pt/tokenizer not received or strict-loaded; presence reported by exporter only",
+    "Training seconds do not include full notebook or GPU quota consumption",
+    "No seed, backbone or recipe selection using test scores"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "version": "week8-cuong-test-audit-v2",
+  "state": "PARTIAL_FINAL_RUNS",
+  "accepted_final_run_pairs": 2,
+  "expected_final_run_pairs": 12,
+  "formal_week8_completion_certified": false,
+  "completion_scope": "Result pairs and tables only; model delivery, Drive/Sheet and group sign-off are separate",
+  "internal_test_evaluated_this_analysis": true,
+  "gpu_training_executed_by_analyzer": false,
+  "bootstrap_executed": false,
+  "final_recipe_approved": true,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "protocol": "cosense-expression-percentile-v1"
+  },
+  "partitions": {
+    "nn": {
+      "train": 2479,
+      "dev": 504,
+      "test": 507
+    },
+    "pv": {
+      "train": 1100,
+      "dev": 231,
+      "test": 236
+    }
+  },
+  "chosen_backbones": {
+    "nn": "DeBERTaV3",
+    "pv": "BERT"
+  },
+  "b0": {
+    "pv": {
+      "method": "manifest_train_mean",
+      "train_rows": 1100,
+      "train_means": {
+        "Avg": 2.4709274772727277
+      },
+      "source_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+      "fitted_on_dev_or_test": false,
+      "raw_dev_test_gold_text_checked": true
+    }
+  },
+  "sources": [
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 42,
+      "dev": {
+        "filename": "PV_B2_seed42_full_results.zip",
+        "bytes": 61320,
+        "sha256": "2bc7abc70019fbf028749b51a20c403f4299bf99609e2288c21e7d218000a73e"
+      },
+      "test": {
+        "filename": "PV_B2_seed42_full_test_results.zip",
+        "bytes": 62273,
+        "sha256": "24b3e81106360b0f634391ac4abc5b536fa6ec2dacb48603fdcaa48cc98be182"
+      },
+      "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388007743",
+      "saved_version_access_verified": false,
+      "model_weights_verified": false,
+      "device": "Tesla T4",
+      "training_seconds": 153.50919797200004,
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "best_epoch": 1,
+      "completed_epochs": 4,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        },
+        "test": {
+          "rows": 236,
+          "fallback": 31,
+          "truncated": 0
+        }
+      },
+      "final_run_marker": {
+        "filename": "PV_B2_seed42_full_FINAL_RUN.json",
+        "bytes": 807,
+        "sha256": "abb221b720d4990da245f014f0d506863e3fb51cb6885208c98066c3ccb96fc2",
+        "identity_recipe_test_digest_verified": true,
+        "best_checkpoint_present_exporter_reported": true,
+        "model_weights_independently_verified": false,
+        "repo_smoke_saved_version_url": null,
+        "repo_smoke_pass_independently_verified": false
+      }
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "dev": {
+        "filename": "PV_B2_seed43_full_results.zip",
+        "bytes": 61258,
+        "sha256": "15f2b6c7c1a3473f128734252cd4ccf2fbcd8fb861775a086984eca09c914ac9"
+      },
+      "test": {
+        "filename": "PV_B2_seed43_full_test_results.zip",
+        "bytes": 62191,
+        "sha256": "7923429c902429e8b568165498432556e42dca99342a9147575bdc8dd08cbc54"
+      },
+      "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388013354",
+      "saved_version_access_verified": false,
+      "model_weights_verified": false,
+      "device": "Tesla T4",
+      "training_seconds": 114.74186119800001,
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3"
+      },
+      "best_epoch": 0,
+      "completed_epochs": 3,
+      "preprocessing": {
+        "train": {
+          "rows": 1100,
+          "fallback": 161,
+          "truncated": 0
+        },
+        "dev": {
+          "rows": 231,
+          "fallback": 43,
+          "truncated": 0
+        },
+        "test": {
+          "rows": 236,
+          "fallback": 31,
+          "truncated": 0
+        }
+      },
+      "final_run_marker": {
+        "filename": "PV_B2_seed43_full_FINAL_RUN.json",
+        "bytes": 807,
+        "sha256": "1fdab135b463a65683cafec60201a6772bb43d5a2c22bc91ecc4ce2740b3d69b",
+        "identity_recipe_test_digest_verified": true,
+        "best_checkpoint_present_exporter_reported": true,
+        "model_weights_independently_verified": false,
+        "repo_smoke_saved_version_url": null,
+        "repo_smoke_pass_independently_verified": false
+      }
+    }
+  ],
+  "missing": [
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 43,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 44,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 42,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 43,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 44,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 44,
+      "reason": "missing dev_bundle, test_bundle, saved_version_url"
+    }
+  ],
+  "paired_seeds": {},
+  "selection": "Report only: never select model, seed or recipe using test",
+  "summary_rows": 4,
+  "point_rows": 6,
+  "source_url_access_verified": false,
+  "model_weights_verified": false,
+  "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+  "analysis_code_sha256": "c5763f02699e8cfdd82ede3fa33c3ecd6f9585eba87e68d400f82e2271986dc5",
+  "protocol": "week8-cuong-final-test-v1",
+  "analysis_environment": {
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1"
+    }
+  }
+}

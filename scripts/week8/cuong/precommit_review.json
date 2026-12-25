@@ -1,0 +1,74 @@
+{
+  "version": "week8-cuong-precommit-review-v1",
+  "observed_on": "2026-12-25",
+  "branch": "cuong/week8",
+  "ready_for_partial_progress_commit": true,
+  "formal_week8_complete": false,
+  "internal_checks": {
+    "numeric_csvs_byte_identical": true,
+    "results_pairs_verified": 2,
+    "final_markers_verified_by_analyzer": 2,
+    "shared_training_metric_cells_unchanged": true,
+    "repository_suite": {
+      "passed": 190,
+      "skipped": 4,
+      "week8_cases": 29
+    }
+  },
+  "fixes": [
+    "Separate source generation from run execution in delivery metadata",
+    "Accept valid Kaggle URLs with and without www",
+    "Render per-seed tables and source evidence automatically",
+    "Validate optional FINAL_RUN marker identity/recipe/test digest",
+    "Keep result-pair acceptance separate from formal week8 completion"
+  ],
+  "external_findings": [
+    {
+      "file": "notebooks/NN_DeBERTaV3_B2_seed42_kaggle.ipynb",
+      "owners": [
+        "khang",
+        "dat"
+      ],
+      "config_cell": 4,
+      "preprocessing_cell": 12,
+      "train_cell": 14,
+      "findings": [
+        "seed hardcoded42",
+        "test flag rejected in three cells",
+        "train evaluate_test=False hardcoded"
+      ],
+      "evidence": "Config probes: seed42/testTrue raises RuntimeError; seed43/testFalse raises ValueError. Other guards/call checked in source.",
+      "modified": false,
+      "source_sha256": "a001490f73b06c276dff4ce4cd9a68fc98e70f6f2e690bae146e1380dc1ea810"
+    },
+    {
+      "file": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
+      "owners": [
+        "dat"
+      ],
+      "config_cell": 4,
+      "findings": [
+        "seed44 rejected by seed42 identity guard"
+      ],
+      "evidence": "Config probe seed44 raises ValueError before training",
+      "modified": false,
+      "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a"
+    }
+  ],
+  "team_confirmation_pending": [
+    "Khang repo NN B1 smoke PASS and pinned saved version; fallback source if smoke fails",
+    "Khang/Dat NN final notebook wrappers with correct test flag and assigned seeds",
+    "Checkpoint/Drive/Sheet evidence and full notebook runtime",
+    "Remaining10 result pairs; any two-seed exception must follow approved recipe change"
+  ],
+  "numerical_outputs": [
+    "scripts/week8/cuong/per_seed_metrics.csv",
+    "scripts/week8/cuong/dev_summary_metrics.csv",
+    "scripts/week8/cuong/test_summary_metrics.csv"
+  ],
+  "input_receipt": "scripts/week8/cuong/received_pv_sources.json",
+  "analysis_output": "results/week8_cuong_precommit_20261225",
+  "commit_executed": false,
+  "push_executed": false,
+  "external_check_scope": "Current branch source referenced by plan only; other branches and Kaggle drafts not inspected in this task"
+}

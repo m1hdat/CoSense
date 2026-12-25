@@ -1,0 +1,52 @@
+{
+  "version": "week8-cuong-validation-v4",
+  "observed_on": "2026-12-25",
+  "suite": {
+    "passed": 190,
+    "skipped": 4,
+    "seconds": 68.97
+  },
+  "week8_targeted": {
+    "passed": 29,
+    "seconds": 8.0
+  },
+  "analysis_environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0"
+  },
+  "compiler": "Tectonic 0.17.0",
+  "notebook_deliveries_checked": 4,
+  "notebook_bytes": 366798,
+  "shared_data_model_training_metric_cells_unchanged": true,
+  "source_python_and_notebook_ast": "PASS",
+  "audit_code_link": "PASS",
+  "markdown_relative_links": "PASS",
+  "pdf": {
+    "path": "results/implementation_v0_16_8/IMPLEMENTATION_REPORT.pdf",
+    "bytes": 285379,
+    "pages": 47,
+    "build": "PASS",
+    "missing_glyphs": false,
+    "layout_warnings": true
+  },
+  "internal_test_evaluated": true,
+  "gpu_training_executed": false,
+  "models_loaded": false,
+  "gpu_training_executed_by_agent": false,
+  "real_artifact_pairs_validated": 2,
+  "final_run_markers_validated": 2,
+  "real_data_checks": "PASS",
+  "aggregate_recomputation": "PASS",
+  "analysis_code_unchanged_since_preparation": false,
+  "suite_scope": "Full repository and week8 cases rerun after precommit URL, marker and report/provenance changes",
+  "artifact_validation": "scripts/week8/cuong/received_pv_sources.json",
+  "training_model_metric_cells_unchanged": true,
+  "numeric_csvs_byte_identical_after_review": true,
+  "formal_week8_completion_certified": false,
+  "review": "scripts/week8/cuong/precommit_review.json",
+  "audit_schema": "week8-cuong-test-audit-v2",
+  "delivery_schema": "week8-cuong-notebooks-v2",
+  "publication_update": "Documentation-only handoff update; prior190/4 suite retained"
+}

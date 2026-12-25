@@ -1,0 +1,62 @@
+{
+  "version": "week8-cuong-notebooks-v2",
+  "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+  "notebooks": [
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 42,
+      "notebook": "PV_BERT_B2_seed42_week8_kaggle.ipynb",
+      "bytes": 91330,
+      "sha256": "2ab07825851f7a4d6f62f4fbf287f250bf237a28e63a661b280bd88886d454ce",
+      "source_notebook": "notebooks/PV_B2_kaggle.ipynb",
+      "source_sha256": "aaed3806c8cf2c3ddf1b9c422544d5d676a025feb72c90f87ae3bea8b43b9efa",
+      "builder_execution": "generation_only",
+      "outputs_embedded": false,
+      "run_status_source": "readiness.json",
+      "nn_repo_smoke_required": false
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "notebook": "PV_BERT_B2_seed43_week8_kaggle.ipynb",
+      "bytes": 91330,
+      "sha256": "a37f9e8ede8ee70e6e48f27b34f6947f18e81ccceb6fc9a07e7a75e7582fe90a",
+      "source_notebook": "notebooks/PV_B2_kaggle.ipynb",
+      "source_sha256": "aaed3806c8cf2c3ddf1b9c422544d5d676a025feb72c90f87ae3bea8b43b9efa",
+      "builder_execution": "generation_only",
+      "outputs_embedded": false,
+      "run_status_source": "readiness.json",
+      "nn_repo_smoke_required": false
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "notebook": "NN_DeBERTaV3_B1_seed42_week8_kaggle.ipynb",
+      "bytes": 92069,
+      "sha256": "c47eebed1ee7d8d766e82761c53be544e6a48b74f6ced23a43d5259ef582c597",
+      "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
+      "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
+      "builder_execution": "generation_only",
+      "outputs_embedded": false,
+      "run_status_source": "readiness.json",
+      "nn_repo_smoke_required": true
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 43,
+      "notebook": "NN_DeBERTaV3_B1_seed43_week8_kaggle.ipynb",
+      "bytes": 92069,
+      "sha256": "89e23b515a4e24d5a91a748a31557ebca1b39c1f3a4f28b410911324cf3d4376",
+      "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
+      "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
+      "builder_execution": "generation_only",
+      "outputs_embedded": false,
+      "run_status_source": "readiness.json",
+      "nn_repo_smoke_required": true
+    }
+  ]
+}

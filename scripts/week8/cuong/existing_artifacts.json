@@ -1,0 +1,494 @@
+{
+  "version": "week8-existing-artifacts-v1",
+  "observed_on": "2026-12-25",
+  "run_count": 22,
+  "scope": "Metadata inventory of previously supplied local result ZIPs and the 12 selected-backbone cached dev ZIPs; no model archives loaded and no new test evaluation.",
+  "gpu_training_executed": false,
+  "internal_test_evaluated": false,
+  "runs": [
+    {
+      "source": "received_dump",
+      "file": "output/Bx/NN_B1_seed42_full_results.zip",
+      "bytes": 138835,
+      "sha256": "975218797c9ff06d15de6b15302b8253d3bee8544900d8869a79bc6028e5ffab",
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/Bx/NN_B2_seed42_full_results.zip",
+      "bytes": 157738,
+      "sha256": "68a984fef4158f47bca9909b0d04e8841dd064e9ee0fa8961a99ae6c03cffe2b",
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/Bx_bias/NN_B1_seed42_full_results.zip",
+      "bytes": 139106,
+      "sha256": "2e2af795d9ca4e86812b4a930cbccde644fdf327cfdc5eb60faf8f10c147a427",
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/Bx_bias/NN_B2_seed42_full_results.zip",
+      "bytes": 158219,
+      "sha256": "cfe674c27e4ffc7aa98b8ef4046fc3174b9954f3431f1c66236e05d5a5bf4888",
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/NN_B2_seed43_full_RMSE_results.zip",
+      "bytes": 157973,
+      "sha256": "44022c32b4953838cfa2bff9f84ba6235212cfcf1845b715a39acecec184281b",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/NN_B2_seed43_full_results.zip",
+      "bytes": 157634,
+      "sha256": "991fa4e5eb0a0d0d31da71bec9e7185023387534c9c70cdca5027d2700019a98",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/NN_B2_seed44_full_RMSE_results.zip",
+      "bytes": 158487,
+      "sha256": "a4da065baa0103d2c8952eaee4bfb18dc5d0ff85bbad77ae7dbcb5e6b1bf5504",
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/NN_B2_seed44_full_results.zip",
+      "bytes": 158141,
+      "sha256": "1acad3401f1f52a9211aef18117c3445636cd4ae8f32fae8c2da3e0313c4e355",
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/PV_B2_seed43_full_RMSE_results.zip",
+      "bytes": 60696,
+      "sha256": "d20e5f07b97dc7977677ab3ab14ea378b61eba738ee9fd8561067d68855704a3",
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "received_dump",
+      "file": "output/week4/PV_B2_seed43_full_results.zip",
+      "bytes": 60633,
+      "sha256": "df31a0e0231b0ecb4eaa4449873cdb217facef79e71876f460fb76f60c708dc3",
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+      "bytes": 138810,
+      "sha256": "e81b1724ed7bf2e52d9a2c74cab23389d870c61d99482eca09e5ea6d6034fd4c",
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+      "bytes": 138775,
+      "sha256": "774b70a2b320f35955882dddba96bcaf7fb83bc8479179dc5af3a5bbfe5b1c5c",
+      "task": "nn",
+      "model": "B1",
+      "seed": 43,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B1_seed44_full_results.zip",
+      "bytes": 138589,
+      "sha256": "10316289ba08db82355687a2240a2397d3a3ebaa55822943862d83ec5ab59194",
+      "task": "nn",
+      "model": "B1",
+      "seed": 44,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B2_seed42_full_results.zip",
+      "bytes": 157919,
+      "sha256": "2defa271d98849b57d543d65cbebc2fb05ec7b03632d4f02c413db949852ca5b",
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B2_seed43_full_results.zip",
+      "bytes": 157994,
+      "sha256": "a48a46971cb341c00a30d146f96a1ccd175154b2c6d93e36dc19e4b7340c2260",
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "NN_DeBERTaV3_B2_seed44_full_results.zip",
+      "bytes": 157936,
+      "sha256": "de70b314f9c826f4e59dc98d1cc18391feadbc1f06304ecf47642aa5fa527e95",
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "backbone": "microsoft/deberta-v3-base",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 504,
+        "test": 507,
+        "train": 2479
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B1_seed42_full_results.zip",
+      "bytes": 55725,
+      "sha256": "9aacba4f9e7361850297ebe79b8fb4aa89a794e44038f292906268ed8bb764da",
+      "task": "pv",
+      "model": "B1",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B1_seed43_full_results.zip",
+      "bytes": 55790,
+      "sha256": "8cc001aa3abd418ca8f40955d8089e3d349068e4c9f65094d10f4d97f54a3623",
+      "task": "pv",
+      "model": "B1",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B1_seed44_full_results.zip",
+      "bytes": 55762,
+      "sha256": "c0edf44e05d607294bab00a5faf9ef8a2f80094d3b6e206e4e60255df99215b3",
+      "task": "pv",
+      "model": "B1",
+      "seed": 44,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B2_seed42_full_results.zip",
+      "bytes": 60656,
+      "sha256": "0934d153d8e3ea9712fb46a845bad0b88e0c23eb45be315899d0083dfcf33f25",
+      "task": "pv",
+      "model": "B2",
+      "seed": 42,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B2_seed43_full_results.zip",
+      "bytes": 60588,
+      "sha256": "5c6ffbb1c7e71f7ffc98f1f0747bd0312183ad7af01176e1aa98029bc9fbc5c3",
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    },
+    {
+      "source": "week7_selected_backbone_cache",
+      "file": "PV_BERT_B2_seed44_full_results.zip",
+      "bytes": 60794,
+      "sha256": "fef0e17dc6e68dca9b1398ef66d03213a98a5b0c4d918902b8e817856c753624",
+      "task": "pv",
+      "model": "B2",
+      "seed": 44,
+      "backbone": "bert-base-uncased",
+      "smoke": false,
+      "evaluated_partitions": [
+        "train",
+        "dev"
+      ],
+      "partitions": {
+        "dev": 231,
+        "test": 236,
+        "train": 1100
+      },
+      "final_test_evidence": false,
+      "reason": "Metadata includes train/dev only; no evaluated test partition"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "version": "week8-final-inputs-v1",
+  "runs": [
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 42,
+      "owner": "cuong",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 43,
+      "owner": "cuong",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "nn",
+      "model": "B1",
+      "seed": 44,
+      "owner": "dat",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 42,
+      "owner": "khang",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 43,
+      "owner": "khang",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "owner": "dat",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 42,
+      "owner": "khang",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 43,
+      "owner": "khang",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B1",
+      "seed": 44,
+      "owner": "dat",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 42,
+      "owner": "cuong",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 43,
+      "owner": "cuong",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    },
+    {
+      "task": "pv",
+      "model": "B2",
+      "seed": 44,
+      "owner": "dat",
+      "dev_bundle": null,
+      "test_bundle": null,
+      "saved_version_url": null,
+      "final_run_marker": null
+    }
+  ]
+}
