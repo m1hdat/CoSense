@@ -4,12 +4,12 @@
 
 ## 1. Bảng run
 
-| Task | Model | Seed | GPU | Số phút | Saved version |
-|---|---|---|---|---|---|
-| NN | B2 DeBERTa-v3 | 42 | chưa ghi | chưa ghi | [nn-deberta-v3-b2-seed-42](https://www.kaggle.com/code/thaonguyencute/nn-deberta-v3-b2-seed-42), Version chưa ghi |
-| NN | B2 DeBERTa-v3 | 43 | chưa ghi | chưa ghi | [nn-deberta-v3-b2-seed-43](https://www.kaggle.com/code/thaonguyencute/nn-deberta-v3-b2-seed-43), Version chưa ghi |
-| PV | B1 BERT | 42 | chưa ghi | chưa ghi | [cosense-pv-b1-seed-42](https://www.kaggle.com/code/thaonguyencute/cosense-pv-b1-seed-42), Version chưa ghi |
-| PV | B1 BERT | 43 | chưa ghi | chưa ghi | [cosense-pv-b1-seed-43](https://www.kaggle.com/code/thaonguyencute/cosense-pv-b1-seed-43), Version chưa ghi |
+| Task | Model | Seed | GPU | Saved version |
+|---|---|---|---|---|
+| NN | B2 DeBERTa-v3 | 42 | chưa ghi | 4 |
+| NN | B2 DeBERTa-v3 | 43 | chưa ghi | 1 |
+| PV | B1 BERT | 42 | chưa ghi | 1 |
+| PV | B1 BERT | 43 | chưa ghi | 1 |
 
 Tất cả `Smoke=False`. Notebook sinh bởi `scripts/week8/khang/build_final_notebooks.py` (`EVALUATE_LOCAL_TEST=True`).
 
