@@ -62,7 +62,7 @@ CONFIG = dict(backbone='{BACKBONE}', revision='{REVISION}',
               seed=SEED, lr=2e-5, batch_size=8, accumulation=2, epochs=8, patience=2,
               max_length=128, layer=-1, smoke=SMOKE, allow_cpu=False, fallback='expression', log_every_batches=20)
 if SMOKE: CONFIG.update(epochs=1, smoke_rows=16)
-if TASK != 'nn' or MODEL != NOTEBOOK_MODEL or SEED != 42 or SPLIT_SEED != 42:
+if TASK != 'nn' or MODEL != NOTEBOOK_MODEL or SEED not in (42, 43, 44) or SPLIT_SEED != 42:
     raise ValueError('Sai identity của notebook NN DeBERTa-v3 B1.')
 RUN_ROOT = OUTPUT_ROOT / f'{{TASK.upper()}}_DeBERTaV3_B1_seed{{SEED}}_{{"smoke" if SMOKE else "full"}}'
 OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)

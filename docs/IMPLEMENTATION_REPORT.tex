@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.16.4}
+\rhead{Implementation Report v0.18.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.16.4 --- Cập nhật lần cuối: 24/12/2026}
+\date{Phiên bản 0.18.0 --- Cập nhật lần cuối: 26/12/2026}
 
 \begin{document}
 \maketitle
@@ -694,6 +694,7 @@ Theo yêu cầu ngày17/12, đổi tên nhánh local cuong-week6 thành \code{we
 Ba mục đầu là chuẩn bị tuần7 và bàn giao phân tích Cương trên504/231. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical riêng; không là điều kiện phải chạy thêm GPU để tạo bảng CI tuần6 đã hoàn tất.
 
 \begin{enumerate}
+  \item Tuần8 (Khang): bốn run cuối (NN B2 DeBERTa và PV B1 BERT, seed 42/43) đã chạy trên Kaggle, có số dev; còn ghi Version/GPU/phút, số internal test, tải ZIP và luật Codabench (xem change log 0.18.0).
   \item Tuần7: phần Cương local đã hoàn thiện, Overleaf tạm hoãn theo yêu cầu23/12. Khang khóa/merge recipe và Đạt bàn giao12 final runs/PREDICT parity trước các bảng final/test; không chọn recipe theo test.
   \item Tuần6: review bảng120 rows và kết luận NN DeBERTa/PV BERT trên18 sources504/231 đã được người dùng chọn; review rule NN, saved versions/deadline rồi bàn giao Khang. Không cần nhận thêm canonical505/236 cho scope mới; chưa có PR được review.
   \item Nhờ Đạt peer review protocol CI exploratory và fixed-fitted-seed CI đã được người dùng chọn; không coi đó là CI cho training tương lai hoặc quyết định recipe chung. Chưa có PR/review bên ngoài. Số liệu B0/B1/PV/B3/RoBERTa và parity thật đã hoàn tất; review29 bộ kết quả và provenance nguồn bổ sung trước khi merge. Không thay CI macro MAE bằng CI row MAE khi đối chiếu.
@@ -1605,5 +1606,37 @@ Khi trạng thái hiện hành thay đổi, phải sửa cả section tương �
 \textbf{Known limitations.} \code{recipe\_final.md} chưa merge vào \code{main} (đang ở nhánh \code{khang/recipe-final}). Các nhóm Cương/Đạt/Phát chưa đọc recipe; phân công 12 run vẫn là đề xuất. Các tài liệu tuần 7 chưa rà lại theo quyết định này.
 
 \textbf{Next action.} Merge nhánh, báo nhóm, chạy lại smoke bằng notebook trong repo.
+
+\subsection*{2026-12-25 --- khang/v0.17.0 --- Ô trung bình 3 seed trong PREDICT}
+
+\textbf{Scope.} Thêm vào \code{PREDICT\_kaggle.ipynb} một ô chạy inference từng seed, lấy trung bình cột \code{pred\_*}, ghi file nộp \code{en-<task>-pred.tsv} (có \code{validate\_submission}) và, nếu có dev kèm gold, in Spearman/RMSE từng seed so với mean. Không đổi recipe, data hay các ô cũ.
+
+\textbf{Files.} \code{notebooks/PREDICT\_kaggle.ipynb} (thêm một ô), \code{scripts/week7/khang/ensemble\_cell.py}, \code{scripts/week7/khang/build\_predict\_ensemble.py}, \code{tests/test\_week7\_khang.py}, \code{plan/rehearsal\_1.md} (khung), \code{handoff/week7/khang.md}, \code{reports/week7/Khang.md}, báo cáo này.
+
+\textbf{Evidence.} \code{pytest tests/test\_week7\_khang.py tests/test\_predict\_notebook.py tests/test\_notebooks.py}: 10 passed, dùng model giả (mean đúng, file nộp hợp lệ, từ chối ID lệch thứ tự). \code{git diff --check} sạch.
+
+\textbf{Artifact.} Không tạo artifact, ZIP hay submission.
+
+\textbf{Known limitations.} Ô chưa chạy trên Kaggle với checkpoint thật; chưa có số dev mean so với một seed. \code{rehearsal\_1.md} chưa có thời gian hay lỗi thật; chưa có biên bản G3. Format nộp và official metric vẫn chưa xác nhận. Không có TeX engine trong phiên này nên chưa build PDF.
+
+\textbf{Cập nhật cùng ngày.} Khang cung cấp scriptVersionId của smoke B1 DeBERTa NN (24/12); đối chiếu với notebook tải về: là bản cũ, khác bản repo ở guard dtype và tên file xuất. Đồng thời sửa guard \code{SEED != 42} thành \code{SEED not in (42, 43, 44)} trong \code{NN\_DeBERTaV3\_B1/B2\_seed42\_kaggle.ipynb} và builder, vì guard cũ chặn chạy seed 43, 44; test notebook đạt, chưa chạy lại trên Kaggle.
+
+\textbf{Cập nhật cùng ngày (run cuối).} Thêm \code{scripts/week8/khang/build\_final\_notebooks.py} sinh bốn notebook trong \code{scripts/week8/khang/notebooks/} (NN B2 DeBERTa và PV B1 BERT, seed 42 và 43; \code{SMOKE=False}, \code{EVALUATE\_LOCAL\_TEST=True}) và \code{tests/test\_week8\_khang.py}. Notebook NN B2 DeBERTa gốc có ba guard chặn internal test và cố định \code{evaluate\_test=False}; bản FINAL bỏ các guard đó. Chưa chạy trên Kaggle.
+
+\textbf{Next action.} Sau khi có 12 run cuối, chạy ô ensemble cho NN (DeBERTa) và PV (BERT) trên dev, điền \code{rehearsal\_1.md}.
+
+\subsection*{2026-12-26 --- khang/v0.18.0 --- Bốn run cuối của Khang (tuần 8)}
+
+\textbf{Scope.} Ghi kết quả dev của bốn run Kaggle: NN B2 DeBERTa-v3 seed 42/43 và PV B1 BERT seed 42/43 (\code{SMOKE=False}, \code{EVALUATE\_LOCAL\_TEST=True}). Không đổi code, data hay recipe.
+
+\textbf{Files.} \code{reports/week8/Khang.md}, \code{handoff/week8/khang.md}, báo cáo này.
+
+\textbf{Evidence.} Số dev do Khang chụp từ bảng metrics trong output notebook (chưa đối chiếu \code{metrics.json}). NN trên 504 dòng: seed 42 ModAvg $\rho$ 0.5279/RMSE 0.7421, HeadAvg 0.6698/0.6629; seed 43 ModAvg 0.5379/0.7876, HeadAvg 0.6767/0.6376. PV trên 231 dòng: seed 42 $\rho$ 0.3870/RMSE 1.0234; seed 43 0.3463/1.0295.
+
+\textbf{Artifact.} Chỉ nằm trên Kaggle (bốn link ở \code{reports/week8/Khang.md}); chưa tải về, chưa ghi tên hay kích thước.
+
+\textbf{Known limitations.} Chưa ghi Version, GPU, số phút. Chưa có số internal test và chưa kiểm run đã đánh giá test thật. \code{Delta\_MAE} của hai run PV trùng nhau, nguyên nhân chưa xác nhận. Luật Codabench vẫn ``chưa xác nhận''. Chưa chạy \code{git diff --check} và build LaTeX trong phiên này.
+
+\textbf{Next action.} Ghi Version/GPU/phút, tải ZIP, điền sheet experiments, mở PR \code{khang/week8}, cập nhật \code{task\_facts.md}.
 
 \end{document}
