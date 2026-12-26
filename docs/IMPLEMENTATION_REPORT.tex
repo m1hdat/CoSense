@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.21.0}
+\rhead{Implementation Report v0.22.1}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.21.0 --- Cập nhật lần cuối: 25/12/2026}
+\date{Phiên bản 0.22.1 --- Cập nhật lần cuối: 26/12/2026}
 
 \begin{document}
 \maketitle
@@ -1784,5 +1784,29 @@ không phải weights/inference mới do agent thực thi.
 \textbf{Limitations/next action.} Saved-version URLs/Sheet do Đạt tự quản lý;
 Drive và mở run người khác bằng web chưa được agent xác nhận. Bàn giao branch
 \code{dat-week8} để Khang review/merge; không tự merge main hoặc tuyên bố đủ12 run toàn nhóm.
+
+\subsection*{2026-12-26 --- khang/v0.22.0 --- Khung việc tuần 9 của Khang}
+
+\textbf{Scope.} Thêm khung \code{plan/candidates.md} và report/handoff tuần 9; không chạy tổng duyệt, không đổi code hay data.
+
+\textbf{Files.} \code{plan/candidates.md}, \code{reports/week9/Khang.md}, \code{handoff/week9/khang.md}, báo cáo này.
+
+\textbf{Evidence.} Chỉ văn bản; số dev trong \code{candidates.md} chép từ \code{reports/week8/Khang.md} (chưa đối chiếu \code{metrics.json}).
+
+\textbf{Known limitations.} Tổng duyệt chưa chạy (checkpoint trên Kaggle, data không có trong repo). Mới 4/12 run nên chưa chọn bài nộp. Format nộp và luật Codabench chưa xác nhận. Chưa build PDF (không có TeX engine).
+
+\textbf{Next action.} Chạy PREDICT dev không gold trên Kaggle, điền \code{rehearsal\_1.md}; điền \code{candidates.md} khi đủ run.
+
+\subsection*{2026-12-26 --- khang/v0.22.1 --- Script input không gold và chấm cho tổng duyệt}
+
+\textbf{Scope.} Thêm script độc lập (stdlib, numpy, scipy) tạo dev/test không gold và bản gold từ bundle và \code{split\_manifest}, cùng hàm chấm Spearman/RMSE cho file dự đoán. Không đổi model, split hay recipe.
+
+\textbf{Files.} \code{scripts/week9/khang/REHEARSAL\_DATA\_kaggle.ipynb}, \code{tests/test\_week9\_khang.py}, \code{handoff/week9/khang.md}, báo cáo này.
+
+\textbf{Evidence.} \code{pytest tests/test\_week9\_khang.py}: 1 passed, dùng dữ liệu giả (không còn cột gold/Std trong input; dự đoán hoàn hảo cho Spearman 1, RMSE 0).
+
+\textbf{Known limitations.} Chưa chạy trên bundle thật hay trên Kaggle; tên cột và key \code{partitions} suy ra từ code repo. Định dạng file chấm chính thức chưa xác nhận. Chưa build PDF.
+
+\textbf{Next action.} Chạy \code{make} trên Kaggle, rồi PREDICT với dev không gold và \code{score}.
 
 \end{document}
