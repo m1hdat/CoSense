@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.16.10}
+\rhead{Implementation Report v0.22.4}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.16.10 --- Cập nhật lần cuối: 26/12/2026}
+\date{Phiên bản 0.22.4 --- Cập nhật lần cuối: 26/12/2026}
 
 \begin{document}
 \maketitle
@@ -59,9 +59,29 @@
 \paragraph{Trạng thái hiện hành ngày26/12, tuần8.}
 \code{plan/recipe_final.md} đã được merge vào main và Khang duyệt: split Đạt NN2479/504/507, PV1100/231/236; NN dùng DeBERTa-v3, PV dùng BERT. Chỉ12 final runs được phép đánh giá internal test, không refit hoặc chọn model/seed theo test. Plan tuần8 và9 đã có trên main. Phần Cương thực hiện trên nhánh riêng \code{cuong/week8}, tách từ main; các kết quả505/236 bên dưới là lịch sử khác split.
 
-Đã nhận và kiểm hai final pairs PV B2 BERT seeds42/43 do người dùng chạy: đủ dev/test cùng hai FINAL\_RUN markers, trên Tesla T4. Cương có2/4 run với artifacts đã kiểm; scope nhận tại đây có2/12 group slots. Bảng test thật tạm qua hai seed đạt Spearman $0.588175\pm0.024163$, RMSE $0.941062\pm0.043643$. Chưa bootstrap B2--B1 vì thiếu B1 test; không chọn seed/recipe theo test.22 ZIP dev cũ giữ riêng. NN B1 seed42 đã thử chạy nhưng fail ở guard URL smoke trước train; bản sửa26/12 bỏ guard URL và dùng full seed44 cùng core đã audit làm validation thay thế. Không xác nhận repo smoke mới hoặc nhóm sửa plan; agent không train GPU.
+Đã nhận và kiểm hai final pairs PV B2 BERT seeds42/43 do người dùng chạy: đủ dev/test cùng hai FINAL\_RUN markers, trên Tesla T4. Cương có4/4 run với artifacts đã kiểm; scope nhận tại đây có4/12 group slots. Bảng test thật tạm qua hai seed đạt Spearman $0.588175\pm0.024163$, RMSE $0.941062\pm0.043643$. Chưa bootstrap B2--B1 vì thiếu B1 test; không chọn seed/recipe theo test.22 ZIP dev cũ giữ riêng. Hai NN B1 mới seeds42/43 đã có dev/test artifacts PASS; Cương xác nhận tự chạy trên azoncx (tài khoản URL: azoncx, ghi chính xác trong report/metadata), không cần nhờ người khác. Run lỗi388314365 chỉ là lịch sử, không là blocker hiện tại. Audit local có4/12 group pairs, còn nguồn nhóm để tính CI; agent không train GPU.
 
-Rà soát trước commit: metadata source-only và tiến độ run đã tách rõ; report tự sinh lại từng seed/nguồn, tool tự kiểm marker tùy chọn và chấp nhận URL Kaggle có/không www. Ba numeric CSV nguyên byte.Validation sau sửa lỗi195 passed/4 skipped ngày26/12; thêm5 cases giữ guard recipe khi bỏ URL smoke. Phát hiện NN B2 dùng chung vẫn khóa seed42/chặn test và gọi evaluate\_test=False, NN B1 dùng chung chặn seed44; chỉ ghi review cho Khang/Đạt, không sửa các file đó. Phần Cương có thể commit tiến độ; chưa nghiệm thu cả tuần hoặc bàn giao model.
+Rà soát26/12 tạo lại audit4 pairs/4 markers từ raw Dataset, đạt18 point rows và12 summary rows. Ba aggregate CSV tổng4,832 bytes đã mở rộng khi nhận NN; giá trị PV giữ nguyên. So với lần phân tích4 run, cả3 CSV và bảng tự sinh khớp nguyên byte. Đã sửa acceptance còn ghi hai pairs; task đồng bộ tiếp theo đã gỡ review/inventory lỗi thời và rút gọn hồ sơ tuần8. Suite lần tích hợp main trước đó211 passed/2 failed; hai lỗi grid tuần7 tái hiện trên main sạch. Sau gộp metadata,46/46 tests tuần8 đạt, gồm case mới bảo toàn bằng chứng khi rebuild. Main đã có các bản final riêng của Khang/Đạt; không coi guard legacy là blocker hiện tại. Metadata tuần8 đã gộp vào artifacts.json; trạng thái công việc chỉ giữ ở report/handoff. Main đã được pull vào working tree tuần8 bằng chế độ không commit; xung đột tài liệu được kết hợp, giữ thông tin cả nhóm. Chưa nghiệm thu bảng nhóm, model hoặc cả tuần.
+
+
+\paragraph{Bằng chứng seed44 của Đạt từ main.}
+Recipe đã được Khang duyệt ở \code{plan/recipe\_final.md}: NN dùng DeBERTa-v3,
+PV dùng BERT, frozen dev 504/231; không gộp với kết quả lịch sử 505/236.
+Bộ \code{scripts/week8/dat/} hiện có đúng bốn notebook standalone seed44,
+\code{SMOKE=False}, \code{EVALUATE\_LOCAL\_TEST=True}; cùng input
+\code{minhdat27/cosense-data}. Data và neural helpers giữ nguyên từ notebook main;
+cấu hình final riêng tránh guard seed42/test cũ. Mỗi run dự kiến reload best checkpoint,
+replay dev không labels/Std đến bốn chữ số và đối chiếu fallback, rồi export model ZIP
+không optimizer cùng dev/test results ZIP. Sau khi người dùng gửi bốn output Dataset,
+audit file nhỏ pin version1 xác minh NN B1/B2 và PV B1/B2: config/manifest/source/full
+dev-test coverage và metric recomputation khớp; replay evidence ghi khớp bốn chữ số
+và fallback. PV B2 ban đầu HTTP403 nhưng kiểm lại đã truy cập và đạt, tổng4/4.
+Người dùng tự bổ sung bốn link notebook saved version vào Sheet theo xác nhận25/12;
+phần bốn final run/replay và hồ sơ repo hoàn tất để bàn giao trên \code{dat-week8}.
+Sheet/Drive và web cross-check là bước thủ công chưa được agent xác nhận.
+Không tải weights hoặc chạy lại inference trong audit.
+Chi tiết và giới hạn ở entry v0.21.0 cuối báo cáo.
+
 
 \paragraph{Bối cảnh lịch sử tuần3--7.}
 
@@ -654,35 +674,42 @@ Manuscript ngày23/12 có Introduction, Background, development analysis và4 re
 
 \section{Tuần8: Cương nhận hai PV final runs và bảng test tạm,25/12}
 
-\code{scripts/week8/cuong/} chứa4 notebook không output, builder, protocol,12-slot input template, analyzer, regression tests và inventory22 ZIP dev cũ. Hai PV B2 đã nhận/kiểm results thật. Hai NN B1 bản sửa26/12 không yêu cầu URL smoke; dùng peer full NN B1 seed44 cùng core đã audit làm validation thay thế. Smoke24/12 khác source repo, không dùng link đó để khai báo đã có repo smoke mới. Seed43 NN B1 đã sửa identity guard trong bản riêng; shared notebooks không đổi. Full settings: batch8, accumulation2, lr2e-5,tối đa8 epochs, patience2, max length128, split seed42, không refit.
+\code{scripts/week8/cuong/} chứa4 notebook không output, builder, protocol,12-slot input template, analyzer, regression tests và inventory22 ZIP dev cũ. Cả4 run NN B1/PV B2 đã nhận/kiểm results thật; Cương tự chạy, không cần giao người khác. Hai NN B1 bản sửa26/12 không yêu cầu URL smoke; dùng peer full NN B1 seed44 cùng core đã audit làm validation thay thế. Smoke24/12 khác source repo, không dùng link đó để khai báo đã có repo smoke mới. Seed43 NN B1 đã sửa identity guard trong bản riêng; shared notebooks không đổi. Full settings: batch8, accumulation2, lr2e-5,tối đa8 epochs, patience2, max length128, split seed42, không refit.
 
 Exporter gốc chỉ đưa dev vào root results ZIP; cell cuối bản tuần8 thêm test results ZIP nhỏ và provenance JSON, không sửa training/exporter chung. Drive chỉ lưu best.pt/config/tokenizer và results, không resume.pt hoặc complete ZIP chứa resume. Guard manifest so content chuẩn hóa JSON, tránh từ chối chỉ vì whitespace khác nhau.
 
 Analyzer yêu cầu results-only ZIP8 members, CRC, pinned recipe/revision/full manifest và actual train/dev/test IDs. Dev/test phải cùng metadata/history; best epoch chọn theo dev Spearman, dev export khớp history và published metrics khớp tái tính. Kiểm gold/text giữa các run và raw source. Khi input khai báo final\_run\_marker, kiểm identity/recipe/manifest/test ZIP bytes và fingerprint tự động. Cờ best.pt của marker chỉ là exporter-reported. B0 fit chỉ manifest train IDs. Bảng dev và test riêng; mean/sample SD ghi đúng seed coverage; một seed không có SD; B0 không có SD và Spearman NA. CI mặc định10,000 paired expression draws/RNG42, conditional trên fitted seeds, exploratory/unadjusted. Markdown trình bày B2--B1 cho mọi metric; JSON/CSV giữ gain error=B1--B2 của compare systems. Không chọn recipe hoặc seed bằng test.
 
-Lượt nhận mới có2/12 final pairs, PV B2 seeds42/43; dev231/test236 rows,24 expressions mỗi split. Cả hai qua CRC/layout, recipe/revision, full manifest và actual IDs, dev/test metadata-history, checkpoint dev-Spearman và metric recomputation. Gold/text khớp raw source; hai FINAL\_RUN markers khớp identity, recipe và test ZIP bytes/fingerprint. B0 fit chỉ1,100 train IDs, mean Avg2.4709274773, test RMSE1.110702; Spearman NA và không có SD qua seed. B2 test mean/sample SD qua đúng hai seeds: Spearman $0.588175\pm0.024163$, RMSE $0.941062\pm0.043643$, MAE $0.771374\pm0.055414$, Delta MAE $0.763985\pm0.021021$. Bảng dev/test và6 point rows được lưu riêng, chưa tính CI vì chưa có B1 test; không dùng dev cũ làm test mới.
+Lượt nhận PV trước có2/12 final pairs, PV B2 seeds42/43; dev231/test236 rows,24 expressions mỗi split. Cả hai qua CRC/layout, recipe/revision, full manifest và actual IDs, dev/test metadata-history, checkpoint dev-Spearman và metric recomputation. Gold/text khớp raw source; hai FINAL\_RUN markers khớp identity, recipe và test ZIP bytes/fingerprint. B0 fit chỉ1,100 train IDs, mean Avg2.4709274773, test RMSE1.110702; Spearman NA và không có SD qua seed. B2 test mean/sample SD qua đúng hai seeds: Spearman $0.588175\pm0.024163$, RMSE $0.941062\pm0.043643$, MAE $0.771374\pm0.055414$, Delta MAE $0.763985\pm0.021021$. Bảng dev/test và6 point rows được lưu riêng, chưa tính CI vì chưa có B1 test; không dùng dev cũ làm test mới.
 
 Metadata hai run cùng Tesla T4 và cùng package snapshot: torch2.11.0+cu130, transformers5.20.2, tokenizers0.23.3, NumPy2.1.3, pandas2.3.3, SciPy1.16.3. Seed42 train4 epochs, chọn epoch2; seed43 train3 epochs, chọn epoch1 (đánh số từ1). Training invocation153.51s và114.74s, không là tổng runtime notebook. Fallback train/dev/test161/43/31, truncation0 theo exporter; chưa rerun tokenizer hoặc load weights độc lập.
 
-Người dùng ánh xạ seed42 vào saved version388007743, seed43 vào388013354. Hai URL được lưu trong report/source metadata; web tool chưa truy cập được trang, không chứng nhận nội dung saved version bằng web. Exporter báo có best.pt, chưa nhận/strict-load model hoặc xác minh Drive/Sheet. Lượt nhận v0.16.6 giữ code analyzer/train/metrics; lượt rà soát v0.16.7 chỉ sửa guard URL, kiểm marker và provenance/rendering, không đổi model/training/metric formula. Full suite v0.16.7 đạt190 passed/4 skipped,29 cases tuần8; lượt sửa guard26/12 đạt195 passed/4 skipped. Ba numeric CSV nguyên byte sau tạo lại audit. Report \code{reports/week8/Cuong.md}, bảng tự sinh \code{reports/week8/results.md}, review \code{reports/week8/Cuong_review.md}, source metadata/CSV trong scripts/week8/cuong và handoff tuần8.
+Người dùng ánh xạ seed42 vào saved version388007743, seed43 vào388013354. Hai URL được lưu trong report/source metadata; web tool chưa truy cập được trang, không chứng nhận nội dung saved version bằng web. Exporter báo có best.pt, chưa nhận/strict-load model hoặc xác minh Drive/Sheet. Lượt nhận v0.16.6 giữ code analyzer/train/metrics; lượt rà soát v0.16.7 chỉ sửa guard URL, kiểm marker và provenance/rendering, không đổi model/training/metric formula. Full suite v0.16.7 đạt190 passed/4 skipped,29 cases tuần8; lượt sửa guard26/12 đạt195 passed/4 skipped. Ba numeric CSV giữ nguyên trong lượt PV-only đó; lần nhận NN sau đã mở rộng bảng. Report \code{reports/week8/Cuong.md}, bảng tự sinh \code{reports/week8/results.md}, hướng dẫn \code{scripts/week8/cuong/README.md}, source metadata/CSV trong scripts/week8/cuong và handoff tuần8.
 
-Delivery week8-cuong-notebooks-v3 ghi rõ generation-only, không dùng nhãn not\_run cho tiến độ. Bốn notebook source tổng368,318 bytes; hai NN bỏ smoke URL gate và ghi validation basis, PV source giữ nguyên, các cell data/model/train/metrics khớp nguồn dùng chung. Renderer tự sinh per-seed/source tables; không ghép thủ công chi tiết run vào output. Audit v2 ghi analysis environment và luôn giới hạn chứng nhận ở results/tables; đủ12 results không tự chứng nhận model delivery hoặc nghiệm thu tuần8.
+Delivery week8-cuong-notebooks-v4 trong artifacts.json ghi rõ generation-only, không dùng nhãn not\_run cho tiến độ. Bốn notebook source tổng368,318 bytes; hai NN bỏ smoke URL gate và ghi validation basis, PV source giữ nguyên, các cell data/model/train/metrics khớp nguồn dùng chung. Renderer tự sinh per-seed/source tables; không ghép thủ công chi tiết run vào output. Audit v2 ghi analysis environment và luôn giới hạn chứng nhận ở results/tables; đủ12 results không tự chứng nhận model delivery hoặc nghiệm thu tuần8.
 
-Notebook dùng chung NN B2 hiện không đáp ứng thao tác chỉ đổi ba biến trong plan: cell4 khóa seed42 và chặn test, cell12/14 chặn test, lời gọi train cell14 dùng evaluate\_test=False cố định. Config probes seed42/testTrue và seed43 bị raise trước train; các guard còn lại và hardcoded call được đọc từ source. NN B1 dùng chung cũng từ chối seed44 trong config probe. Phát hiện này thuộc lượt review25/12; main26/12 đã có bản final riêng và báo cáo Khang/Đạt, không còn coi legacy source là blocker của các bản final mới. Không tự sửa notebook của họ. Plan3.1 yêu cầu repo smoke, còn plan7 cho fallback bản24/12 nếu lỗi: Khang cần xác nhận source/version theo tình huống, không tự bypass smoke hoặc đổi recipe sau test.
+Notebook dùng chung NN B2 hiện không đáp ứng thao tác chỉ đổi ba biến trong plan: cell4 khóa seed42 và chặn test, cell12/14 chặn test, lời gọi train cell14 dùng evaluate\_test=False cố định. Config probes seed42/testTrue và seed43 bị raise trước train; các guard còn lại và hardcoded call được đọc từ source. NN B1 dùng chung cũng từ chối seed44 trong config probe. Phát hiện này thuộc lượt review25/12; main26/12 đã có bản final riêng và báo cáo Khang/Đạt, không còn coi legacy source là blocker của các bản final mới. Không tự sửa notebook của họ. Ngoại lệ smoke riêng của Cương dựa trên full seed44 cùng core được ghi ở metadata; chưa xác minh nhóm sửa plan3.1. Không đổi recipe hoặc chọn seed theo test.
+
+\paragraph{Tiếp nhận NN thành công và hủy chạy hộ,26/12.}
+Nhận6 file mới NN B1 DeBERTa seeds42/43: dev504/test507 rows,67 expressions mỗi split, train2479. Links seed42 version388449663 và seed43 version388449836 do người dùng cung cấp; xác nhận tự chạy trên azoncx, không cần thành viên khác. Bốn run của Cương (cùng hai PV) qua local result audit4/12; đây là hoàn tất phần kết quả4 run, chưa là nghiệm thu bảng nhóm/model delivery. Metadata cả4 run cùng Tesla T4, Python3.13.16, torch2.11.0+cu130, transformers5.20.2, tokenizers0.23.3, NumPy2.1.3, pandas2.3.3, SciPy1.16.3.
+
+NN seed42 train909.23s, seed43 865.37s, đều8 epochs; chọn checkpoint theo dev epoch6 và7 (đánh số từ1), không chọn theo test. Markers khớp recipe/manifest/test bytes/fingerprint và basis bỏ smoke riêng. Actual full IDs, metadata/history, published metrics và raw gold/text đối chiếu đạt; B0 fit chỉ train2479 NN/1100 PV. NN test B1 ModAvg Spearman $0.601325\pm0.038738$, RMSE $0.926919\pm0.020562$; HeadAvg Spearman $0.497952\pm0.006633$, RMSE $0.742302\pm0.015379$ qua đúng hai seeds. Mỗi expression có một prediction cố định của B1: Delta MAE bằng B0 và bằng nhau qua seed là đúng thiết kế, không phải lỗi export. Không dùng test để đổi model/seed.
+
+Aggregate mới có18 point rows và12 summary rows tách dev/test, thêm NN/B0; mọi giá trị PV giữ nguyên. Chưa có paired NN B2/PV B1 final hoặc seed44 local nên chưa tính B2--B1 CI/ba-seed table. Exact source của hai saved NN versions chưa tải được công khai (HTTP404 ở lần thử, web tool cũng không đọc được); không dùng việc mở web làm bằng chứng run. Link/seed mapping theo người dùng, artifacts đã kiểm độc lập. best.pt vẫn chỉ exporter-reported, chưa tải/strict-load weights hoặc kiểm Drive/Sheet/tổng runtime. Run lỗi cũ giữ lịch sử; không yêu cầu lặp lại GPU hoặc chạy hộ các run đã kiểm.
 
 \section{Kiểm thử và bằng chứng}
 
 \small
 \begin{longtable}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}p{0.16\textwidth}@{}}
-\caption{Trạng thái validation cập nhật ngày 25/12/2026}\\
+\caption{Trạng thái validation cập nhật ngày 26/12/2026}\\
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Core pytest & Sửa lỗi26/12:195 passed,4 skipped do thiếu torch/transformers; guard seed/split/config vẫn giữ sau bỏ URL smoke & \statusok \\
+Core pytest & Suite trước gộp:211 passed/2 failed, lỗi tuần7 tái hiện trên main sạch. Sau gộp metadata46/46 tests tuần8 đạt & \statuspartial \\
 Week7 Cương local &12 sources,9 summary rows và60 CI rows; PDF23/12 build PASS, nhãn theo metadata. Overleaf tạm hoãn theo yêu cầu & \statusok \\
-Week8 final gate &2/12 artifact pairs đã kiểm; PV B2 seeds42/43 có test thật. Còn NN/B1/seed44 và repo smoke; chưa CI B2--B1 & \statuspartial \\
-Week8 PV artifact audit &Cả hai dev/test pairs và FINAL\_RUN markers PASS; B0 train-only, metric và aggregate tái tính đạt; URLs/weights chưa kiểm độc lập & \statusok \\
-Week8 precommit review &Ba CSV số liệu nguyên byte; source-only/run status tách rõ; NN shared guards/hardcoded test flag ghi riêng cho Khang/Đạt & \statuspartial \\
+Week8 final gate &4/4 run Cương có dev/test artifacts PASS, local4/12 group slots. Chạy hộ đã hủy; còn peer sources/model/table CI & \statuspartial \\
+Week8 artifact audit &Cả4 dev/test pairs và markers PASS; B0 train-only, raw gold/text, metric, B1 invariance và mean/SD đạt; URLs/weights chưa kiểm độc lập & \statusok \\
+Week8 precommit review &Tái audit4 pairs/4 markers;3 CSV và bảng khớp bản4 run; sửa acceptance/review cũ, còn bảng nhóm/CI và model handoff & \statuspartial \\
 Python parse & Toàn bộ source Python trong src/scripts/tests parse bằng AST & \statusok \\
 Whitespace/diff & \code{git diff --check} không báo lỗi & \statusok \\
 Kaggle ZIP & Đúng 6 root members; split summary được xác minh lại & \statusok \\
@@ -703,7 +730,7 @@ RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP q
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
 DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
 DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
-LaTeX build & v0.16.10 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
+LaTeX build & v0.22.4 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -720,13 +747,14 @@ Xác nhận danh sách metric theo ghi nhận RUN\_GUIDE ngày12/11 khác với 
 
 Nhánh \code{week6+7} đã commit/push phần Cương tuần6--7. Ngày25/12 tạo \code{cuong/week8} từ main đã có recipe/plan tuần8; không reset nhánh main local hoặc sửa lịch sử nhánh cũ. Phần tuần8 được đóng gói bàn giao trên cuong/week8 theo yêu cầu commit/push ngày25/12; không ghi tuần8 đã hoàn thành. Trạng thái công bố tra từ Git refs.
 
-Ưu tiên hiện hành là hoàn tất hai NN B1 của Cương và nhận các group slots còn thiếu trên504/231; PV B2 hai seed đã kiểm và có bảng test tạm. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical lịch sử riêng, không phải điều kiện cho tuần8.
+Ưu tiên hiện hành là nhận các group sources còn thiếu trên504/231 để hoàn thiện bảng nhóm/CI; cả4 run Cương đã có dev/test results đạt, không chạy lại hai NN. Model delivery và tổng runtime vẫn cần xác nhận. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical lịch sử riêng, không phải điều kiện cho tuần8.
 
 \begin{enumerate}
-  \item Tuần8: PV B2 seeds42/43 đã nhận và kiểm, không chọn lại seed theo test. Import lại hai NN B1 đã sửa guard URL26/12 rồi chạy full42/43; tiếp nhận outputs Khang/Đạt mới có trên main và tính paired CI. Hạn run15:00, report/PR20:00 ngày26/12; Khang merge PR.
-  \item Main26/12 đã có các bản final riêng của Khang/Đạt và peer audit seed44; Cương tiếp nhận artifacts thay vì yêu cầu họ sửa lại legacy source. Quyết định fallback repo smoke, bàn giao best.pt/Drive/Sheet và tổng runtime được ghi ở review Cương tuần8. Không tự sửa các file thuộc người khác hoặc đổi recipe.
+  \item Tuần8: PV B2 seeds42/43 đã nhận và kiểm, không chọn lại seed theo test. Cả4 run Cương đã có results đạt; không cần chạy hộ. Tiếp nhận8 peer outputs Khang/Đạt để tính đủ ba seed/paired CI. Hạn run15:00, report/PR20:00 ngày26/12; Khang merge PR.
+  \item Main26/12 đã có các bản final riêng của Khang/Đạt và peer audit seed44; Cương tiếp nhận artifacts thay vì yêu cầu họ sửa lại legacy source. Ngoại lệ smoke riêng và bàn giao best.pt/Drive/Sheet/tổng runtime được ghi ở report Cương tuần8. Không tự sửa các file thuộc người khác hoặc đổi recipe.
   \item Recipe cuối đã được Khang duyệt/merge: NN DeBERTa-v3, PV BERT, split504/231. Phần local tuần7/dev giữ nguyên; Overleaf và rehearsal thuộc tuần9. Chỉ các12 final runs được mở test, không chọn lại backbone hoặc seed theo test.
   \item Khang đã review rule/test và đồng ý đề xuất backbone trong report tuần6; chưa chạy lại độc lập toàn bộ bootstrap. CI tiếp tục exploratory/conditional trên fitted seeds, không là CI training tương lai. Lỗi Windows encoding được lưu trong review; file mới tuần8 dùng UTF-8 tường minh. Không thay CI macro MAE bằng CI row MAE khi đối chiếu lịch sử.
+  \item Tuần8 (Khang): bốn run cuối (NN B2 DeBERTa và PV B1 BERT, seed 42/43) đã chạy trên Kaggle, có số dev; còn ghi Version/GPU/phút, số internal test, tải ZIP và luật Codabench (xem change log 0.18.0).
 
 
   \item Đối với pilot canonical505/236: results và complete ZIP DeBERTa-v3 đã hậu kiểm, best checkpoints strict-load PASS. Nếu nhóm muốn bổ sung seeds43/44 canonical thì review ngân sách; kết luận pilot này vẫn chỉ một seed, tách với18 nguồn504/231 đã đủ cho phân tích tuần6. Chỉ thử resume khi cần xác minh khôi phục training state.
@@ -1719,5 +1747,256 @@ Khi trạng thái hiện hành thay đổi, phải sửa cả section tương �
 \textbf{Known limitations.} NN bản sửa chưa chạy GPU; việc nhờ chạy hộ chưa xác minh người chạy/quota/phiên bản Saved Version. Queue của tài khoản cũ không được ghi là run hoàn thành. Ngoại lệ smoke của Cương không đồng nghĩa nhóm đã sửa plan; model/Drive/Sheet/runtime và final paired CI còn mở.
 
 \textbf{Next action.} Người nhận import đúng hai file NN mới, giữ recipe, Save Version và Run All; gửi Cương results/dev-test markers, saved URL, người/GPU/runtime, giữ best checkpoint và tokenizer/config. Cương audit, tổng hợp và Khang review/merge PR; không tự merge main.
+
+\subsection*{2026-12-26 --- v0.16.11 --- Cương: nhận hai NN thành công, không cần chạy hộ}
+
+\textbf{Scope.} Nhận NN B1 seed42/version388449663 và seed43/version388449836 cùng6 files local; người dùng xác nhận tự chạy Kaggle, hủy nhu cầu nhờ thành viên khác. Đủ4/4 Cuong result pairs, local4/12 group slots; không ghi cả tuần đã nghiệm thu.
+
+\textbf{Files.} Thêm received\_nn\_sources.json; cập nhật audit/readiness/validation và3 aggregate CSV, reports/week8/Cuong.md/results.md, handoff/README và tài liệu này. Không thay notebook/script hoặc model/training/metric code. Raw ZIP/markers nhận giữ ngoài Git.
+
+\textbf{Evidence.} Bốn pairs/markers qua CRC/layout, recipe/revision/full manifest/actual IDs, dev/test metadata/history, checkpoint theo dev Spearman, metric recomputation và raw source gold/text. B0 train-only, mean/sample SD tái tính đạt; NN B1 predictions cố định trong expression ở cả hai split/seed. Markers ghi validation basis thay smoke riêng, không claim Khang smoke. Giữ suite195 passed/4 skipped,34 cases code trước đó; không chạy lại suite vì không đổi code. Chưa bootstrap do thiếu paired systems.
+
+\textbf{Artifact.} NN nhận6 files562,727 bytes, trong đó4 results ZIP558,521 bytes. Source receipt week8-nn-received-audit-v1 lưu size/fingerprint/metadata/mapping;18 point rows và12 dev/test summary rows,3 CSV tổng4,832 bytes, số PV giữ nguyên. Local output \code{results/week8_cuong_four_runs_20261226/}; PDF v0.16.11 build trong task, kích thước/trạng thái ở validation JSON. Không model hoặc notebook có output được commit.
+
+\textbf{Known limitations.} Exact public saved-source download chưa xác minh được; URL mapping người dùng cung cấp, không giả là đã truy cập web. Weights/Drive/Sheet/tổng runtime chưa kiểm độc lập; thời gian là train invocation. Còn8 group slots để lập đủ3 seeds và B2--B1 CI; không chọn seed/recipe bằng test. Việc bỏ smoke riêng không xác nhận nhóm sửa plan3.1.
+
+\textbf{Next action.} Giữ4 run Cương đã kiểm, không chạy hộ/chạy lại. Tiếp nhận Khang/Đạt final artifacts, tính bảng/CI và hoàn thiện model/runtime/Sheet/Drive. Chưa commit/push lượt nhận mới trong task này.
+
+
+\subsection*{2026-12-26 --- v0.16.12 --- Cương: rà soát trước commit tuần8}
+
+\textbf{Scope.} Rà soát nhất quán trạng thái4/4 own run results, phân biệt local4/12 với tiến độ peer trên main. Sửa nhãn acceptance hai pairs, thay review snapshot cũ, gắn nhãn lịch sử cho inventory dev/PV-only. Không đổi source notebook, training, model, metrics, recipe hoặc phần người khác.
+
+\textbf{Files.} Cập nhật readiness/validation/precommit\_review JSON, README, reports/week8/Cuong\_review.md và Cuong.md, handoff/week8/cuong.md cùng tài liệu này. Bảng số và results.md giữ nguyên so bản4 run trước review.
+
+\textbf{Evidence.} Chạy lại analyzer từ8 results ZIP,4 FINAL\_RUN markers và raw Dataset của Đạt: CRC/layout, full recipe/manifest/IDs, selected-dev history, metric/gold/text, B0 train-only đạt. Ba CSV và results.md khớp nguyên byte; không bootstrap vì chưa có paired B1/B2. Suite195 passed/4 skipped,34 cases là bằng chứng code trước đó, không tuyên bố chạy lại. Fetch GitHub đã hoàn tất; main có giao việc tuần9 còn ghi NN42/43 chưa chạy, đã ghi rõ tiền đề này cũ so receipt mới.
+
+\textbf{Artifact.} Giữ audit week8-cuong-test-audit-v2, protocol week8-cuong-final-test-v1;18 point rows,12 summary rows,3 CSV tổng4,832 bytes. Review metadata v2, readiness/validation v8; local audit ở \code{results/week8_cuong_final_review_20261226/}. PDF v0.16.12 build trong task, tên/kích thước và trạng thái trong validation JSON; PDF/ZIP/model để ngoài Git.
+
+\textbf{Known limitations.} Còn8 peer pairs chưa nhận/kiểm local để đủ bảng3 seed và paired CI; weights/Drive/Sheet/tổng runtime, peer web checks và group smoke-exception review chưa xác minh. Mapping saved URL do người dùng cung cấp; không chứng nhận nội dung trang hoặc weights. Merge-tree chỉ đọc giữa committed HEAD và main mới fetch có xung đột tài liệu triển khai,5 hunk; không bao gồm working tree, không tự merge/rebase. Kế hoạch và PREDICT tuần9 giữ nguyên, không yêu cầu train lại hai NN đã đạt.
+
+\textbf{Next action.} Commit tiến độ sau khi người dùng yêu cầu; khi tích hợp PR xử lý tài liệu chung với trạng thái main mới. Tiếp nhận8 peer sources, hoàn thiện bảng/CI và bằng chứng bàn giao model/runtime/Sheet; không chọn model hoặc seed bằng test. Task này chưa commit/push.
+
+\subsection*{2026-12-25 --- khang/v0.17.0 --- Ô trung bình 3 seed trong PREDICT}
+
+\textbf{Scope.} Thêm vào \code{PREDICT\_kaggle.ipynb} một ô chạy inference từng seed, lấy trung bình cột \code{pred\_*}, ghi file nộp \code{en-<task>-pred.tsv} (có \code{validate\_submission}) và, nếu có dev kèm gold, in Spearman/RMSE từng seed so với mean. Không đổi recipe, data hay các ô cũ.
+
+\textbf{Files.} \code{notebooks/PREDICT\_kaggle.ipynb} (thêm một ô), \code{scripts/week7/khang/ensemble\_cell.py}, \code{scripts/week7/khang/build\_predict\_ensemble.py}, \code{tests/test\_week7\_khang.py}, \code{plan/rehearsal\_1.md} (khung), \code{handoff/week7/khang.md}, \code{reports/week7/Khang.md}, báo cáo này.
+
+\textbf{Evidence.} \code{pytest tests/test\_week7\_khang.py tests/test\_predict\_notebook.py tests/test\_notebooks.py}: 10 passed, dùng model giả (mean đúng, file nộp hợp lệ, từ chối ID lệch thứ tự). \code{git diff --check} sạch.
+
+\textbf{Artifact.} Không tạo artifact, ZIP hay submission.
+
+\textbf{Known limitations.} Ô chưa chạy trên Kaggle với checkpoint thật; chưa có số dev mean so với một seed. \code{rehearsal\_1.md} chưa có thời gian hay lỗi thật; chưa có biên bản G3. Format nộp và official metric vẫn chưa xác nhận. Không có TeX engine trong phiên này nên chưa build PDF.
+
+\textbf{Cập nhật cùng ngày.} Khang cung cấp scriptVersionId của smoke B1 DeBERTa NN (24/12); đối chiếu với notebook tải về: là bản cũ, khác bản repo ở guard dtype và tên file xuất. Đồng thời sửa guard \code{SEED != 42} thành \code{SEED not in (42, 43, 44)} trong \code{NN\_DeBERTaV3\_B1/B2\_seed42\_kaggle.ipynb} và builder, vì guard cũ chặn chạy seed 43, 44; test notebook đạt, chưa chạy lại trên Kaggle.
+
+\textbf{Cập nhật cùng ngày (run cuối).} Thêm \code{scripts/week8/khang/build\_final\_notebooks.py} sinh bốn notebook trong \code{scripts/week8/khang/notebooks/} (NN B2 DeBERTa và PV B1 BERT, seed 42 và 43; \code{SMOKE=False}, \code{EVALUATE\_LOCAL\_TEST=True}) và \code{tests/test\_week8\_khang.py}. Notebook NN B2 DeBERTa gốc có ba guard chặn internal test và cố định \code{evaluate\_test=False}; bản FINAL bỏ các guard đó. Chưa chạy trên Kaggle.
+
+\textbf{Next action.} Sau khi có 12 run cuối, chạy ô ensemble cho NN (DeBERTa) và PV (BERT) trên dev, điền \code{rehearsal\_1.md}.
+
+\subsection*{2026-12-26 --- khang/v0.18.0 --- Bốn run cuối của Khang (tuần 8)}
+
+\textbf{Scope.} Ghi kết quả dev của bốn run Kaggle: NN B2 DeBERTa-v3 seed 42/43 và PV B1 BERT seed 42/43 (\code{SMOKE=False}, \code{EVALUATE\_LOCAL\_TEST=True}). Không đổi code, data hay recipe.
+
+\textbf{Files.} \code{reports/week8/Khang.md}, \code{handoff/week8/khang.md}, báo cáo này.
+
+\textbf{Evidence.} Số dev do Khang chụp từ bảng metrics trong output notebook (chưa đối chiếu \code{metrics.json}). NN trên 504 dòng: seed 42 ModAvg $\rho$ 0.5279/RMSE 0.7421, HeadAvg 0.6698/0.6629; seed 43 ModAvg 0.5379/0.7876, HeadAvg 0.6767/0.6376. PV trên 231 dòng: seed 42 $\rho$ 0.3870/RMSE 1.0234; seed 43 0.3463/1.0295.
+
+\textbf{Artifact.} Chỉ nằm trên Kaggle (bốn link ở \code{reports/week8/Khang.md}); chưa tải về, chưa ghi tên hay kích thước.
+
+\textbf{Known limitations.} Chưa ghi Version, GPU, số phút. Chưa có số internal test và chưa kiểm run đã đánh giá test thật. \code{Delta\_MAE} của hai run PV trùng nhau, nguyên nhân chưa xác nhận. Luật Codabench vẫn ``chưa xác nhận''. Chưa chạy \code{git diff --check} và build LaTeX trong phiên này.
+
+\textbf{Next action.} Ghi Version/GPU/phút, tải ZIP, điền sheet experiments, mở PR \code{khang/week8}, cập nhật \code{task\_facts.md}.
+
+\subsection*{2026-12-25 --- dat/v0.19.0 --- Bốn notebook final seed44 có replay tích hợp}
+
+\textbf{Scope.} Chuẩn bị đúng bốn notebook riêng NN B1/B2 DeBERTa-v3 và PV B1/B2 BERT.
+Khóa recipe và manifest 504/231; giữ data/neural code từ main đã fetch. Không chạy GPU,
+không thay optimizer/head/loss/split hoặc chọn seed theo test. Smoke cũ Khang cung cấp
+được ghi rõ khác bản code hiện tại; không tự thêm smoke ngoài bốn full run.
+
+\textbf{Files.} \code{scripts/week8/dat/build\_notebooks.py},
+\code{scripts/week8/dat/final\_runtime.py}, bốn file notebook và \code{README.md};
+\code{tests/test\_week8\_dat.py}, \code{reports/week8/Dat.md},
+\code{handoff/week8/dat.md}, báo cáo này.
+
+\textbf{Behavior.} Kiểm recipe/task/seed và exact frozen manifest trước training;
+từ chối GPU thiếu, disk thấp và run đã có để tránh ghi đè/train lại ngoài ý muốn.
+Giữ selector dev Spearman và không refit. Kiểm full internal-test coverage bằng metadata
+và prediction IDs, reload best.pt để replay dev đã bỏ gold/Std, đối chiếu bốn chữ số
+và từng fallback flag. Chỉ ghi \code{FINAL\_RUN\_READY} sau khi model ZIP qua inventory
+verification; ZIP không chứa \code{resume.pt}. File recovery trong working run được giữ.
+
+\textbf{Evidence/tests.} Mười test mới đạt; bốn tiny random CPU checkpoint cases
+bao phủ NN/PV B1/B2, reload/restore model ZIP, feature-only replay, test coverage,
+recipe/dataset guards, bảo toàn partial run và từ chối archive bị sửa. Mười một test
+liên quan của notebooks/output/PREDICT và tuần8 Khang đạt trong lượt riêng.
+Đối chiếu bundle thật tại máy đạt cả hai pin manifest: NN train/dev/test2479/504/507,
+PV1100/231/236. Không in raw contexts hoặc gold. Đây không phải pretrained evaluation.
+
+\textbf{Artifact.} Bốn source notebook không output, version tuần8/seed44.
+Kích thước source được ghi trong \code{scripts/week8/dat/DELIVERY.json}; không có model,
+results ZIP, saved version hoặc submission mới được tạo trong task này.
+
+\textbf{Known limitations.} Chưa chạy GPU/full notebooks trên Kaggle hoặc đo thời gian thật;
+chưa kiểm pretrained replay sau chuyển Dataset và chưa xác nhận format/scorer Codabench.
+Full suite của main chưa chạy lại ở task này; lượt audit trước có7 lỗi, không tuyên bố
+đã sửa các lỗi ngoài phạm vi. Không có TeX engine trong Windows PATH nên chưa build PDF.
+
+\textbf{Next action.} Đạt upload bốn notebook, Add Input dữ liệu, bật GPU/Internet,
+Save Version và chạy; ghi immutable saved-version URL, GPU/phút vào report/Sheet,
+bàn giao model và dev/test results qua nơi riêng tư, không optimizer.
+
+\subsection*{2026-12-25 --- dat/v0.20.0 --- Audit ba output final, PV B2 chưa truy cập được}
+
+\textbf{Scope.} Người dùng gửi bốn output Dataset final seed44. Dùng API Kaggle đọc
+version metadata, danh sách file và file nhỏ; pin version1 khi tải. Không tải checkpoint
+hoặc tự chạy pretrained inference. PV B2 của jamel27 trả HTTP403 sau các lần thử;
+không có credential Kaggle cục bộ và Computer Use không kết nối được nên chưa xác minh.
+
+\textbf{Files.} Thêm \code{scripts/week8/dat/audit\_outputs.py},
+\code{OUTPUT\_AUDIT.json}, \code{FINAL\_RUN\_METRICS.csv}; cập nhật
+\code{reports/week8/Dat.md}, \code{handoff/week8/dat.md}, README bộ notebook và báo cáo này.
+File chứa source contexts/gold được giữ trong cache ngoài Git.
+
+\textbf{Evidence.} Ba nguồn NN B1/B2 DeBERTa-v3 và PV B1 BERT đạt config/manifest,
+inventory fingerprints của file nhỏ, source IDs/order/context/gold và metric recomputation
+cho dev lẫn internal test. NN train/dev/test2479/504/507; PV1100/231/236.
+READY và replay evidence nhất quán: feature-only input, reload checkpoint,
+khớp bốn chữ số; fallback NN B1=0/504, NN B2=14/504, PV B1=0/231.
+Đây là bằng chứng replay được xuất từ phiên train, chưa phải inference agent chạy sau chuyển Dataset.
+
+\textbf{Runtime.} Cả ba Tesla T4; lời gọi train theo READY lần lượt9.60,11.40,2.51 phút.
+Thời gian gồm tải/tokenize/train/export nội bộ, chưa gồm replay/đóng gói cuối.
+Torch2.11.0+cu130, transformers5.20.2, tokenizers0.23.3, Python3.13.16.
+Internal test chỉ báo cáo, không dùng chọn seed/model; không phải official test.
+
+\textbf{Artifacts.} Exporter báo model ZIP NN B1
+\code{NN\_DeBERTaV3\_B1\_seed44\_FINAL\_model.zip}737784309 bytes,
+NN B2 tương ứng737861928 bytes và PV B1 \code{PV\_BERT\_B1\_seed44\_FINAL\_model.zip}
+438456421 bytes. Các ZIP đã được Kaggle mở rộng thành thư mục; best.pt/tokenizer/config
+hiện diện và size khớp inventory. Không xác minh độc lập hash weights hoặc ZIP gốc.
+Model inventory không optimizer, nhưng Dataset còn working copy và resume.pt;
+chỉ lấy bộ final để bàn giao Drive.
+
+\textbf{Known limitations.} PV B2 chưa truy cập; saved-version URL trong ba READY vẫn trống,
+cần bốn notebook URLs có scriptVersionId. Sheet/Drive, web cross-check, PR và đủ12 run
+toàn nhóm chưa được xác nhận. Không có TeX engine trong Windows PATH, chưa build PDF.
+
+\textbf{Next action.} Nhận quyền/bằng chứng PV B2 và bốn saved-version links;
+cập nhật checklist cá nhân và bàn giao results test cho Cương. Không cần train lại ba run đã đạt.
+
+\subsection*{2026-12-25 --- dat/v0.20.1 --- Kiểm lại PV B2, đủ bốn final output}
+
+\textbf{Scope/files.} Theo yêu cầu người dùng, thử lại quyền đọc PV B2, không sửa Dataset
+settings. Chạy lại \code{audit\_outputs.py}; cập nhật \code{OUTPUT\_AUDIT.json},
+\code{FINAL\_RUN\_METRICS.csv}, report/handoff tuần8, README và báo cáo này.
+
+\textbf{Evidence.} Bốn nguồn đều \code{PASS\_SMALL\_FILE\_AUDIT}, version1.
+PV B2 đúng BERT/seed44, split1100/231/236, inventory/source/config/ID order khớp,
+dev và internal-test metrics tính lại đạt. Replay evidence ghi231 dòng, khớp bốn chữ số
+và43 fallback, reload best.pt trên input không gold; không chấm test trong replay.
+Dev Spearman/RMSE0.4838/0.9168; internal test0.6055/0.8806, chỉ báo cáo.
+
+\textbf{Artifact/runtime.} Exporter báo \code{PV\_BERT\_B2\_seed44\_FINAL\_model.zip}
+438477116 bytes; best.pt/tokenizer/config được xác nhận qua listing và size inventory,
+không tải weights hoặc xác minh độc lập ZIP gốc. Tesla T4,4.81 phút theo READY,
+cùng package environment với ba run trước. Đây là thời gian lời gọi train, không gồm replay/đóng gói cuối.
+
+\textbf{Limitations/next action.} Phần bốn run/replay đã có bằng chứng, không cần train lại.
+Chưa nhận bốn saved-version URLs; Sheet/Drive, web cross-check và PR chưa xác nhận.
+Không có inference mới do agent thực thi sau chuyển Dataset, không có TeX engine trong Windows PATH
+nên chưa build PDF. Nhận saved-version links và hoàn tất bàn giao để đóng checklist cá nhân.
+
+\subsection*{2026-12-25 --- dat/v0.21.0 --- Chốt hồ sơ tuần8 để bàn giao branch dat-week8}
+
+\textbf{Scope.} Người dùng xác nhận tự thêm bốn notebook saved-version links vào Sheet
+và yêu cầu hoàn tất hồ sơ/push \code{dat-week8}. Dùng tên branch người dùng yêu cầu,
+Khang vẫn là người review/merge. Không đổi recipe hoặc tạo thêm GPU run.
+
+\textbf{Files/artifacts.} Chốt report/handoff tuần8 và README; bốn notebook source,
+builder/runtime/auditor, audit JSON/metric CSV và tests được bàn giao cùng báo cáo này.
+Mười một file trong \code{scripts/week8/dat/} có tổng439379 bytes trước khi cập nhật README
+bàn giao. Kích thước từng source notebook giữ trong \code{DELIVERY.json}; không thêm weights,
+ZIP, source contexts/gold hoặc cache vào Git. Dataset version1 của cả bốn run đã audit đạt.
+
+\textbf{Validation.} Full suite với \code{PYTHONUTF8=1}:173 passed,1 skipped,3 failed.
+Cả10 test mới tuần8 đạt. Ba lỗi là builder NN B1 không khớp notebook và hai test
+ensemble thiếu cell trong PREDICT; chạy lại riêng ba test trên worktree main sạch
+cũng thất bại giống hệt. Đây là lỗi baseline đã có, không sửa công việc tuần6/7 của người khác
+trong nhánh tuần8. \code{git diff --check} đạt; không có TeX engine trong Windows PATH,
+chưa build PDF. Audit4/4 đạt là bằng chứng output file nhỏ và metric recomputation,
+không phải weights/inference mới do agent thực thi.
+
+\textbf{Limitations/next action.} Saved-version URLs/Sheet do Đạt tự quản lý;
+Drive và mở run người khác bằng web chưa được agent xác nhận. Bàn giao branch
+\code{dat-week8} để Khang review/merge; không tự merge main hoặc tuyên bố đủ12 run toàn nhóm.
+
+\subsection*{2026-12-26 --- khang/v0.22.0 --- Khung việc tuần 9 của Khang}
+
+\textbf{Scope.} Thêm khung \code{plan/candidates.md} và report/handoff tuần 9; không chạy tổng duyệt, không đổi code hay data.
+
+\textbf{Files.} \code{plan/candidates.md}, \code{reports/week9/Khang.md}, \code{handoff/week9/khang.md}, báo cáo này.
+
+\textbf{Evidence.} Chỉ văn bản; số dev trong \code{candidates.md} chép từ \code{reports/week8/Khang.md} (chưa đối chiếu \code{metrics.json}).
+
+\textbf{Known limitations.} Tổng duyệt chưa chạy (checkpoint trên Kaggle, data không có trong repo). Mới 4/12 run nên chưa chọn bài nộp. Format nộp và luật Codabench chưa xác nhận. Chưa build PDF (không có TeX engine).
+
+\textbf{Next action.} Chạy PREDICT dev không gold trên Kaggle, điền \code{rehearsal\_1.md}; điền \code{candidates.md} khi đủ run.
+
+\subsection*{2026-12-26 --- khang/v0.22.2 --- Script input không gold và chấm cho tổng duyệt}
+
+\textbf{Scope.} Thêm script độc lập (stdlib, numpy, scipy) tạo dev/test không gold và bản gold từ bundle và \code{split\_manifest}, cùng hàm chấm Spearman/RMSE cho file dự đoán. Không đổi model, split hay recipe.
+
+\textbf{Files.} \code{scripts/week9/khang/REHEARSAL\_DATA\_kaggle.ipynb}, \code{tests/test\_week9\_khang.py}, \code{handoff/week9/khang.md}, báo cáo này.
+
+\textbf{Evidence.} \code{pytest tests/test\_week9\_khang.py}: 1 passed, dùng dữ liệu giả (không còn cột gold/Std trong input; dự đoán hoàn hảo cho Spearman 1, RMSE 0).
+
+\textbf{Known limitations.} Chưa chạy trên bundle thật hay trên Kaggle; tên cột và key \code{partitions} suy ra từ code repo. Định dạng file chấm chính thức chưa xác nhận. Chưa build PDF.
+
+\textbf{Next action.} Chạy \code{make} trên Kaggle, rồi PREDICT với dev không gold và \code{score}.
+
+\subsection*{2026-12-26 --- khang/v0.22.2 --- Spec việc tuần 9 cho Cương}
+
+\textbf{Scope.} Thêm \code{plan/cuong\_week9.md}: Cương hoàn tất NN B1 seed 42/43 rồi tích hợp vào ô trung bình nhiều seed của \code{PREDICT\_kaggle.ipynb}. Chỉ tài liệu kế hoạch; không đổi code hay recipe.
+
+\textbf{Files.} \code{plan/cuong\_week9.md}, báo cáo này.
+
+\textbf{Evidence.} Chỉ văn bản. Tình trạng run của Cương lấy từ handoff trên nhánh \code{origin/cuong/week8} (chưa merge) và từ lời Khang; chưa kiểm trên Kaggle. Tiền tố thư mục trong model ZIP NN B1 chưa kiểm (spec yêu cầu mở ZIP lấy tên thật).
+
+\textbf{Known limitations.} Hạn 20:00 27/12 theo \code{week9.md}, chưa được Cương xác nhận. Chưa build PDF (không có TeX engine).
+
+\textbf{Next action.} Gửi spec cho Cương; chờ xác nhận phần việc và hạn.
+
+
+\subsection*{2026-12-26 --- v0.22.3 --- Cương: dọn hồ sơ tuần8 và tích hợp main}
+
+\textbf{Scope.} Pull origin/main vào nhánh cuong/week8 bằng chế độ không commit. Kết hợp năm nhóm conflict của báo cáo triển khai, giữ changelog và bằng chứng Cương/Khang/Đạt; cập nhật trạng thái bốn run Cương đã có results, không yêu cầu chạy lại. Không tự merge vào main hoặc sửa code peer ngoài nội dung nhận nguyên từ main.
+
+\textbf{Files.} Gỡ reports/week8/Cuong\_review.md và .gitkeep, scripts/week8/cuong/precommit\_review.json, existing\_artifacts.json, failure\_388314365.json. Đây là review trùng, inventory lịch sử và lỗi đã được run thành công thay thế; lịch sử còn trong Git. Rút README về source/provenance/cách tổng hợp hiện hành; cập nhật readiness/validation, report và handoff. Giữ bốn notebooks source, builder/analyzer/tests/protocol, receipts và aggregate CSV.
+
+\textbf{Evidence/tests.} Sau nhận main, suite ban đầu204 passed,8 skipped và1 failed do môi trường local thiếu torch ở test replay mới của Đạt. Bổ sung torch CPU/transformers trong venv bị Git ignore, chạy lại toàn suite:211 passed/2 failed,45/45 test tuần8 đạt, không còn skip. Hai failures thuộc grid tuần7: ZIP bị cố ý sửa gây zlib.error, trong khi test chỉ nhận ValueError/BadZipFile/UnicodeDecodeError; tái hiện cả2 trên snapshot main sạch trong12.23s. Không sửa test hoặc pipeline Đạt; đây không phải lỗi mới do merge. Môi trường actual và chi tiết lưu validation JSON. Các aggregate CSV/results.md và audit bốn run giữ nguyên; không train GPU, tải pretrained weights hoặc tính lại test CI.
+
+\textbf{Artifact.} Hồ sơ readiness/validation v9, protocol week8-cuong-final-test-v1; giữ18 point rows,12 summary rows và3 CSV tổng4,832 bytes. PDF v0.22.3 local ở \code{results/implementation_v0_22_3/}; trạng thái, kích thước và số trang ghi validation JSON. Không commit ZIP/model/predictions/notebook có output; không thay dependency version trong repo.
+
+\textbf{Known limitations.} Merge đã resolve/stage, không còn unmerged entries, chưa commit/push. Full suite chưa xanh do hai lỗi tuần7 có sẵn trên main; giữ nguyên và ghi cho chủ pipeline review. Còn8 peer final sources chưa nhận/kiểm local cho bảng ba seed/CI; model/Drive/Sheet/tổng runtime và group smoke-exception review chưa xác minh. Kế hoạch tuần9 trên main còn ghi NN42/43 chưa chạy; report mới cung cấp kết quả thay cho tiền đề cũ, không sửa phân công hoặc pipeline của người khác.
+
+\textbf{Next action.} Phần resolve đã stage; người dùng commit khi yêu cầu, rồi mở PR để Khang merge. Kèm bằng chứng hai test tuần7 lỗi trên cả main sạch, không ghi suite xanh. Tiếp nhận peer artifacts và hoàn thiện bảng/CI/model handoff; việc PREDICT/ensemble tuần9 làm riêng theo kế hoạch.
+
+
+\subsection*{2026-12-26 --- v0.22.4 --- Cương: gộp metadata tuần8}
+
+\textbf{Scope.} Giảm scripts/week8/cuong từ20 xuống14 file. Gộp delivery, NN validation basis, hai receipts và audit vào artifacts.json; giữ bằng chứng tests/PDF cần thiết trong checks, bỏ readiness trùng với report/handoff. Bảy JSON rời được xóa sau chuyển dữ liệu. Không di chuyển rác sang thư mục khác hoặc xóa bằng chứng source.
+
+\textbf{Files.} Thêm artifacts.json; sửa build\_notebooks.py để đọc NN basis và cập nhật delivery ngay trong hồ sơ chung, bảo toàn receipts/analysis/checks khi chạy lại. Cập nhật test\_week8.py, README, report/handoff và tài liệu này; bỏ links tới JSON đã gỡ. Bốn notebook source, protocol, registry template, analyzer và3 CSV giữ nguyên bytes.
+
+\textbf{Evidence/tests.} Kiểm provenance/basis/audit được chuyển nguyên dữ liệu; hash và size của4 notebook hiện hữu vẫn khớp delivery, số liệu không đổi. Bổ sung regression case chạy lại builder không mất receipts/analysis/checks và không sinh thêm JSON rời. Chạy lại tests tuần8 sau đổi metadata:46 passed trong16.28s, không failed/skip; gồm35 cases Cương và11 cases peer. Có8 cảnh báo pandas fillna từ tiny checkpoint tests, không đổi code peer. Kết quả lưu artifacts.json. Full suite lần tích hợp main trước đó211 passed/2 failed; hai failures grid tuần7 đã tái hiện trên main sạch, không tuyên bố sửa trong lượt gộp này.
+
+\textbf{Artifact.} week8-cuong-artifacts-v1, delivery week8-cuong-notebooks-v4;4 source notebooks368,318 bytes,3 CSV4,832 bytes. Hồ sơ tổng14 file, gồm4 notebooks,2 scripts,1 test,1 README,3 JSON và3 CSV. PDF v0.22.4 local ở \code{results/implementation_v0_22_4/}; kích thước/trạng thái ghi trong checks của artifacts.json. Không tạo model/GPU run mới.
+
+\textbf{Known limitations.} Chưa nhận8 peer final pairs để đủ ba-seed table/CI; model/Drive/Sheet/tổng runtime và group smoke-exception review vẫn mở. Merge main đang chuẩn bị chưa commit/push; lỗi test grid tuần7 thuộc main giữ nguyên và đã ghi bằng chứng.
+
+\textbf{Next action.} Stage hồ sơ gọn cùng phần merge đã resolve, chờ người dùng yêu cầu commit; tiếp nhận peer artifacts và hoàn thiện bảng/CI. Không sinh lại source hiện hữu chỉ vì đổi bố trí metadata.
 
 \end{document}

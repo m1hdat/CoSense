@@ -304,10 +304,24 @@ def test_nn_full_config_no_longer_requires_smoke_url(delivery, tmp_path):
 
 
 def test_delivery_metadata_describes_source_generation_not_training_status(delivery):
-    data = json.loads((delivery/'delivery.json').read_text(encoding='utf-8'))
-    assert data['version'] == 'week8-cuong-notebooks-v3'
+    data = json.loads((delivery/'artifacts.json').read_text(encoding='utf-8'))['notebook_delivery']
+    assert data['version'] == 'week8-cuong-notebooks-v4'
     assert all(row['builder_execution'] == 'generation_only' and not row['outputs_embedded']
-               and row['run_status_source'] == 'readiness.json' for row in data['notebooks'])
+               and row['run_status_source'] == '../../../handoff/week8/cuong.md' for row in data['notebooks'])
+
+
+def test_rebuilding_notebooks_preserves_existing_artifact_evidence(delivery):
+    path = delivery/'artifacts.json'
+    manifest = json.loads(path.read_text(encoding='utf-8'))
+    manifest.update(receipts={'fixture_only': 'retained'}, analysis={'accepted_final_run_pairs': 0},
+                    checks={'fixture_only': True})
+    path.write_text(json.dumps(manifest), encoding='utf-8')
+    notebooks.build(delivery)
+    rebuilt = json.loads(path.read_text(encoding='utf-8'))
+    for key in ('receipts', 'analysis', 'checks', 'nn_b1_validation'):
+        assert rebuilt[key] == manifest[key]
+    assert {p.name for p in delivery.glob('*.json')} == {'artifacts.json'}
+
 
 
 @pytest.mark.parametrize('problem', ['seed', 'smoke', 'test', 'split_seed', 'lr'])

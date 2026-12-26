@@ -1,0 +1,51 @@
+{
+  "version": "week8-dat-seed44-v1",
+  "source_main": "ae0032f",
+  "notebooks": [
+    {
+      "name": "01_NN_B1_DeBERTa_seed44_FINAL.ipynb",
+      "bytes": 97294,
+      "sha256": "0cddd34e5af4668709370f2585107d662ccd65969c2856d0bed33f7cab4b81e3"
+    },
+    {
+      "name": "02_NN_B2_DeBERTa_seed44_FINAL.ipynb",
+      "bytes": 97294,
+      "sha256": "d448bbdf0e776defb4e8b44102fad2b9336bf39181528f7d60cff32c9728c347"
+    },
+    {
+      "name": "03_PV_B1_BERT_seed44_FINAL.ipynb",
+      "bytes": 96783,
+      "sha256": "cf304a81947a5d2b23cd27452b7b65e814457c7e9e12d993e92f32bf8249dde0"
+    },
+    {
+      "name": "04_PV_B2_BERT_seed44_FINAL.ipynb",
+      "bytes": 96783,
+      "sha256": "9810371410b21e378840b3024a5eb0fec9dc253fb8ea1fc4b7796031aa84e6ea"
+    }
+  ],
+  "input_dataset": "minhdat27/cosense-data",
+  "gpu_runs_performed": false,
+  "pretrained_replay_performed": false,
+  "checks": {
+    "new_tests_passed": 10,
+    "related_tests_passed": 11,
+    "real_dataset_manifest_gate": "NN2479/504/507; PV1100/231/236",
+    "builder_byte_reproducible": true,
+    "json_and_code_syntax_valid": true,
+    "latex_build": "unavailable: no engine in Windows PATH"
+  },
+  "delivery_phase": "Source generation before user GPU runs; current results in OUTPUT_AUDIT.json",
+  "publication_checks": {
+    "branch": "dat-week8",
+    "full_suite": {
+      "passed": 173,
+      "failed": 3,
+      "skipped": 1
+    },
+    "new_week8_tests_passed": 10,
+    "baseline_three_failures_reproduced_on_clean_main": true,
+    "output_audit_passed": 4,
+    "saved_version_links_owner": "Dat maintains in experiments Sheet",
+    "weights_or_private_contexts_in_git": false
+  }
+}

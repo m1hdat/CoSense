@@ -49,7 +49,7 @@ Chạy smoke B1 DeBERTa NN trước 12 run cuối. Vấn đề → có thể B1 
 
 ## 6. Smoke B1 DeBERTa-v3 NN (24/12)
 
-Nguồn: log và notebook tải về từ [Kaggle](https://www.kaggle.com/code/thaonguyencute/smoke-b1-debrta-nn) (không có scriptVersionId, chưa biết là Version nào). NN, B1, seed 42, `SMOKE=True`, `microsoft/deberta-v3-base`, `EVALUATE_LOCAL_TEST=False`. Môi trường: Tesla T4, torch 2.11.0+cu130, transformers 5.20.2.
+Nguồn: log và notebook tải về từ [Kaggle](https://www.kaggle.com/code/thaonguyencute/smoke-b1-debrta-nn) (saved version: https://www.kaggle.com/code/thaonguyencute/smoke-b1-debrta-nn?scriptVersionId=387345505, Khang cung cấp 25/12; đối chiếu notebook tải về 25/12: là bản cũ, khác bản repo ở guard dtype và tên file xuất). NN, B1, seed 42, `SMOKE=True`, `microsoft/deberta-v3-base`, `EVALUATE_LOCAL_TEST=False`. Môi trường: Tesla T4, torch 2.11.0+cu130, transformers 5.20.2.
 
 | Mục | Kết quả |
 |---|---|

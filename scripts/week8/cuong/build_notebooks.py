@@ -58,7 +58,7 @@ if (TASK, MODEL, SEED, SPLIT_SEED) != {(task, model, seed, 42)!r} or CONFIG != {
     raise ValueError('Run identity or training config differs from frozen week-8 recipe')
 '''
             if task == 'nn':
-                evidence = json.loads((HERE/'nn_b1_validation.json').read_text(encoding='utf-8'))
+                evidence = json.loads((HERE/'artifacts.json').read_text(encoding='utf-8'))['nn_b1_validation']
                 for index in [6, 7, 8]:
                     payload = ''.join(original['cells'][index]['source']).encode('utf-8')
                     if hashlib.sha256(payload).hexdigest() != evidence['core_cells_sha256'][str(index)]:
@@ -158,10 +158,16 @@ print('WEEK8_FINAL_OUTPUTS_READY', _final)
                 bytes=path.stat().st_size, sha256=digest(path),
                 source_notebook=str(source_path.relative_to(ROOT)), source_sha256=digest(source_path),
                 builder_execution='generation_only', outputs_embedded=False,
-                run_status_source='readiness.json', nn_repo_smoke_required=False,
-                validation_basis='nn_b1_validation.json' if task == 'nn' else 'existing_approved_BERT_configuration'))
-    write_json(output/'delivery.json', dict(version='week8-cuong-notebooks-v3',
-        recipe_sha256=policy['recipe_sha256'], notebooks=deliveries))
+                run_status_source='../../../handoff/week8/cuong.md', nn_repo_smoke_required=False,
+                validation_basis='artifacts.json#nn_b1_validation' if task == 'nn' else 'existing_approved_BERT_configuration'))
+    manifest_path = output/'artifacts.json'
+    manifest = (json.loads(manifest_path.read_text(encoding='utf-8'))
+                if manifest_path.exists() else dict(version='week8-cuong-artifacts-v1'))
+    manifest['nn_b1_validation'] = evidence
+    manifest['notebook_delivery'] = dict(version='week8-cuong-notebooks-v4',
+        recipe_sha256=policy['recipe_sha256'], notebooks=deliveries)
+    # Rebuilding source must not discard received results or validation evidence.
+    write_json(manifest_path, manifest)
     return deliveries
 
 
