@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.22.1}
+\rhead{Implementation Report v0.22.2}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.22.1 --- Cập nhật lần cuối: 26/12/2026}
+\date{Phiên bản 0.22.2 --- Cập nhật lần cuối: 26/12/2026}
 
 \begin{document}
 \maketitle
@@ -1797,7 +1797,7 @@ Drive và mở run người khác bằng web chưa được agent xác nhận. B
 
 \textbf{Next action.} Chạy PREDICT dev không gold trên Kaggle, điền \code{rehearsal\_1.md}; điền \code{candidates.md} khi đủ run.
 
-\subsection*{2026-12-26 --- khang/v0.22.1 --- Script input không gold và chấm cho tổng duyệt}
+\subsection*{2026-12-26 --- khang/v0.22.2 --- Script input không gold và chấm cho tổng duyệt}
 
 \textbf{Scope.} Thêm script độc lập (stdlib, numpy, scipy) tạo dev/test không gold và bản gold từ bundle và \code{split\_manifest}, cùng hàm chấm Spearman/RMSE cho file dự đoán. Không đổi model, split hay recipe.
 
@@ -1808,5 +1808,17 @@ Drive và mở run người khác bằng web chưa được agent xác nhận. B
 \textbf{Known limitations.} Chưa chạy trên bundle thật hay trên Kaggle; tên cột và key \code{partitions} suy ra từ code repo. Định dạng file chấm chính thức chưa xác nhận. Chưa build PDF.
 
 \textbf{Next action.} Chạy \code{make} trên Kaggle, rồi PREDICT với dev không gold và \code{score}.
+
+\subsection*{2026-12-26 --- khang/v0.22.2 --- Spec việc tuần 9 cho Cương}
+
+\textbf{Scope.} Thêm \code{plan/cuong\_week9.md}: Cương hoàn tất NN B1 seed 42/43 rồi tích hợp vào ô trung bình nhiều seed của \code{PREDICT\_kaggle.ipynb}. Chỉ tài liệu kế hoạch; không đổi code hay recipe.
+
+\textbf{Files.} \code{plan/cuong\_week9.md}, báo cáo này.
+
+\textbf{Evidence.} Chỉ văn bản. Tình trạng run của Cương lấy từ handoff trên nhánh \code{origin/cuong/week8} (chưa merge) và từ lời Khang; chưa kiểm trên Kaggle. Tiền tố thư mục trong model ZIP NN B1 chưa kiểm (spec yêu cầu mở ZIP lấy tên thật).
+
+\textbf{Known limitations.} Hạn 20:00 27/12 theo \code{week9.md}, chưa được Cương xác nhận. Chưa build PDF (không có TeX engine).
+
+\textbf{Next action.} Gửi spec cho Cương; chờ xác nhận phần việc và hạn.
 
 \end{document}
