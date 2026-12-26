@@ -98,7 +98,8 @@
         "best_checkpoint_present_exporter_reported": true,
         "model_weights_independently_verified": false,
         "repo_smoke_saved_version_url": null,
-        "repo_smoke_pass_independently_verified": false
+        "repo_smoke_pass_independently_verified": false,
+        "validation_basis": null
       }
     },
     {
@@ -156,7 +157,8 @@
         "best_checkpoint_present_exporter_reported": true,
         "model_weights_independently_verified": false,
         "repo_smoke_saved_version_url": null,
-        "repo_smoke_pass_independently_verified": false
+        "repo_smoke_pass_independently_verified": false,
+        "validation_basis": null
       }
     }
   ],
@@ -229,7 +231,7 @@
   "source_url_access_verified": false,
   "model_weights_verified": false,
   "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
-  "analysis_code_sha256": "c5763f02699e8cfdd82ede3fa33c3ecd6f9585eba87e68d400f82e2271986dc5",
+  "analysis_code_sha256": "698c3b75542c08fc0bef6fc7b9cc50909b56ed79ef662924e3164172939ecac2",
   "protocol": "week8-cuong-final-test-v1",
   "analysis_environment": {
     "python": "3.14.4",

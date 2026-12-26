@@ -44,11 +44,6 @@ def test_delivery_preserves_training_code_and_executes_correct_seed(delivery, tm
     assert all(not c.get('outputs') and c.get('execution_count') is None for c in nb['cells'] if c['cell_type'] == 'code')
     config = ''.join(nb['cells'][4]['source'])
     config = config.replace("'/kaggle/working/cosense_outputs'", repr(str(tmp_path)))
-    if task == 'nn':
-        with pytest.raises(RuntimeError, match='Wait for Khang'):
-            exec(config, dict(Path=Path, os=os))
-        config = config.replace('NN_B1_SMOKE_SAVED_VERSION_URL = None',
-                                "NN_B1_SMOKE_SAVED_VERSION_URL = 'https://www.kaggle.com/code/test/smoke?scriptVersionId=123'")
     namespace = dict(Path=Path, os=os)
     exec(config, namespace)
     assert namespace['SEED'] == seed and namespace['SPLIT_SEED'] == 42
@@ -56,6 +51,9 @@ def test_delivery_preserves_training_code_and_executes_correct_seed(delivery, tm
     assert namespace['SMOKE'] is False and namespace['EVALUATE_LOCAL_TEST'] is True
     assert nb['metadata']['cosense']['training_seed'] == seed
     assert nb['metadata']['cosense']['internal_test'] is True
+    if task == 'nn':
+        assert namespace['NN_B1_VALIDATION_EVIDENCE']['separate_smoke_run'] is False
+        assert namespace['NN_B1_VALIDATION_EVIDENCE']['core_cells_identical'] is True
 
 
 def test_notebook_manifest_guard_ignores_json_whitespace_but_rejects_other_split(delivery):
@@ -261,13 +259,16 @@ def test_export_cell_produces_a_small_test_zip_with_the_expected_name(delivery, 
     namespace = dict(RUN_ROOT=root, PUBLISH_ROOT=tmp_path, read_bundle=read_bundle, dump=dump,
         WEEK8_PARTITIONS=policy['partitions']['nn'], WEEK8_RUN='nn-synthetic-export',
         WEEK8_RECIPE_SHA256=policy['recipe_sha256'], WEEK8_MANIFEST_SHA256=policy['reference_manifests']['nn'],
-        TASK='nn', MODEL='B1', SEED=43, EVALUATE_LOCAL_TEST=True, SMOKE=False, manifest=manifest)
+        TASK='nn', MODEL='B1', SEED=43, EVALUATE_LOCAL_TEST=True, SMOKE=False, manifest=manifest,
+        NN_B1_VALIDATION_EVIDENCE=dict(mode='synthetic_test_basis', separate_smoke_run=False))
     exec(''.join(nb['cells'][-1]['source']), namespace)
     out = tmp_path/'NN_DeBERTaV3_B1_seed43_full_test_results.zip'
     assert out.read_bytes() == (run/'results_bundle.zip').read_bytes()
     info = json.loads((tmp_path/'NN_DeBERTaV3_B1_seed43_full_FINAL_RUN.json').read_text(encoding='utf-8'))
     assert info['test_results_bytes'] == out.stat().st_size
     assert not info['best_checkpoint_present']  # does not invent checkpoint verification
+    assert info['validation_basis']['mode'] == 'synthetic_test_basis'
+    assert info['repo_smoke_saved_version_url'] is None
 
 
 def test_raw_source_gold_is_checked_separately_from_b0_fitting(final_inputs):
@@ -290,21 +291,36 @@ def test_saved_version_links_support_both_kaggle_hostnames(url, valid):
     assert tables.saved_version(url) is valid
 
 
-def test_nn_smoke_guard_accepts_valid_non_www_link(delivery, tmp_path):
+def test_nn_full_config_no_longer_requires_smoke_url(delivery, tmp_path):
     nb = json.loads((delivery/'NN_DeBERTaV3_B1_seed43_week8_kaggle.ipynb').read_text(encoding='utf-8'))
     config = ''.join(nb['cells'][4]['source']).replace("'/kaggle/working/cosense_outputs'", repr(str(tmp_path)))
-    config = config.replace('NN_B1_SMOKE_SAVED_VERSION_URL = None',
-        "NN_B1_SMOKE_SAVED_VERSION_URL = 'https://kaggle.com/code/test/smoke?scriptVersionId=123'")
+    assert 'Wait for Khang' not in config
+    assert 'NN_B1_SMOKE_SAVED_VERSION_URL' not in config
     namespace = dict(Path=Path, os=os)
     exec(config, namespace)
     assert namespace['SEED'] == 43 and namespace['SPLIT_SEED'] == 42
+    assert namespace['NN_B1_VALIDATION_EVIDENCE']['mode'] == 'audited_full_seed44_same_core_no_separate_smoke'
+    assert namespace['NN_B1_VALIDATION_EVIDENCE']['group_plan_smoke_amendment_verified'] is False
 
 
 def test_delivery_metadata_describes_source_generation_not_training_status(delivery):
     data = json.loads((delivery/'delivery.json').read_text(encoding='utf-8'))
-    assert data['version'] == 'week8-cuong-notebooks-v2'
+    assert data['version'] == 'week8-cuong-notebooks-v3'
     assert all(row['builder_execution'] == 'generation_only' and not row['outputs_embedded']
                and row['run_status_source'] == 'readiness.json' for row in data['notebooks'])
+
+
+@pytest.mark.parametrize('problem', ['seed', 'smoke', 'test', 'split_seed', 'lr'])
+def test_skipping_smoke_keeps_final_recipe_guards(delivery, tmp_path, problem):
+    nb = json.loads((delivery/'NN_DeBERTaV3_B1_seed42_week8_kaggle.ipynb').read_text(encoding='utf-8'))
+    config = ''.join(nb['cells'][4]['source']).replace("'/kaggle/working/cosense_outputs'", repr(str(tmp_path)))
+    changes = dict(seed=('SEED = 42\n', 'SEED = 44\n'), smoke=('SMOKE = False', 'SMOKE = True'),
+        test=('EVALUATE_LOCAL_TEST = True', 'EVALUATE_LOCAL_TEST = False'),
+        split_seed=('SPLIT_SEED = 42', 'SPLIT_SEED = 43'), lr=('lr=2e-5', 'lr=1e-5'))
+    before, after = changes[problem]
+    config = config.replace(before, after, 1)
+    with pytest.raises(ValueError):
+        exec(config, dict(Path=Path, os=os))
 
 
 @pytest.mark.parametrize('problem', [None, 'recipe_sha256', 'test_results_sha256'])

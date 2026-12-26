@@ -58,17 +58,14 @@ if (TASK, MODEL, SEED, SPLIT_SEED) != {(task, model, seed, 42)!r} or CONFIG != {
     raise ValueError('Run identity or training config differs from frozen week-8 recipe')
 '''
             if task == 'nn':
-                config += '''# Fill only AFTER Khang confirms PASS for the repo notebook smoke.
-NN_B1_SMOKE_SAVED_VERSION_URL = None
-from urllib.parse import urlparse, parse_qs
-_smoke = urlparse(NN_B1_SMOKE_SAVED_VERSION_URL or '')
-_version = parse_qs(_smoke.query).get('scriptVersionId', [''])[0]
-if (_smoke.scheme != 'https' or _smoke.netloc not in {'kaggle.com', 'www.kaggle.com'}
-        or not _smoke.path.startswith('/code/') or len(_smoke.path.strip('/').split('/')) < 3
-        or not _version.isdigit()
-        or int(_version) < 1):
-    raise RuntimeError('Wait for Khang repo-smoke PASS; then enter its saved-version URL')
-'''
+                evidence = json.loads((HERE/'nn_b1_validation.json').read_text(encoding='utf-8'))
+                for index in [6, 7, 8]:
+                    payload = ''.join(original['cells'][index]['source']).encode('utf-8')
+                    if hashlib.sha256(payload).hexdigest() != evidence['core_cells_sha256'][str(index)]:
+                        raise ValueError('NN core changed: recheck full-seed44 validation basis before rebuilding')
+                config += ('\n# Separate smoke omitted: matching full seed44 core already audited.\n'
+                           '# No claim that a new Khang repo smoke passed.\n'
+                           f'NN_B1_VALIDATION_EVIDENCE = {evidence!r}\n')
             nb['cells'][4]['source'] = config.splitlines(keepends=True)
             data_cell = ''.join(nb['cells'][10]['source'])
             data_cell += '''\n# Compare manifest content, allowing harmless JSON whitespace differences.
@@ -88,6 +85,10 @@ if (_manifest_identity != WEEK8_MANIFEST_SHA256
                 'Save & Run All trên GPU + Internet. Giữ `best.pt`, tokenizer, encoder_config và config;\n',
                 'tải cả dev results ZIP và test results ZIP riêng ở cuối. Không đưa `resume.pt` lên Drive.\n',
             ]
+            if task == 'nn':
+                nb['cells'][0]['source'][3] = (
+                    'NN B1: bỏ smoke riêng; dùng full seed44 của Đạt đã audit và source core trùng khớp. '
+                    'Không cần nhập URL smoke; không tuyên bố đã chạy smoke mới.\n')
             nb['cells'][3]['source'] = [
                 '## 2. Cấu hình final run đã khóa\n',
                 f'\nChỉ chạy {task.upper()} {family} {model}, seed {seed}; không đổi TASK, model, seed hoặc hyperparameters.\n',
@@ -133,6 +134,10 @@ _final = dict(version='week8-final-run-v1', run=WEEK8_RUN,
 dump(PUBLISH_ROOT / f'{_prefix}_FINAL_RUN.json', _final)
 print('WEEK8_FINAL_OUTPUTS_READY', _final)
 '''
+            if task == 'nn':
+                export = export.replace("dump(PUBLISH_ROOT / f'{_prefix}_FINAL_RUN.json', _final)",
+                    "_final['validation_basis'] = NN_B1_VALIDATION_EVIDENCE\n"
+                    "dump(PUBLISH_ROOT / f'{_prefix}_FINAL_RUN.json', _final)")
             nb['cells'].append(dict(cell_type='code', metadata={}, execution_count=None,
                                     outputs=[], source=export.splitlines(keepends=True)))
             nb['metadata'].setdefault('cosense', {}).update(
@@ -153,8 +158,9 @@ print('WEEK8_FINAL_OUTPUTS_READY', _final)
                 bytes=path.stat().st_size, sha256=digest(path),
                 source_notebook=str(source_path.relative_to(ROOT)), source_sha256=digest(source_path),
                 builder_execution='generation_only', outputs_embedded=False,
-                run_status_source='readiness.json', nn_repo_smoke_required=task == 'nn'))
-    write_json(output/'delivery.json', dict(version='week8-cuong-notebooks-v2',
+                run_status_source='readiness.json', nn_repo_smoke_required=False,
+                validation_basis='nn_b1_validation.json' if task == 'nn' else 'existing_approved_BERT_configuration'))
+    write_json(output/'delivery.json', dict(version='week8-cuong-notebooks-v3',
         recipe_sha256=policy['recipe_sha256'], notebooks=deliveries))
     return deliveries
 

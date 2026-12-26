@@ -1,0 +1,24 @@
+{
+  "version": "week8-nn-config-failure-v1",
+  "observed_on": "2026-12-26",
+  "saved_version_url": "https://www.kaggle.com/code/azoncx/nn-b2/log?scriptVersionId=388314365",
+  "fetched_from": "https://www.kaggle.com/kernels/scriptcontent/388314365/download",
+  "actual_identity": {
+    "task": "nn",
+    "model": "B1",
+    "seed": 42,
+    "smoke": false,
+    "evaluate_local_test": true
+  },
+  "failed_cell_index": 4,
+  "exception_type": "RuntimeError",
+  "exception_message": "Wait for Khang repo-smoke PASS; then enter its saved-version URL",
+  "training_cell_executed": false,
+  "data_and_core_cells_executed": false,
+  "downloaded_notebook": "results/week8_failure_388314365/failed_notebook.ipynb",
+  "source_bytes": 85293,
+  "source_sha256": "95ff4ebfa4a2810167f131a12cdd776bb746b9e9d2572e0d81c1128157144177",
+  "cause": "Old local notebook still required a repo smoke URL; skipping smoke had not yet been implemented in delivered files",
+  "fix": "Remove only smoke-URL gate for Cuong NN B1 copies; pin matching audited seed44 core as validation basis",
+  "neural_training_performed_by_agent": false
+}

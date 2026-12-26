@@ -1,5 +1,7 @@
 # Tuần 8 — rà soát trước commit của Cương (25/12)
 
+**Cập nhật26/12:** đây là snapshot trước commit25/12. Main đã có bản final Khang/Đạt và audit NN B1 seed44. Sau run388314365 dừng ở guard smoke, hai NN notebooks Cương đã bỏ guard URL, dùng peer full cùng core làm validation thay smoke riêng. [Trạng thái mới](Cuong.md), [failure metadata](../../scripts/week8/cuong/failure_388314365.json). Không coi các blockers dưới đây là trạng thái mới của bản FINAL trên main.
+
 **Kết luận:** phần Cương có thể bàn giao bằng commit tiến độ sau các kiểm tra local; **không ghi tuần 8 đã hoàn thành**. PV B2 seed42/43 đã kiểm results, còn NN B1 và các group slots. Không sửa notebook dùng chung, recipe hoặc pipeline người khác trong lượt rà soát này.
 
 ## Nội bộ đã kiểm và sửa

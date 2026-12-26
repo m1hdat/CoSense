@@ -1,14 +1,14 @@
 {
-  "version": "week8-cuong-validation-v4",
-  "observed_on": "2026-12-25",
+  "version": "week8-cuong-validation-v6",
+  "observed_on": "2026-12-26",
   "suite": {
-    "passed": 190,
+    "passed": 195,
     "skipped": 4,
-    "seconds": 68.97
+    "seconds": 73.26
   },
   "week8_targeted": {
-    "passed": 29,
-    "seconds": 8.0
+    "passed": 34,
+    "scope": "included in full suite"
   },
   "analysis_environment": {
     "numpy": "2.5.5",
@@ -18,15 +18,15 @@
   },
   "compiler": "Tectonic 0.17.0",
   "notebook_deliveries_checked": 4,
-  "notebook_bytes": 366798,
+  "notebook_bytes": 368318,
   "shared_data_model_training_metric_cells_unchanged": true,
   "source_python_and_notebook_ast": "PASS",
   "audit_code_link": "PASS",
   "markdown_relative_links": "PASS",
   "pdf": {
-    "path": "results/implementation_v0_16_8/IMPLEMENTATION_REPORT.pdf",
-    "bytes": 285379,
-    "pages": 47,
+    "path": "results/implementation_v0_16_10/IMPLEMENTATION_REPORT.pdf",
+    "bytes": 290747,
+    "pages": 48,
     "build": "PASS",
     "missing_glyphs": false,
     "layout_warnings": true
@@ -40,13 +40,19 @@
   "real_data_checks": "PASS",
   "aggregate_recomputation": "PASS",
   "analysis_code_unchanged_since_preparation": false,
-  "suite_scope": "Full repository and week8 cases rerun after precommit URL, marker and report/provenance changes",
-  "artifact_validation": "scripts/week8/cuong/received_pv_sources.json",
+  "suite_scope": "Full suite after fixing config failure388314365 and replacing smoke-URL gate by pinned full-seed44 validation basis",
+  "artifact_validation": "scripts/week8/cuong/audit.json",
   "training_model_metric_cells_unchanged": true,
   "numeric_csvs_byte_identical_after_review": true,
   "formal_week8_completion_certified": false,
   "review": "scripts/week8/cuong/precommit_review.json",
   "audit_schema": "week8-cuong-test-audit-v2",
-  "delivery_schema": "week8-cuong-notebooks-v2",
-  "publication_update": "Documentation-only handoff update; prior190/4 suite retained"
+  "delivery_schema": "week8-cuong-notebooks-v3",
+  "failure_source_read": true,
+  "failed_run_stage": "configuration_before_training",
+  "new_neural_training_executed": false,
+  "nn_separate_smoke_run": false,
+  "nn_full_seed44_core_match_verified": true,
+  "failure_diagnosis": "scripts/week8/cuong/failure_388314365.json",
+  "publication_update": "Delegated-run handoff documentation only;195/4 suite from guard fix retained"
 }

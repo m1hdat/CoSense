@@ -172,7 +172,8 @@ def inspect_final_marker(path, test_path, slot, policy):
         best_checkpoint_present_exporter_reported=marker.get('best_checkpoint_present'),
         model_weights_independently_verified=False,
         repo_smoke_saved_version_url=marker.get('repo_smoke_saved_version_url'),
-        repo_smoke_pass_independently_verified=False)
+        repo_smoke_pass_independently_verified=False,
+        validation_basis=marker.get('validation_basis'))
 
 
 def read_catalog(inputs_path, policy):

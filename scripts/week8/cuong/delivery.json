@@ -1,5 +1,5 @@
 {
-  "version": "week8-cuong-notebooks-v2",
+  "version": "week8-cuong-notebooks-v3",
   "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
   "notebooks": [
     {
@@ -14,7 +14,8 @@
       "builder_execution": "generation_only",
       "outputs_embedded": false,
       "run_status_source": "readiness.json",
-      "nn_repo_smoke_required": false
+      "nn_repo_smoke_required": false,
+      "validation_basis": "existing_approved_BERT_configuration"
     },
     {
       "task": "pv",
@@ -28,35 +29,38 @@
       "builder_execution": "generation_only",
       "outputs_embedded": false,
       "run_status_source": "readiness.json",
-      "nn_repo_smoke_required": false
+      "nn_repo_smoke_required": false,
+      "validation_basis": "existing_approved_BERT_configuration"
     },
     {
       "task": "nn",
       "model": "B1",
       "seed": 42,
       "notebook": "NN_DeBERTaV3_B1_seed42_week8_kaggle.ipynb",
-      "bytes": 92069,
-      "sha256": "c47eebed1ee7d8d766e82761c53be544e6a48b74f6ced23a43d5259ef582c597",
+      "bytes": 92865,
+      "sha256": "13570934e13c11bb7be991f57f69d9978e24ef12a7eb1145ffc080b095812247",
       "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
       "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
       "builder_execution": "generation_only",
       "outputs_embedded": false,
       "run_status_source": "readiness.json",
-      "nn_repo_smoke_required": true
+      "nn_repo_smoke_required": false,
+      "validation_basis": "nn_b1_validation.json"
     },
     {
       "task": "nn",
       "model": "B1",
       "seed": 43,
       "notebook": "NN_DeBERTaV3_B1_seed43_week8_kaggle.ipynb",
-      "bytes": 92069,
-      "sha256": "89e23b515a4e24d5a91a748a31557ebca1b39c1f3a4f28b410911324cf3d4376",
+      "bytes": 92793,
+      "sha256": "d4bd8edd7a1a6636079cc27e2370cfd3c9ca16ee75be7ee09f1ad648ca661d14",
       "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
       "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
       "builder_execution": "generation_only",
       "outputs_embedded": false,
       "run_status_source": "readiness.json",
-      "nn_repo_smoke_required": true
+      "nn_repo_smoke_required": false,
+      "validation_basis": "nn_b1_validation.json"
     }
   ]
 }

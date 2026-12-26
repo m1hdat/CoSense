@@ -1,0 +1,24 @@
+{
+  "version": "week8-nn-b1-validation-v1",
+  "observed_on": "2026-12-26",
+  "mode": "audited_full_seed44_same_core_no_separate_smoke",
+  "peer_task": "nn",
+  "peer_model": "B1",
+  "peer_seed": 44,
+  "peer_status": "PASS_SMALL_FILE_AUDIT",
+  "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+  "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+  "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+  "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+  "dataset_version": 1,
+  "core_cells_sha256": {
+    "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+    "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+    "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+  },
+  "core_cells_identical": true,
+  "separate_smoke_run": false,
+  "independent_peer_weights_loaded": false,
+  "group_plan_smoke_amendment_verified": false,
+  "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+}

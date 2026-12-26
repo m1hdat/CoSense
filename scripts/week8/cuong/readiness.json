@@ -1,6 +1,6 @@
 {
-  "version": "week8-cuong-readiness-v4",
-  "observed_on": "2026-12-25",
+  "version": "week8-cuong-readiness-v6",
+  "observed_on": "2026-12-26",
   "branch": "cuong/week8",
   "final_recipe_merged": true,
   "final_recipe_approved_by": "khang",
@@ -13,33 +13,29 @@
   "group_expected_final_pairs": 12,
   "internal_test_evaluated": true,
   "bootstrap_executed": false,
-  "state": "PV_TWO_SEEDS_VERIFIED_WAITING_NN_SMOKE_AND_REMAINING_RUNS",
+  "state": "NN_CONFIG_FAILURE_FIXED_READY_FULL_NO_SEPARATE_SMOKE",
   "old_artifact_inventory": "scripts/week8/cuong/existing_artifacts.json",
   "old_archives_checked": 22,
   "old_dev_sources_are_not_final_test": true,
-  "analysis_output": "results/week8_cuong_precommit_20261225",
+  "analysis_output": "results/week8_cuong_nn_guard_fix_20261226",
   "tests": {
     "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 .runtime/week7-venv/bin/python -m pytest -q -p no:cacheprovider scripts/week8/cuong/test_week8.py tests",
-    "passed": 190,
+    "passed": 195,
     "skipped": 4,
-    "week8_cases": 29,
+    "week8_cases": 34,
     "skips": "Optional checkpoint/grid training tests require torch/transformers",
-    "scope": "Full repository plus week8 tests rerun after precommit guard/marker/render changes"
+    "scope": "Full repository and34 week8 cases after removing smoke URL gate; shared core unchanged"
   },
   "blockers": [
-    "Shared NN B2 source rejects test in config/preprocessing/train guards and calls train(evaluate_test=False); Khang/Dat must prepare final copies",
-    "Shared NN B1 source rejects seed44; Dat must prepare seed44 copy",
-    "Khang NN B1 repo-smoke PASS saved version still pending for Cuong NN runs",
-    "Ten group final result pairs still missing here, including two NN B1 runs of Cuong",
-    "PV B1 test absent: B2-minus-B1 CI not available",
-    "Saved-version web contents, checkpoint delivery, Drive/Sheet and total notebook runtime not independently verified"
+    "Two Cuong NN B1 results not received; seed42 prior saved version failed only at old smoke URL gate",
+    "Other group results still require local artifact receipt/verification; main has Dat audited outputs and Khang reported completed runs",
+    "Model delivery/Drive/Sheet/total runtime and full week8 acceptance not independently verified"
   ],
   "remaining": [
-    "Khang/Dat prepare NN final wrappers with assigned seeds and test enabled, preserving locked recipe",
-    "Run Cuong NN B1 seeds42/43 after Khang repo smoke PASS",
-    "Receive the other eight group runs and compute full three-seed tables/paired CI",
-    "Record total notebook runtime and complete checkpoint/Drive/Sheet/peer web check",
-    "Keep this handoff a partial week8 checkpoint; Khang reviews/merges PR"
+    "Import updated NN B1 notebooks into Kaggle and run seed42/43 full; no smoke URL required",
+    "Receive peer final artifacts and compute full paired tables/CI",
+    "Complete checkpoint/Drive/Sheet/runtime evidence",
+    "Record the separate-smoke exception explicitly in team handoff; do not claim new Khang smoke or group plan amendment"
   ],
   "validation": "scripts/week8/cuong/validation.json",
   "implementation_pdf_built": true,
@@ -48,15 +44,30 @@
   "received_pv_sources": "scripts/week8/cuong/received_pv_sources.json",
   "saved_version_urls_received": 2,
   "saved_version_urls_access_verified": 0,
-  "implementation_pdf": "results/implementation_v0_16_8/IMPLEMENTATION_REPORT.pdf",
+  "implementation_pdf": "results/implementation_v0_16_10/IMPLEMENTATION_REPORT.pdf",
   "formal_week8_complete": false,
   "acceptance_scope": "Two results pairs verified; model delivery and formal week completion are not certified",
   "review_report": "reports/week8/Cuong_review.md",
-  "shared_nn_b2_final_notebook_ready": false,
-  "shared_nn_b1_seed44_notebook_ready": false,
   "numerical_csvs_unchanged_after_review": true,
   "final_markers_verified_by_analyzer": 2,
-  "notebook_delivery_version": "week8-cuong-notebooks-v2",
+  "notebook_delivery_version": "week8-cuong-notebooks-v3",
   "ready_for_partial_progress_commit": true,
-  "commit_push_requested_on": "2026-12-25"
+  "commit_push_requested_on": "2026-12-26",
+  "nn_repo_smoke_required_for_cuong": false,
+  "nn_separate_smoke_omitted": true,
+  "nn_validation_basis": "scripts/week8/cuong/nn_b1_validation.json",
+  "nn_failed_saved_version": "https://www.kaggle.com/code/azoncx/nn-b2/log?scriptVersionId=388314365",
+  "nn_failure_stage": "configuration_before_training",
+  "peer_final_wrappers_on_main": true,
+  "peer_nn_b1_seed44_audit_on_main": true,
+  "execution_handoff": {
+    "owner": "cuong",
+    "runner": null,
+    "status": "User will ask another team member; no new run completion verified",
+    "instructions": "scripts/week8/cuong/README.md#7",
+    "seeds": [
+      42,
+      43
+    ]
+  }
 }
