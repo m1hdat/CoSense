@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.22.1}
+\rhead{Implementation Report v0.23.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.22.1 --- Cập nhật lần cuối: 26/12/2026}
+\date{Phiên bản 0.23.0 --- Cập nhật lần cuối: 26/12/2026}
 
 \begin{document}
 \maketitle
@@ -56,7 +56,11 @@
 
 \section{Tóm tắt điều hành}
 
-\paragraph{Trạng thái hiện hành, v0.21.0.}
+\paragraph{PREDICT 3 seed, v0.23.0.}
+\code{notebooks/PREDICT_kaggle.ipynb} nạp checkpoint B2 seed 42/43/44 (NN DeBERTa-v3, PV BERT),
+lấy trung bình và xuất file nộp cho cả hai task. Đã chạy bằng checkpoint thật trên Kaggle T4 và CPU với dev không gold. Chi tiết ở entry v0.23.0 cuối báo cáo.
+
+\paragraph{Trạng thái tuần 8, v0.21.0.}
 Recipe đã được Khang duyệt ở \code{plan/recipe\_final.md}: NN dùng DeBERTa-v3,
 PV dùng BERT, frozen dev 504/231; không gộp với kết quả lịch sử 505/236.
 Bộ \code{scripts/week8/dat/} hiện có đúng bốn notebook standalone seed44,
@@ -76,7 +80,7 @@ Chi tiết và giới hạn ở entry v0.21.0 cuối báo cáo.
 
 \paragraph{Các mốc bằng chứng lịch sử.}
 Các đoạn tiếp theo mô tả những giai đoạn/split trước đây; trạng thái recipe hiện hành
-ở đoạn v0.21.0 phía trên và kế hoạch đã duyệt được ưu tiên khi vận hành tuần8.
+ở hai đoạn phía trên và kế hoạch đã duyệt được ưu tiên khi vận hành tuần8.
 
 Repository hiện có frozen target-disjoint splits cho English noun compounds (NN) và particle verbs (PV), Kaggle data bundle có thể tái tạo, notebook độc lập cho B1/B2, validation cho submission ZIP và đủ bốn pilot full seed 42: NN/PV $\times$ B1/B2. Trên dev NN gồm 505 instances, B2 cải thiện Spearman so với B1 ở cả ModAvg và HeadAvg; B2 giảm RMSE cho ModAvg nhưng tăng nhẹ RMSE cho HeadAvg, đồng thời delta MAE xấu hơn ở cả hai output. Trên dev PV gồm 236 instances, B2 cải thiện đồng thời Spearman, RMSE, delta MAE và có variance correlation dương so với B1. Đây vẫn là bằng chứng một seed; chưa chứng minh lợi ích ổn định qua training seeds.
 
@@ -578,6 +582,7 @@ không có gold/Std, kiểm đúng task/model/seed rồi dùng tokenizer/config/
 Output TSV giữ ID/order, đủ NN hai điểm hoặc PV một điểm hữu hạn và qua validator.
 Hai lần chạy Kaggle lịch sử mất 11,04 giây (NN) và 11,55 giây (PV), tính trích/load
 model, tokenize và inference. Fallback predict bằng run train: NN14 và PV43.
+Từ v0.23.0 notebook chạy ba seed và lấy trung bình; số trên thuộc bản một seed cũ.
 Kết quả này chưa phải official-test/scorer parity; state submission chính thức bên dưới vẫn còn dở.
 
 Đối chiếu CodaBench ngày 12/11/2026 xác nhận:
@@ -1808,5 +1813,30 @@ Drive và mở run người khác bằng web chưa được agent xác nhận. B
 \textbf{Known limitations.} Chưa chạy trên bundle thật hay trên Kaggle; tên cột và key \code{partitions} suy ra từ code repo. Định dạng file chấm chính thức chưa xác nhận. Chưa build PDF.
 
 \textbf{Next action.} Chạy \code{make} trên Kaggle, rồi PREDICT với dev không gold và \code{score}.
+
+\subsection*{2026-12-26 --- dat/v0.23.0 --- PREDICT trung bình 3 seed cho NN và PV}
+
+\textbf{Scope.} PREDICT chạy cả NN (DeBERTa-v3 B2) và PV (BERT B2), seed 42/43/44, lấy trung bình,
+kiểm backbone và xuất hai TSV cùng \code{submission.zip}. Sửa lỗi dtype: ép encoder về float32
+vì cấu hình DeBERTa đã lưu ghi float16. Không đổi recipe, split hay metric.
+
+\textbf{Files.} \code{notebooks/PREDICT_kaggle.ipynb}, \code{scripts/week9/dat/compare_dev_ensemble.py},
+\code{scripts/week9/dat/DEV_ENSEMBLE_COMPARISON.csv},
+\code{scripts/week9/dat/build_notebook.py}, \code{scripts/week9/dat/PREDICT_3SEED_DEV_kaggle.ipynb}, \code{tests/test_week9_dat.py}, \code{docs/RUN_GUIDE.md},
+\code{reports/week9/Dat.md}, \code{handoff/week9/dat.md}, báo cáo này.
+
+\textbf{Evidence.} Notebook chạy trên Kaggle T4 (NN 66 giây, PV 18 giây cho ba seed) và CPU với sáu checkpoint thật và dev không gold: NN 504 dòng, PV 231 dòng,
+đúng ID và thứ tự; trên T4 trùng khớp dự đoán lúc train, trên CPU lệch tối đa 0,000005 (NN) và 0,000004 (PV).
+Dev Spearman/RMSE của trung bình: NN ModAvg 0,5596/0,7371; NN HeadAvg 0,6893/0,6285; PV Avg 0,5211/0,8884.
+RMSE thấp hơn cả ba seed ở mọi output; Spearman PV thấp hơn seed 43 (0,5237). Sáu trên 18 CI bootstrap
+nghiêng về trung bình, đều thuộc NN. Test: 184 passed khi chạy toàn bộ theo 5 nhóm; test thêm sau đó cho notebook chạy ngay cũng qua.
+
+\textbf{Artifact.} \code{en-nn-pred.tsv} và \code{en-pv-pred.tsv} trên dev, nằm trong \code{week9\_dat\_results.zip}, chỉ giữ local, không đưa vào Git.
+Model là version 1 của \code{minhdat27/nn-b2-output} và \code{jamel27/pv-b2-output}.
+
+\textbf{Known limitations.} Chưa nhận link saved version của run Kaggle.
+Checkpoint seed 42/43 lấy từ grid tuần 7, chưa đối chiếu hash với final run tuần 8. Chưa nộp Codabench. Chưa build PDF.
+
+\textbf{Next action.} Đạt bổ sung link saved version; Khang dùng cho tổng duyệt lần 1.
 
 \end{document}
