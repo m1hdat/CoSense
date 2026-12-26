@@ -1,0 +1,316 @@
+{
+  "audited_at": "2026-12-25T16:06:40.749850+00:00",
+  "scope": "Version-pinned small members, source identity, metric recomputation and exported replay evidence; no weights downloaded or independent inference executed.",
+  "passed": 4,
+  "total": 4,
+  "runs": [
+    {
+      "dataset": "minhdat27/nn-b1-deberta-seed44-output",
+      "task": "nn",
+      "model": "B1",
+      "seed": 44,
+      "dataset_version": 1,
+      "dataset_bytes": 3698681423,
+      "status": "PASS_SMALL_FILE_AUDIT",
+      "metrics": [
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 44,
+          "split": "dev",
+          "output": "ModAvg",
+          "rows": 504,
+          "spearman": 0.5235657054398088,
+          "rmse": 0.8786348474426813
+        },
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 44,
+          "split": "dev",
+          "output": "HeadAvg",
+          "rows": 504,
+          "spearman": 0.5939471121352902,
+          "rmse": 0.7837705546930364
+        },
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 44,
+          "split": "test",
+          "output": "ModAvg",
+          "rows": 507,
+          "spearman": 0.54282327868289,
+          "rmse": 1.0352015144497921
+        },
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 44,
+          "split": "test",
+          "output": "HeadAvg",
+          "rows": 507,
+          "spearman": 0.47269919163216967,
+          "rmse": 0.7606505049468035
+        }
+      ],
+      "gpu": "Tesla T4",
+      "elapsed_seconds": 575.8318132830001,
+      "environment": {
+        "device": "Tesla T4",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "python": "3.13.16"
+      },
+      "replay": {
+        "rows": 504,
+        "matches_four_decimals": true,
+        "max_absolute_difference": 8.881784197001252e-16,
+        "fallback_rows": 0,
+        "fallback_matches": true,
+        "checkpoint_reloaded": true,
+        "feature_only_input": true,
+        "test_metrics_computed": false
+      },
+      "original_model_archive_bytes": 737784309,
+      "saved_version_url": null,
+      "metadata_source_match": true,
+      "small_member_inventory_verified": true,
+      "independent_dev_test_metrics_recomputed": true,
+      "checkpoint_present_by_file_listing": true,
+      "weights_downloaded": false,
+      "independent_checkpoint_reload_after_dataset_transfer": false,
+      "working_resume_files": [
+        "cosense_week8_dat/NN_DeBERTaV3_B1_seed44_FINAL/resume.pt"
+      ],
+      "source_small_bytes": 563693
+    },
+    {
+      "dataset": "minhdat27/nn-b2-deberta-seed44",
+      "task": "nn",
+      "model": "B2",
+      "seed": 44,
+      "dataset_version": 1,
+      "dataset_bytes": 3698738978,
+      "status": "PASS_SMALL_FILE_AUDIT",
+      "metrics": [
+        {
+          "task": "nn",
+          "model": "B2",
+          "seed": 44,
+          "split": "dev",
+          "output": "ModAvg",
+          "rows": 504,
+          "spearman": 0.5328315100093931,
+          "rmse": 0.757361333536659
+        },
+        {
+          "task": "nn",
+          "model": "B2",
+          "seed": 44,
+          "split": "dev",
+          "output": "HeadAvg",
+          "rows": 504,
+          "spearman": 0.6564540544410484,
+          "rmse": 0.6661396546231559
+        },
+        {
+          "task": "nn",
+          "model": "B2",
+          "seed": 44,
+          "split": "test",
+          "output": "ModAvg",
+          "rows": 507,
+          "spearman": 0.5437057808516796,
+          "rmse": 0.8993635428742361
+        },
+        {
+          "task": "nn",
+          "model": "B2",
+          "seed": 44,
+          "split": "test",
+          "output": "HeadAvg",
+          "rows": 507,
+          "spearman": 0.5363824518987714,
+          "rmse": 0.744879739875333
+        }
+      ],
+      "gpu": "Tesla T4",
+      "elapsed_seconds": 684.288342474,
+      "environment": {
+        "device": "Tesla T4",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "python": "3.13.16"
+      },
+      "replay": {
+        "rows": 504,
+        "matches_four_decimals": true,
+        "max_absolute_difference": 8.881784197001252e-16,
+        "fallback_rows": 14,
+        "fallback_matches": true,
+        "checkpoint_reloaded": true,
+        "feature_only_input": true,
+        "test_metrics_computed": false
+      },
+      "original_model_archive_bytes": 737861928,
+      "saved_version_url": null,
+      "metadata_source_match": true,
+      "small_member_inventory_verified": true,
+      "independent_dev_test_metrics_recomputed": true,
+      "checkpoint_present_by_file_listing": true,
+      "weights_downloaded": false,
+      "independent_checkpoint_reload_after_dataset_transfer": false,
+      "working_resume_files": [
+        "cosense_week8_dat/NN_DeBERTaV3_B2_seed44_FINAL/resume.pt"
+      ],
+      "source_small_bytes": 566860
+    },
+    {
+      "dataset": "jamel27/pv-b1-bert-seed44",
+      "task": "pv",
+      "model": "B1",
+      "seed": 44,
+      "dataset_version": 1,
+      "dataset_bytes": 2188699856,
+      "status": "PASS_SMALL_FILE_AUDIT",
+      "metrics": [
+        {
+          "task": "pv",
+          "model": "B1",
+          "seed": 44,
+          "split": "dev",
+          "output": "Avg",
+          "rows": 231,
+          "spearman": 0.35633980316014774,
+          "rmse": 1.0368261177827542
+        },
+        {
+          "task": "pv",
+          "model": "B1",
+          "seed": 44,
+          "split": "test",
+          "output": "Avg",
+          "rows": 236,
+          "spearman": 0.3554243100154743,
+          "rmse": 1.035715838373121
+        }
+      ],
+      "gpu": "Tesla T4",
+      "elapsed_seconds": 150.570295666,
+      "environment": {
+        "device": "Tesla T4",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "python": "3.13.16"
+      },
+      "replay": {
+        "rows": 231,
+        "matches_four_decimals": true,
+        "max_absolute_difference": 4.440892098500626e-16,
+        "fallback_rows": 0,
+        "fallback_matches": true,
+        "checkpoint_reloaded": true,
+        "feature_only_input": true,
+        "test_metrics_computed": false
+      },
+      "original_model_archive_bytes": 438456421,
+      "saved_version_url": null,
+      "metadata_source_match": true,
+      "small_member_inventory_verified": true,
+      "independent_dev_test_metrics_recomputed": true,
+      "checkpoint_present_by_file_listing": true,
+      "weights_downloaded": false,
+      "independent_checkpoint_reload_after_dataset_transfer": false,
+      "working_resume_files": [
+        "cosense_week8_dat/PV_BERT_B1_seed44_FINAL/resume.pt"
+      ],
+      "source_small_bytes": 231380
+    },
+    {
+      "dataset": "jamel27/pv-b2-bert-seed44",
+      "task": "pv",
+      "model": "B2",
+      "seed": 44,
+      "dataset_version": 1,
+      "dataset_bytes": 2188711693,
+      "status": "PASS_SMALL_FILE_AUDIT",
+      "metrics": [
+        {
+          "task": "pv",
+          "model": "B2",
+          "seed": 44,
+          "split": "dev",
+          "output": "Avg",
+          "rows": 231,
+          "spearman": 0.48383307167211925,
+          "rmse": 0.916846195797341
+        },
+        {
+          "task": "pv",
+          "model": "B2",
+          "seed": 44,
+          "split": "test",
+          "output": "Avg",
+          "rows": 236,
+          "spearman": 0.6054636643022804,
+          "rmse": 0.8805755518475799
+        }
+      ],
+      "gpu": "Tesla T4",
+      "elapsed_seconds": 288.859062808,
+      "environment": {
+        "device": "Tesla T4",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "python": "3.13.16"
+      },
+      "replay": {
+        "rows": 231,
+        "matches_four_decimals": true,
+        "max_absolute_difference": 4.440892098500626e-16,
+        "fallback_rows": 43,
+        "fallback_matches": true,
+        "checkpoint_reloaded": true,
+        "feature_only_input": true,
+        "test_metrics_computed": false
+      },
+      "original_model_archive_bytes": 438477116,
+      "saved_version_url": null,
+      "metadata_source_match": true,
+      "small_member_inventory_verified": true,
+      "independent_dev_test_metrics_recomputed": true,
+      "checkpoint_present_by_file_listing": true,
+      "weights_downloaded": false,
+      "independent_checkpoint_reload_after_dataset_transfer": false,
+      "working_resume_files": [
+        "cosense_week8_dat/PV_BERT_B2_seed44_FINAL/resume.pt"
+      ],
+      "source_small_bytes": 234906
+    }
+  ]
+}
