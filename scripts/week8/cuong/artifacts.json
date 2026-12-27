@@ -1,0 +1,995 @@
+{
+  "version": "week8-cuong-artifacts-v1",
+  "observed_on": "2026-12-26",
+  "notebook_delivery": {
+    "version": "week8-cuong-notebooks-v4",
+    "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+    "notebooks": [
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 42,
+        "notebook": "PV_BERT_B2_seed42_week8_kaggle.ipynb",
+        "bytes": 91330,
+        "sha256": "2ab07825851f7a4d6f62f4fbf287f250bf237a28e63a661b280bd88886d454ce",
+        "source_notebook": "notebooks/PV_B2_kaggle.ipynb",
+        "source_sha256": "aaed3806c8cf2c3ddf1b9c422544d5d676a025feb72c90f87ae3bea8b43b9efa",
+        "builder_execution": "generation_only",
+        "outputs_embedded": false,
+        "run_status_source": "../../../handoff/week8/cuong.md",
+        "nn_repo_smoke_required": false,
+        "validation_basis": "existing_approved_BERT_configuration"
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 43,
+        "notebook": "PV_BERT_B2_seed43_week8_kaggle.ipynb",
+        "bytes": 91330,
+        "sha256": "a37f9e8ede8ee70e6e48f27b34f6947f18e81ccceb6fc9a07e7a75e7582fe90a",
+        "source_notebook": "notebooks/PV_B2_kaggle.ipynb",
+        "source_sha256": "aaed3806c8cf2c3ddf1b9c422544d5d676a025feb72c90f87ae3bea8b43b9efa",
+        "builder_execution": "generation_only",
+        "outputs_embedded": false,
+        "run_status_source": "../../../handoff/week8/cuong.md",
+        "nn_repo_smoke_required": false,
+        "validation_basis": "existing_approved_BERT_configuration"
+      },
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 42,
+        "notebook": "NN_DeBERTaV3_B1_seed42_week8_kaggle.ipynb",
+        "bytes": 92865,
+        "sha256": "13570934e13c11bb7be991f57f69d9978e24ef12a7eb1145ffc080b095812247",
+        "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
+        "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
+        "builder_execution": "generation_only",
+        "outputs_embedded": false,
+        "run_status_source": "../../../handoff/week8/cuong.md",
+        "nn_repo_smoke_required": false,
+        "validation_basis": "artifacts.json#nn_b1_validation"
+      },
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 43,
+        "notebook": "NN_DeBERTaV3_B1_seed43_week8_kaggle.ipynb",
+        "bytes": 92793,
+        "sha256": "d4bd8edd7a1a6636079cc27e2370cfd3c9ca16ee75be7ee09f1ad648ca661d14",
+        "source_notebook": "notebooks/NN_DeBERTaV3_B1_seed42_kaggle.ipynb",
+        "source_sha256": "5b47925f6400656cd7bac750b636aa5661e1f125d27f1d17e038ff607bccff8a",
+        "builder_execution": "generation_only",
+        "outputs_embedded": false,
+        "run_status_source": "../../../handoff/week8/cuong.md",
+        "nn_repo_smoke_required": false,
+        "validation_basis": "artifacts.json#nn_b1_validation"
+      }
+    ]
+  },
+  "nn_b1_validation": {
+    "version": "week8-nn-b1-validation-v1",
+    "observed_on": "2026-12-26",
+    "mode": "audited_full_seed44_same_core_no_separate_smoke",
+    "peer_task": "nn",
+    "peer_model": "B1",
+    "peer_seed": 44,
+    "peer_status": "PASS_SMALL_FILE_AUDIT",
+    "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+    "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+    "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+    "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+    "dataset_version": 1,
+    "core_cells_sha256": {
+      "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+      "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+      "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+    },
+    "core_cells_identical": true,
+    "separate_smoke_run": false,
+    "independent_peer_weights_loaded": false,
+    "group_plan_smoke_amendment_verified": false,
+    "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+  },
+  "receipts": {
+    "nn": {
+      "version": "week8-nn-received-audit-v1",
+      "observed_on": "2026-12-26",
+      "received_files": 6,
+      "received_run_pairs": 2,
+      "runner": "Cuong; user confirmed Kaggle ran successfully without delegation",
+      "account_from_urls": "azoncx",
+      "input_files": [
+        {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+          "bytes": 140177,
+          "sha256": "5bee6e8b454cbb33033add4e6dc31617c108346ba40f4d9c785b9794c0e10d53"
+        },
+        {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_test_results.zip",
+          "bytes": 139160,
+          "sha256": "d3da7f74a7f36450d3f4bbd8f2618b974c003b709c2b893802fbbfe771b9154b"
+        },
+        {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_FINAL_RUN.json",
+          "bytes": 2103,
+          "sha256": "8caa3f2e1a51e83cf842be917244fe5cc204adf83d4088f8c261849a89b4b1bd"
+        },
+        {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+          "bytes": 140138,
+          "sha256": "974b46f74bdd09fc34deb84d6eb659dbedd8a6faac8c01dec17da43f15c81b75"
+        },
+        {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_test_results.zip",
+          "bytes": 139046,
+          "sha256": "507f136bbca856f7265818b768c424b6ff3d24a74ee828e4aef239fd2b29475c"
+        },
+        {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_FINAL_RUN.json",
+          "bytes": 2103,
+          "sha256": "e72d8d1423076011b57fd5d6c4a335798e2080ff13d826d17ec451368e2f9bfa"
+        }
+      ],
+      "runs": [
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 42,
+          "saved_version_url": "https://www.kaggle.com/code/azoncx/nn-b1/notebook?scriptVersionId=388449663",
+          "url_mapping_source": "user_provided",
+          "saved_version_access_verified": false,
+          "source_download_attempt": "Exact-source access not verified; public retrieval attempt returned HTTP404 and web pages were inaccessible, so source web access is not completion evidence",
+          "runner": "Cuong, user-confirmed self-run",
+          "account_from_url": "azoncx",
+          "gpu": "Tesla T4",
+          "training_seconds": 909.234939755,
+          "training_minutes": 15.153915662583334,
+          "duration_scope": "Training invocation only, not total notebook wall time",
+          "best_epoch_0based": 5,
+          "best_epoch_1based": 6,
+          "completed_epochs": 8,
+          "python": "3.13.16",
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "numpy": "2.1.3",
+            "pandas": "2.3.3",
+            "scipy": "1.16.3"
+          },
+          "preprocessing": {
+            "train": {
+              "rows": 2479,
+              "fallback": 0,
+              "truncated": 0
+            },
+            "dev": {
+              "rows": 504,
+              "fallback": 0,
+              "truncated": 0
+            },
+            "test": {
+              "rows": 507,
+              "fallback": 0,
+              "truncated": 0
+            }
+          },
+          "predictions_constant_within_expression": {
+            "dev": true,
+            "test": true
+          },
+          "final_run_marker": {
+            "filename": "NN_DeBERTaV3_B1_seed42_full_FINAL_RUN.json",
+            "bytes": 2103,
+            "sha256": "8caa3f2e1a51e83cf842be917244fe5cc204adf83d4088f8c261849a89b4b1bd",
+            "identity_recipe_test_digest_verified": true,
+            "best_checkpoint_present_exporter_reported": true,
+            "model_weights_independently_verified": false,
+            "repo_smoke_saved_version_url": null,
+            "repo_smoke_pass_independently_verified": false,
+            "validation_basis": {
+              "version": "week8-nn-b1-validation-v1",
+              "observed_on": "2026-12-26",
+              "mode": "audited_full_seed44_same_core_no_separate_smoke",
+              "peer_task": "nn",
+              "peer_model": "B1",
+              "peer_seed": 44,
+              "peer_status": "PASS_SMALL_FILE_AUDIT",
+              "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+              "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+              "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+              "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+              "dataset_version": 1,
+              "core_cells_sha256": {
+                "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+                "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+                "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+              },
+              "core_cells_identical": true,
+              "separate_smoke_run": false,
+              "independent_peer_weights_loaded": false,
+              "group_plan_smoke_amendment_verified": false,
+              "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+            }
+          },
+          "best_checkpoint_independently_verified": false
+        },
+        {
+          "task": "nn",
+          "model": "B1",
+          "seed": 43,
+          "saved_version_url": "https://www.kaggle.com/code/azoncx/nn-b1/notebook?scriptVersionId=388449836",
+          "url_mapping_source": "user_provided",
+          "saved_version_access_verified": false,
+          "source_download_attempt": "Exact-source access not verified; public retrieval attempt returned HTTP404 and web pages were inaccessible, so source web access is not completion evidence",
+          "runner": "Cuong, user-confirmed self-run",
+          "account_from_url": "azoncx",
+          "gpu": "Tesla T4",
+          "training_seconds": 865.371410328,
+          "training_minutes": 14.4228568388,
+          "duration_scope": "Training invocation only, not total notebook wall time",
+          "best_epoch_0based": 6,
+          "best_epoch_1based": 7,
+          "completed_epochs": 8,
+          "python": "3.13.16",
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "numpy": "2.1.3",
+            "pandas": "2.3.3",
+            "scipy": "1.16.3"
+          },
+          "preprocessing": {
+            "train": {
+              "rows": 2479,
+              "fallback": 0,
+              "truncated": 0
+            },
+            "dev": {
+              "rows": 504,
+              "fallback": 0,
+              "truncated": 0
+            },
+            "test": {
+              "rows": 507,
+              "fallback": 0,
+              "truncated": 0
+            }
+          },
+          "predictions_constant_within_expression": {
+            "dev": true,
+            "test": true
+          },
+          "final_run_marker": {
+            "filename": "NN_DeBERTaV3_B1_seed43_full_FINAL_RUN.json",
+            "bytes": 2103,
+            "sha256": "e72d8d1423076011b57fd5d6c4a335798e2080ff13d826d17ec451368e2f9bfa",
+            "identity_recipe_test_digest_verified": true,
+            "best_checkpoint_present_exporter_reported": true,
+            "model_weights_independently_verified": false,
+            "repo_smoke_saved_version_url": null,
+            "repo_smoke_pass_independently_verified": false,
+            "validation_basis": {
+              "version": "week8-nn-b1-validation-v1",
+              "observed_on": "2026-12-26",
+              "mode": "audited_full_seed44_same_core_no_separate_smoke",
+              "peer_task": "nn",
+              "peer_model": "B1",
+              "peer_seed": 44,
+              "peer_status": "PASS_SMALL_FILE_AUDIT",
+              "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+              "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+              "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+              "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+              "dataset_version": 1,
+              "core_cells_sha256": {
+                "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+                "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+                "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+              },
+              "core_cells_identical": true,
+              "separate_smoke_run": false,
+              "independent_peer_weights_loaded": false,
+              "group_plan_smoke_amendment_verified": false,
+              "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+            }
+          },
+          "best_checkpoint_independently_verified": false
+        }
+      ],
+      "analysis_output": "results/week8_cuong_four_runs_20261226",
+      "checks": {
+        "results_zip_crc_layout": true,
+        "recipe_revision_and_manifest": true,
+        "actual_full_train_dev_test_ids": true,
+        "metadata_history_dev_spearman_checkpoint": true,
+        "published_metric_recomputation": true,
+        "raw_gold_text_link": true,
+        "train_only_b0": true,
+        "final_run_markers": true,
+        "b1_expression_invariance": true,
+        "aggregate_mean_sample_sd_recomputed": true
+      },
+      "local_cuong_result_pairs_verified": 4,
+      "local_group_result_pairs_verified": 4,
+      "expected_group_slots": 12,
+      "saved_version_web_contents_verified": false,
+      "weight_files_loaded": false,
+      "agent_gpu_training_executed": false,
+      "bootstrap_executed": false,
+      "failed_run_replaced": {
+        "old_script_version_id": 388314365,
+        "new_seed42_script_version_id": 388449663,
+        "old_failure": "Configuration guard, no training; superseded by successful artifact receipt"
+      },
+      "delegation_needed": false,
+      "limitations": [
+        "Only two seeds per assigned system; group full three-seed table still pending",
+        "No within-task paired B1/B2 here: no B2-minus-B1 CI computed",
+        "Checkpoint presence is exporter-reported; weights/Drive/Sheet not independently verified",
+        "Training duration is not full notebook runtime",
+        "Exact saved-version source could not be downloaded publicly; URL mapping is user-provided"
+      ]
+    },
+    "pv": {
+      "version": "week8-pv-received-audit-v1",
+      "observed_on": "2026-12-25",
+      "recipe": "week8-cuong-final-test-v1",
+      "received_run_pairs": 2,
+      "received_files": 6,
+      "input_files": [
+        {
+          "filename": "PV_B2_seed42_full_results.zip",
+          "bytes": 61320,
+          "sha256": "2bc7abc70019fbf028749b51a20c403f4299bf99609e2288c21e7d218000a73e"
+        },
+        {
+          "filename": "PV_B2_seed42_full_test_results.zip",
+          "bytes": 62273,
+          "sha256": "24b3e81106360b0f634391ac4abc5b536fa6ec2dacb48603fdcaa48cc98be182"
+        },
+        {
+          "filename": "PV_B2_seed42_full_FINAL_RUN.json",
+          "bytes": 807,
+          "sha256": "abb221b720d4990da245f014f0d506863e3fb51cb6885208c98066c3ccb96fc2"
+        },
+        {
+          "filename": "PV_B2_seed43_full_results.zip",
+          "bytes": 61258,
+          "sha256": "15f2b6c7c1a3473f128734252cd4ccf2fbcd8fb861775a086984eca09c914ac9"
+        },
+        {
+          "filename": "PV_B2_seed43_full_test_results.zip",
+          "bytes": 62191,
+          "sha256": "7923429c902429e8b568165498432556e42dca99342a9147575bdc8dd08cbc54"
+        },
+        {
+          "filename": "PV_B2_seed43_full_FINAL_RUN.json",
+          "bytes": 807,
+          "sha256": "1fdab135b463a65683cafec60201a6772bb43d5a2c22bc91ecc4ce2740b3d69b"
+        }
+      ],
+      "runs": [
+        {
+          "task": "pv",
+          "model": "B2",
+          "seed": 42,
+          "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388007743",
+          "url_mapping_source": "user_provided",
+          "saved_version_access_verified": false,
+          "gpu": "Tesla T4",
+          "training_seconds": 153.50919797200004,
+          "training_minutes": 2.5584866328666673,
+          "duration_scope": "Training invocation only; not total notebook wall time",
+          "best_epoch_0based": 1,
+          "best_epoch_1based": 2,
+          "completed_epochs": 4,
+          "preprocessing": {
+            "train": {
+              "rows": 1100,
+              "fallback": 161,
+              "truncated": 0
+            },
+            "dev": {
+              "rows": 231,
+              "fallback": 43,
+              "truncated": 0
+            },
+            "test": {
+              "rows": 236,
+              "fallback": 31,
+              "truncated": 0
+            }
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "numpy": "2.1.3",
+            "pandas": "2.3.3",
+            "scipy": "1.16.3"
+          },
+          "python": "3.13.16",
+          "marker_identity_recipe_test_digest_verified": true,
+          "exporter_reports_best_checkpoint_present": true,
+          "best_checkpoint_independently_verified": false
+        },
+        {
+          "task": "pv",
+          "model": "B2",
+          "seed": 43,
+          "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388013354",
+          "url_mapping_source": "user_provided",
+          "saved_version_access_verified": false,
+          "gpu": "Tesla T4",
+          "training_seconds": 114.74186119800001,
+          "training_minutes": 1.9123643533,
+          "duration_scope": "Training invocation only; not total notebook wall time",
+          "best_epoch_0based": 0,
+          "best_epoch_1based": 1,
+          "completed_epochs": 3,
+          "preprocessing": {
+            "train": {
+              "rows": 1100,
+              "fallback": 161,
+              "truncated": 0
+            },
+            "dev": {
+              "rows": 231,
+              "fallback": 43,
+              "truncated": 0
+            },
+            "test": {
+              "rows": 236,
+              "fallback": 31,
+              "truncated": 0
+            }
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3",
+            "numpy": "2.1.3",
+            "pandas": "2.3.3",
+            "scipy": "1.16.3"
+          },
+          "python": "3.13.16",
+          "marker_identity_recipe_test_digest_verified": true,
+          "exporter_reports_best_checkpoint_present": true,
+          "best_checkpoint_independently_verified": false
+        }
+      ],
+      "checks": {
+        "results_zip_layout_crc": true,
+        "pinned_recipe_and_revisions": true,
+        "full_manifest_and_actual_ids": true,
+        "dev_test_metadata_history_parity": true,
+        "dev_spearman_checkpoint_history_link": true,
+        "published_metrics_recomputed": true,
+        "raw_source_gold_text_checked": true,
+        "train_only_b0": true,
+        "aggregate_mean_and_sample_sd_recomputed": true
+      },
+      "raw_dataset_filename": "cosense-data.zip",
+      "b0": {
+        "method": "manifest_train_mean",
+        "train_rows": 1100,
+        "train_means": {
+          "Avg": 2.4709274772727277
+        },
+        "source_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+        "fitted_on_dev_or_test": false,
+        "raw_dev_test_gold_text_checked": true
+      },
+      "analysis_environment": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1"
+      },
+      "analysis_output": "results/week8_cuong_pv_test_20261225",
+      "internal_test_evaluated": true,
+      "bootstrap_executed": false,
+      "missing_final_run_slots": 10,
+      "gpu_training_executed_by_agent": false,
+      "saved_version_access": {
+        "attempted": true,
+        "verified": false,
+        "reason": "Both Kaggle saved-version pages were inaccessible through the web tool"
+      },
+      "limitations": [
+        "Only two PV B2 seeds, not a full three-seed result",
+        "B1 test absent: no B2-minus-B1 confidence interval",
+        "best.pt/tokenizer not received or strict-loaded; presence reported by exporter only",
+        "Training seconds do not include full notebook or GPU quota consumption",
+        "No seed, backbone or recipe selection using test scores"
+      ]
+    }
+  },
+  "analysis": {
+    "version": "week8-cuong-test-audit-v2",
+    "state": "PARTIAL_FINAL_RUNS",
+    "accepted_final_run_pairs": 4,
+    "expected_final_run_pairs": 12,
+    "formal_week8_completion_certified": false,
+    "completion_scope": "Result pairs and tables only; model delivery, Drive/Sheet and group sign-off are separate",
+    "internal_test_evaluated_this_analysis": true,
+    "gpu_training_executed_by_analyzer": false,
+    "bootstrap_executed": false,
+    "final_recipe_approved": true,
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 42,
+      "protocol": "cosense-expression-percentile-v1"
+    },
+    "partitions": {
+      "nn": {
+        "train": 2479,
+        "dev": 504,
+        "test": 507
+      },
+      "pv": {
+        "train": 1100,
+        "dev": 231,
+        "test": 236
+      }
+    },
+    "chosen_backbones": {
+      "nn": "DeBERTaV3",
+      "pv": "BERT"
+    },
+    "b0": {
+      "nn": {
+        "method": "manifest_train_mean",
+        "train_rows": 2479,
+        "train_means": {
+          "ModAvg": 3.6867307664380795,
+          "HeadAvg": 3.8949329874949576
+        },
+        "source_sha256": "98ca6db405a5cdea6cebaaed323ef6e50e3ddd2926b908bbfded8badeee8d895",
+        "fitted_on_dev_or_test": false,
+        "raw_dev_test_gold_text_checked": true
+      },
+      "pv": {
+        "method": "manifest_train_mean",
+        "train_rows": 1100,
+        "train_means": {
+          "Avg": 2.4709274772727277
+        },
+        "source_sha256": "492aa8f2393c154e3301267cbe1a8a434e345c7214ec07682a3171e326b31072",
+        "fitted_on_dev_or_test": false,
+        "raw_dev_test_gold_text_checked": true
+      }
+    },
+    "sources": [
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 42,
+        "dev": {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+          "bytes": 140177,
+          "sha256": "5bee6e8b454cbb33033add4e6dc31617c108346ba40f4d9c785b9794c0e10d53"
+        },
+        "test": {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_test_results.zip",
+          "bytes": 139160,
+          "sha256": "d3da7f74a7f36450d3f4bbd8f2618b974c003b709c2b893802fbbfe771b9154b"
+        },
+        "saved_version_url": "https://www.kaggle.com/code/azoncx/nn-b1/notebook?scriptVersionId=388449663",
+        "saved_version_access_verified": false,
+        "model_weights_verified": false,
+        "device": "Tesla T4",
+        "training_seconds": 909.234939755,
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "best_epoch": 5,
+        "completed_epochs": 8,
+        "preprocessing": {
+          "train": {
+            "rows": 2479,
+            "fallback": 0,
+            "truncated": 0
+          },
+          "dev": {
+            "rows": 504,
+            "fallback": 0,
+            "truncated": 0
+          },
+          "test": {
+            "rows": 507,
+            "fallback": 0,
+            "truncated": 0
+          }
+        },
+        "final_run_marker": {
+          "filename": "NN_DeBERTaV3_B1_seed42_full_FINAL_RUN.json",
+          "bytes": 2103,
+          "sha256": "8caa3f2e1a51e83cf842be917244fe5cc204adf83d4088f8c261849a89b4b1bd",
+          "identity_recipe_test_digest_verified": true,
+          "best_checkpoint_present_exporter_reported": true,
+          "model_weights_independently_verified": false,
+          "repo_smoke_saved_version_url": null,
+          "repo_smoke_pass_independently_verified": false,
+          "validation_basis": {
+            "version": "week8-nn-b1-validation-v1",
+            "observed_on": "2026-12-26",
+            "mode": "audited_full_seed44_same_core_no_separate_smoke",
+            "peer_task": "nn",
+            "peer_model": "B1",
+            "peer_seed": 44,
+            "peer_status": "PASS_SMALL_FILE_AUDIT",
+            "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+            "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+            "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+            "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+            "dataset_version": 1,
+            "core_cells_sha256": {
+              "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+              "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+              "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+            },
+            "core_cells_identical": true,
+            "separate_smoke_run": false,
+            "independent_peer_weights_loaded": false,
+            "group_plan_smoke_amendment_verified": false,
+            "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+          }
+        }
+      },
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 43,
+        "dev": {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+          "bytes": 140138,
+          "sha256": "974b46f74bdd09fc34deb84d6eb659dbedd8a6faac8c01dec17da43f15c81b75"
+        },
+        "test": {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_test_results.zip",
+          "bytes": 139046,
+          "sha256": "507f136bbca856f7265818b768c424b6ff3d24a74ee828e4aef239fd2b29475c"
+        },
+        "saved_version_url": "https://www.kaggle.com/code/azoncx/nn-b1/notebook?scriptVersionId=388449836",
+        "saved_version_access_verified": false,
+        "model_weights_verified": false,
+        "device": "Tesla T4",
+        "training_seconds": 865.371410328,
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "best_epoch": 6,
+        "completed_epochs": 8,
+        "preprocessing": {
+          "train": {
+            "rows": 2479,
+            "fallback": 0,
+            "truncated": 0
+          },
+          "dev": {
+            "rows": 504,
+            "fallback": 0,
+            "truncated": 0
+          },
+          "test": {
+            "rows": 507,
+            "fallback": 0,
+            "truncated": 0
+          }
+        },
+        "final_run_marker": {
+          "filename": "NN_DeBERTaV3_B1_seed43_full_FINAL_RUN.json",
+          "bytes": 2103,
+          "sha256": "e72d8d1423076011b57fd5d6c4a335798e2080ff13d826d17ec451368e2f9bfa",
+          "identity_recipe_test_digest_verified": true,
+          "best_checkpoint_present_exporter_reported": true,
+          "model_weights_independently_verified": false,
+          "repo_smoke_saved_version_url": null,
+          "repo_smoke_pass_independently_verified": false,
+          "validation_basis": {
+            "version": "week8-nn-b1-validation-v1",
+            "observed_on": "2026-12-26",
+            "mode": "audited_full_seed44_same_core_no_separate_smoke",
+            "peer_task": "nn",
+            "peer_model": "B1",
+            "peer_seed": 44,
+            "peer_status": "PASS_SMALL_FILE_AUDIT",
+            "source_commit": "492c46949c7c9a40ad70218fd13ffd9c0ab12dbc",
+            "checked_main_commit": "0011557d9714672ca27277d3a5e22b654abbe9ac",
+            "audit_url": "https://github.com/m1hdat/CoSense/blob/492c46949c7c9a40ad70218fd13ffd9c0ab12dbc/scripts/week8/dat/OUTPUT_AUDIT.json",
+            "dataset_ref": "minhdat27/nn-b1-deberta-seed44-output",
+            "dataset_version": 1,
+            "core_cells_sha256": {
+              "6": "10602a4cae81feccb7ba2db9444a7f05d3d93f09d7fa0e689b017317827194fb",
+              "7": "9a55cfb5e207f745fb597d4b7ee411a23f4c9132d8bd59fe9e2fcc2fa5ea2925",
+              "8": "e3a4400ef7e5fba34ea17fec8aeaf9c30992a25a691b8337d6c7543e7870da0c"
+            },
+            "core_cells_identical": true,
+            "separate_smoke_run": false,
+            "independent_peer_weights_loaded": false,
+            "group_plan_smoke_amendment_verified": false,
+            "scope": "Validation basis for Cuong NN B1 seed42/43 after discussion to skip a separate smoke; not a claim that Khang repo smoke passed. Training recipe remains fixed."
+          }
+        }
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 42,
+        "dev": {
+          "filename": "PV_B2_seed42_full_results.zip",
+          "bytes": 61320,
+          "sha256": "2bc7abc70019fbf028749b51a20c403f4299bf99609e2288c21e7d218000a73e"
+        },
+        "test": {
+          "filename": "PV_B2_seed42_full_test_results.zip",
+          "bytes": 62273,
+          "sha256": "24b3e81106360b0f634391ac4abc5b536fa6ec2dacb48603fdcaa48cc98be182"
+        },
+        "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388007743",
+        "saved_version_access_verified": false,
+        "model_weights_verified": false,
+        "device": "Tesla T4",
+        "training_seconds": 153.50919797200004,
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "best_epoch": 1,
+        "completed_epochs": 4,
+        "preprocessing": {
+          "train": {
+            "rows": 1100,
+            "fallback": 161,
+            "truncated": 0
+          },
+          "dev": {
+            "rows": 231,
+            "fallback": 43,
+            "truncated": 0
+          },
+          "test": {
+            "rows": 236,
+            "fallback": 31,
+            "truncated": 0
+          }
+        },
+        "final_run_marker": {
+          "filename": "PV_B2_seed42_full_FINAL_RUN.json",
+          "bytes": 807,
+          "sha256": "abb221b720d4990da245f014f0d506863e3fb51cb6885208c98066c3ccb96fc2",
+          "identity_recipe_test_digest_verified": true,
+          "best_checkpoint_present_exporter_reported": true,
+          "model_weights_independently_verified": false,
+          "repo_smoke_saved_version_url": null,
+          "repo_smoke_pass_independently_verified": false,
+          "validation_basis": null
+        }
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 43,
+        "dev": {
+          "filename": "PV_B2_seed43_full_results.zip",
+          "bytes": 61258,
+          "sha256": "15f2b6c7c1a3473f128734252cd4ccf2fbcd8fb861775a086984eca09c914ac9"
+        },
+        "test": {
+          "filename": "PV_B2_seed43_full_test_results.zip",
+          "bytes": 62191,
+          "sha256": "7923429c902429e8b568165498432556e42dca99342a9147575bdc8dd08cbc54"
+        },
+        "saved_version_url": "https://www.kaggle.com/code/azoncx/pv-b2/notebook?scriptVersionId=388013354",
+        "saved_version_access_verified": false,
+        "model_weights_verified": false,
+        "device": "Tesla T4",
+        "training_seconds": 114.74186119800001,
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.20.2",
+          "tokenizers": "0.23.3",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3",
+          "scipy": "1.16.3"
+        },
+        "best_epoch": 0,
+        "completed_epochs": 3,
+        "preprocessing": {
+          "train": {
+            "rows": 1100,
+            "fallback": 161,
+            "truncated": 0
+          },
+          "dev": {
+            "rows": 231,
+            "fallback": 43,
+            "truncated": 0
+          },
+          "test": {
+            "rows": 236,
+            "fallback": 31,
+            "truncated": 0
+          }
+        },
+        "final_run_marker": {
+          "filename": "PV_B2_seed43_full_FINAL_RUN.json",
+          "bytes": 807,
+          "sha256": "1fdab135b463a65683cafec60201a6772bb43d5a2c22bc91ecc4ce2740b3d69b",
+          "identity_recipe_test_digest_verified": true,
+          "best_checkpoint_present_exporter_reported": true,
+          "model_weights_independently_verified": false,
+          "repo_smoke_saved_version_url": null,
+          "repo_smoke_pass_independently_verified": false,
+          "validation_basis": null
+        }
+      }
+    ],
+    "missing": [
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 44,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 42,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 43,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 44,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "pv",
+        "model": "B1",
+        "seed": 42,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "pv",
+        "model": "B1",
+        "seed": 43,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "pv",
+        "model": "B1",
+        "seed": 44,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 44,
+        "reason": "missing dev_bundle, test_bundle, saved_version_url"
+      }
+    ],
+    "paired_seeds": {},
+    "selection": "Report only: never select model, seed or recipe using test",
+    "summary_rows": 12,
+    "point_rows": 18,
+    "source_url_access_verified": false,
+    "model_weights_verified": false,
+    "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+    "analysis_code_sha256": "698c3b75542c08fc0bef6fc7b9cc50909b56ed79ef662924e3164172939ecac2",
+    "protocol": "week8-cuong-final-test-v1",
+    "analysis_environment": {
+      "python": "3.14.4",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1"
+      }
+    }
+  },
+  "checks": {
+    "prior_suite_after_main_integration": {
+      "passed": 211,
+      "failed": 2,
+      "skipped": 0,
+      "seconds": 84.75
+    },
+    "prior_week8_tests": {
+      "passed": 45,
+      "scope": "Included in full suite: Cuong34, Dat10, Khang1; collect-only confirmed45 total"
+    },
+    "cpu_environment": {
+      "python": "3.14.4",
+      "packages": {
+        "torch": "2.16.0+cpu",
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "pytest": "9.2.0"
+      },
+      "repository_dependencies_modified": false,
+      "pretrained_downloads_enabled": false
+    },
+    "preexisting_failures": {
+      "owner_scope": "week7 Dat grid pipeline",
+      "tests": [
+        "test_nine_real_tiny_model_exports_restore_skip_and_corruption[B1]",
+        "test_nine_real_tiny_model_exports_restore_skip_and_corruption[B2]"
+      ],
+      "exception": "zlib.error: Error -3 while decompressing data: invalid literal/lengths set",
+      "reproduced_on_clean_origin_main": true,
+      "baseline_failed": 2,
+      "baseline_seconds": 12.23,
+      "peer_code_modified": false
+    },
+    "real_artifact_pairs_validated": 4,
+    "final_run_markers_validated": 4,
+    "independent_aggregate_fields_checked": 120,
+    "numeric_csvs_unchanged": true,
+    "gpu_training_executed_by_agent": false,
+    "user_models_loaded": false,
+    "merge": {
+      "remote_main": "d95f6ec88e948f768a6b95348cf442098f2577e9",
+      "unmerged_entries": 0,
+      "conflict_file_resolved": "docs/IMPLEMENTATION_REPORT.tex",
+      "peer_files_identical_to_main": 40,
+      "commit_created": false,
+      "push_executed": false,
+      "git_state": "Main merge resolved and staged at validation time, before user-requested merge commit",
+      "observation_scope": "Precommit validation snapshot; current commit/publication status is determined by Git refs"
+    },
+    "pdf": {
+      "path": "results/implementation_v0_22_4/IMPLEMENTATION_REPORT.pdf",
+      "bytes": 324412,
+      "pages": 55,
+      "build": "PASS",
+      "missing_glyphs": false,
+      "layout_warnings": true
+    },
+    "week8_tests": {
+      "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 .runtime/week7-venv/bin/python -m pytest -q -p no:cacheprovider scripts/week8/cuong/test_week8.py tests/test_week8_dat.py tests/test_week8_khang.py",
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 16.28,
+      "cuong_cases": 35,
+      "scope": "After metadata consolidation; full prior main-integration suite211/2 retained separately"
+    },
+    "consolidation": {
+      "original_metadata_values_preserved": true,
+      "notebooks_and_numeric_csvs_unchanged": true,
+      "directory_file_count": 14,
+      "builder_rebuild_preserves_evidence": "PASS",
+      "current_markdown_links": "PASS"
+    }
+  }
+}
