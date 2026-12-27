@@ -1,0 +1,69 @@
+{
+  "partitions": {
+    "nn": {
+      "train": 2479,
+      "dev": 504,
+      "test": 507
+    },
+    "pv": {
+      "train": 1100,
+      "dev": 231,
+      "test": 236
+    }
+  },
+  "reference_manifests": {
+    "nn": "96296ff399e9c3cd6e23fd80837e1a2ddd0c2c9afb64ecd95e4015e470c6aa1b",
+    "pv": "994eb85304b12feea9c465bfffa36ba7e33d0d93bd10d61d0f4698d3322cf2fa"
+  },
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "chosen_backbones": {
+    "nn": "DeBERTaV3",
+    "pv": "BERT"
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "protocol": "cosense-expression-percentile-v1"
+  },
+  "dataset": "minhdat27/cosense-data",
+  "version": "week8-cuong-final-test-v1",
+  "recorded_on": "2026-12-25",
+  "plan_source": "plan/week8.md",
+  "plan_commit": "d20609b390b972a63ba47a69bd82bbd266455e4b",
+  "recipe_file": "plan/recipe_final.md",
+  "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+  "final_recipe_approved": true,
+  "evaluation_split": "test",
+  "internal_test": "authorized_for_12_final_runs_only",
+  "checkpoint_selection": "dev_spearman",
+  "refit": false,
+  "backbones": {
+    "BERT": {
+      "name": "bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "DeBERTaV3": {
+      "name": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+    }
+  },
+  "fixed_config": {
+    "lr": 2e-05,
+    "batch_size": 8,
+    "accumulation": 2,
+    "epochs": 8,
+    "patience": 2,
+    "max_length": 128,
+    "layer": -1,
+    "fallback": "expression",
+    "smoke": false,
+    "allow_cpu": false,
+    "log_every_batches": 20
+  },
+  "limits": "Internal-test metrics are descriptive reporting only; never select recipe, seed or submission using test. CI is exploratory, unadjusted and conditional on fixed fitted seeds.",
+  "manifest_identity_encoding": "canonical_json_v1: sort_keys=True, ensure_ascii=False, separators=(comma,colon)"
+}
