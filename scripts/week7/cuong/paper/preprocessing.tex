@@ -1,0 +1,24 @@
+\paragraph{Constituent location and fallback.}
+We locate each annotated constituent in the original sentence using
+case-insensitive, word-boundary matching and character offsets. Matching
+allows enumerated irregular forms and conservative regular inflections.
+We retain ordered pairs and require the two noun--noun constituents to
+be separated by whitespace or hyphens. A unique pair is classified as
+\emph{exact} if both surface forms match the annotation and
+\emph{inflection} otherwise. No valid pair is classified as
+\emph{missing}, and multiple valid pairs as \emph{ambiguous}.
+In B2, the matched spans are mapped to token masks in a window of up to
+128 tokens. Unresolved alignment or span tokenization failure triggers
+expression fallback, which retains the row with the lower-cased
+canonical expression as input and logs the fallback reason.
+B1 uses the canonical expression directly.
+
+\paragraph{Preprocessing rates.}
+We divide the number of rows flagged for fallback or truncation by the
+full partition size before any smoke subsampling. On the locked split,
+B2 fallback occurred in 68 of 2,479 NN training rows (2.74\%) and 14 of
+504 NN development rows (2.78\%) with DeBERTa-v3, and 161 of 1,100 PV
+training rows (14.64\%) and 43 of 231 PV development rows (18.61\%) with
+BERT. The counts were identical across training seeds 42, 43, and 44.
+No train or development rows were truncated. B1 uses the canonical
+expression directly and therefore has no sentence-alignment fallback.
