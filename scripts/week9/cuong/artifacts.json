@@ -1,0 +1,541 @@
+{
+  "version": "week9-cuong-artifacts-v3",
+  "observed_on": "2026-12-27",
+  "analysis": {
+    "version": "week9-cuong-dev-v1",
+    "analyzer_sha256": "6207bfd32b6638ca20209f0c6ef0285c8e22840516a626b1299a97108411a747",
+    "recipe_sha256": "7ed33635b91723f456fd16c853645e940dd54b9fe05f991c9f521d1b3183a636",
+    "internal_test_evaluated": false,
+    "inputs": [
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 42,
+        "filename": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+        "bytes": 138810,
+        "sha256": "e81b1724ed7bf2e52d9a2c74cab23389d870c61d99482eca09e5ea6d6034fd4c",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 43,
+        "filename": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+        "bytes": 138775,
+        "sha256": "774b70a2b320f35955882dddba96bcaf7fb83bc8479179dc5af3a5bbfe5b1c5c",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "nn",
+        "model": "B1",
+        "seed": 44,
+        "filename": "NN_DeBERTaV3_B1_seed44_full_results.zip",
+        "bytes": 138589,
+        "sha256": "10316289ba08db82355687a2240a2397d3a3ebaa55822943862d83ec5ab59194",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 42,
+        "filename": "NN_DeBERTaV3_B2_seed42_full_results.zip",
+        "bytes": 157919,
+        "sha256": "2defa271d98849b57d543d65cbebc2fb05ec7b03632d4f02c413db949852ca5b",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 43,
+        "filename": "NN_DeBERTaV3_B2_seed43_full_results.zip",
+        "bytes": 157994,
+        "sha256": "a48a46971cb341c00a30d146f96a1ccd175154b2c6d93e36dc19e4b7340c2260",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "nn",
+        "model": "B2",
+        "seed": 44,
+        "filename": "NN_DeBERTaV3_B2_seed44_full_results.zip",
+        "bytes": 157936,
+        "sha256": "de70b314f9c826f4e59dc98d1cc18391feadbc1f06304ecf47642aa5fa527e95",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 42,
+        "filename": "PV_BERT_B2_seed42_full_results.zip",
+        "bytes": 60656,
+        "sha256": "0934d153d8e3ea9712fb46a845bad0b88e0c23eb45be315899d0083dfcf33f25",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 43,
+        "filename": "PV_BERT_B2_seed43_full_results.zip",
+        "bytes": 60588,
+        "sha256": "5c6ffbb1c7e71f7ffc98f1f0747bd0312183ad7af01176e1aa98029bc9fbc5c3",
+        "source": "week7 grid version1; not a final-run certificate"
+      },
+      {
+        "task": "pv",
+        "model": "B2",
+        "seed": 44,
+        "filename": "PV_BERT_B2_seed44_full_results.zip",
+        "bytes": 60794,
+        "sha256": "fef0e17dc6e68dca9b1398ef66d03213a98a5b0c4d918902b8e817856c753624",
+        "source": "week7 grid version1; not a final-run certificate"
+      }
+    ],
+    "nn_final_dev_parity": {
+      "42": {
+        "final_filename": "NN_DeBERTaV3_B1_seed42_full_results.zip",
+        "final_sha256": "5bee6e8b454cbb33033add4e6dc31617c108346ba40f4d9c785b9794c0e10d53",
+        "maximum_prediction_gap": 0.0,
+        "rows": 504,
+        "verification_scope": "Dev prediction/epoch parity; checkpoint identity recorded separately in artifacts.json"
+      },
+      "43": {
+        "final_filename": "NN_DeBERTaV3_B1_seed43_full_results.zip",
+        "final_sha256": "974b46f74bdd09fc34deb84d6eb659dbedd8a6faac8c01dec17da43f15c81b75",
+        "maximum_prediction_gap": 0.0,
+        "rows": 504,
+        "verification_scope": "Dev prediction/epoch parity; checkpoint identity recorded separately in artifacts.json"
+      }
+    },
+    "annotation_std_rule": ">= train-only output-specific 75th percentile; descriptive convention, not a group-approved threshold",
+    "annotation_std_thresholds": {
+      "nn": {
+        "ModAvg": 1.88562,
+        "HeadAvg": 1.82878
+      },
+      "pv": {
+        "Avg": 1.80278
+      }
+    },
+    "words_rule": "len(context.split()) < 8",
+    "pv_separation_rule": "word character between unique verb/particle spans; ambiguous/missing unresolved",
+    "grouping_system": "B2 mean3, current Dat dev reference; G3 primary/backup not verified",
+    "coverage": {
+      "nn": {
+        "train_rows": 2479,
+        "dev_rows": 504,
+        "train_alignment": {
+          "ambiguous": 68,
+          "exact": 1785,
+          "inflection": 626
+        },
+        "dev_alignment": {
+          "ambiguous": 14,
+          "exact": 347,
+          "inflection": 143
+        }
+      },
+      "pv": {
+        "train_rows": 1100,
+        "dev_rows": 231,
+        "train_alignment": {
+          "ambiguous": 61,
+          "exact": 430,
+          "inflection": 509,
+          "missing": 100
+        },
+        "dev_alignment": {
+          "ambiguous": 11,
+          "exact": 87,
+          "inflection": 101,
+          "missing": 32
+        }
+      }
+    },
+    "dev_metric_rows": 20,
+    "group_rows": 27,
+    "limitations": [
+      "This analysis checks dev data; checkpoint file identity is recorded separately in artifacts.json",
+      "No causal claims; overlapping axes, small subgroups, no slice significance tests",
+      "PREDICT checkpoint replay is a separate observed run"
+    ]
+  },
+  "checkpoint_sources": {
+    "version": "week9-cuong-models-v1",
+    "runs": [
+      {
+        "seed": 42,
+        "dataset": "minhdat27/nn-b1-output",
+        "version": 1,
+        "prefix": "NN_DeBERTaV3_B1_seed42_full",
+        "checkpoint_bytes": 735409413,
+        "checkpoint_sha256": "baa2ef335e511a27455ad54bea531b9aea5dc0a73254a5bb27d213621c3cca96",
+        "files_verified": 9,
+        "source": "week7 grid; compare dev rows to final results separately"
+      },
+      {
+        "seed": 43,
+        "dataset": "minhdat27/nn-b1-output",
+        "version": 1,
+        "prefix": "NN_DeBERTaV3_B1_seed43_full",
+        "checkpoint_bytes": 735409413,
+        "checkpoint_sha256": "555c70b25eec970f6bf7eb464701f7e81ab12bc9017bc608e3bcfe6741d7ed3c",
+        "files_verified": 9,
+        "source": "week7 grid; compare dev rows to final results separately"
+      },
+      {
+        "seed": 44,
+        "dataset": "minhdat27/nn-b1-output",
+        "version": 1,
+        "prefix": "NN_DeBERTaV3_B1_seed44_full",
+        "checkpoint_bytes": 735409413,
+        "checkpoint_sha256": "3a0a1963e877672ab11bdaac5ec270fb1f4e57b93150f1b5010a1699b0ed4536",
+        "files_verified": 9,
+        "source": "week7 grid; compare dev rows to final results separately"
+      }
+    ],
+    "internal_test_read": false
+  },
+  "final_seed44_checkpoint_inventory_matches_grid": true,
+  "final_seed44_dataset": "minhdat27/nn-b1-deberta-seed44-output/versions/1",
+  "cpu_replay": {
+    "task": "nn",
+    "model": "B1",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "rows": 504,
+    "internal_test_evaluated": false,
+    "gpu": false,
+    "device": "cpu",
+    "runs": {
+      "42": {
+        "seconds": 44.62347481500001,
+        "fallback_rows": 0,
+        "metric_matches_four_decimals": true,
+        "max_prediction_difference": 3.337860107421875e-06,
+        "predictions_round4_identical": false
+      },
+      "43": {
+        "seconds": 35.281261424999684,
+        "fallback_rows": 0,
+        "metric_matches_four_decimals": true,
+        "max_prediction_difference": 7.987022399902344e-06,
+        "predictions_round4_identical": false
+      },
+      "44": {
+        "seconds": 28.358487688001333,
+        "fallback_rows": 0,
+        "metric_matches_four_decimals": true,
+        "max_prediction_difference": 4.0531158447265625e-06,
+        "predictions_round4_identical": false
+      }
+    },
+    "dev_metrics": {
+      "42": {
+        "ModAvg": {
+          "spearman": 0.5458223448971451,
+          "rmse": 0.7760200275680887
+        },
+        "HeadAvg": {
+          "spearman": 0.6172092133554558,
+          "rmse": 0.6930229752852354
+        }
+      },
+      "43": {
+        "ModAvg": {
+          "spearman": 0.565968277979311,
+          "rmse": 0.7501336397753091
+        },
+        "HeadAvg": {
+          "spearman": 0.6015652495841052,
+          "rmse": 0.7298292052369937
+        }
+      },
+      "44": {
+        "ModAvg": {
+          "spearman": 0.5235657054398088,
+          "rmse": 0.8786356952866494
+        },
+        "HeadAvg": {
+          "spearman": 0.5939471121352902,
+          "rmse": 0.7837707985007415
+        }
+      },
+      "mean3": {
+        "ModAvg": {
+          "spearman": 0.555512698116247,
+          "rmse": 0.7829177766705272
+        },
+        "HeadAvg": {
+          "spearman": 0.6183545802672281,
+          "rmse": 0.7203000855441581
+        }
+      }
+    },
+    "submission_valid": true,
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1"
+    },
+    "checkpoint_source_reported_at_run_time": "minhdat27/nn-b1-output version1 grid; final42/43 weights not hash-matched",
+    "checkpoint_source": "NN B1 grid version1; final42/43 supplied complete backups now prove identical weights/tokenizer/encoder and equivalent config;44 already matched final Dat",
+    "source_verified_after_run": true
+  },
+  "local_outputs": [
+    {
+      "path": "results/week9_cuong_cpu_20261227/ensemble/nn/en-nn-pred.tsv",
+      "bytes": 14024,
+      "sha256": "50ee670c929ffde5dd66c4e4bd4cc05f60be407df1efe8d83aec46ccd74b2b75"
+    },
+    {
+      "path": "results/week9_cuong_cpu_20261227/ensemble/submission.zip",
+      "bytes": 1909,
+      "sha256": "d2c81b8df417730504f4f06ea26574056d961db7ac24a3fcc6a5f9c8f9a6a621"
+    },
+    {
+      "path": "results/week9_cuong_cpu_20261227/week9_cuong_results.zip",
+      "bytes": 21506,
+      "sha256": "8e00feaf5867941bf6f075c583ecb2f65175df3d0ecac9f4ca49fafbc0dd0798"
+    }
+  ],
+  "shared_predict_source_sha256": "85ecb6d4f3a6a2137a84007fcb40363061df512b2effc31694dc97e1a9aaa56f",
+  "notebook": {
+    "filename": "NN_B1_DEV_kaggle.ipynb",
+    "bytes": 93277,
+    "sha256": "49b459838e7087c9208c20f1f25f8854f12b07805229157b10929eaf4d0f7f82",
+    "embedded_outputs": false,
+    "source_at_cpu_replay_sha256": "cb15664a7b68221beadfe52ab0bd51041aee8f9b5bb09c14c4bb51c3684d3424",
+    "metadata_only_rebuild_after_run": true,
+    "all_input_inference_and_scoring_operations_unchanged": true,
+    "own_metadata_io_now_explicit_utf8": true
+  },
+  "validation": {
+    "targeted": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 4.97,
+      "scope": "Own week9 plus Dat week9 and shared PREDICT tests; includes ASCII-locale CLI regression and delivered notebook sync",
+      "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 .runtime/week7-venv/bin/python -m pytest -q -p no:cacheprovider scripts/week9/cuong/test_week9.py tests/test_week9_dat.py tests/test_predict_notebook.py"
+    },
+    "full_suite": {
+      "passed": 235,
+      "failed": 2,
+      "skipped": 0,
+      "seconds": 92.36,
+      "scope": "Precommit suite after UTF8 fix: Cuong week8/week9 plus root tests; two unchanged week7 grid failures already reproduced on clean main. Delivered notebook sync assertion subsequently covered by27 targeted tests.",
+      "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 .runtime/week7-venv/bin/python -m pytest -q -p no:cacheprovider scripts/week9/cuong/test_week9.py scripts/week8/cuong/test_week8.py tests"
+    },
+    "pdf": {
+      "path": "results/implementation_v0_24_2/IMPLEMENTATION_REPORT.pdf",
+      "bytes": 331763,
+      "pages": 56,
+      "build": "PASS",
+      "missing_glyphs": false,
+      "layout_warnings": true
+    },
+    "baseline_main_reproduction": {
+      "remote_main": "7dca2a2a3a7ac8660fb4406494164ee29e797a09",
+      "failed": 2,
+      "seconds": 15.71,
+      "same_test_cases_and_zlib_exception": true,
+      "peer_pipeline_modified": false
+    },
+    "independent_cpu_metric_ensemble_and_zip_checks": "PASS",
+    "group_partition_and_weighted_mae_checks": "PASS",
+    "shared_helpers_unchanged": "PASS",
+    "markdown_links_and_ast": "PASS",
+    "no_neural_rerun_needed": "Identical actual weights/tokenizer/encoder and equivalent config; existing CPU replay remains evidence",
+    "targeted_after_model_verification": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 6.36
+    },
+    "precommit_review": {
+      "observed_on": "2026-12-27",
+      "ascii_locale_before_fix": "UnicodeDecodeError in builder source read",
+      "ascii_locale_after_fix": "PASS",
+      "numeric_csvs_rebuilt_byte_identical": true,
+      "notebook_matches_builder": true,
+      "notebook_shared_inference_cells_unchanged": true,
+      "source_training_gpu_minutes_and_links_in_report": true,
+      "folder_vs_zip_prefix_documented": true,
+      "checkpoint_verification_command_in_readme": true,
+      "team_decisions_not_certified": true,
+      "commit_created": false,
+      "push_executed": false,
+      "ready_to_commit_cuong_scope": true,
+      "full_suite_known_baseline_failures": 2,
+      "final_model_stream_verification": "PASS",
+      "ascii_locale_analyzer": "PASS;20 metric rows/27 groups unchanged",
+      "grid_inputs_match_original_pinned_download_receipts": 9,
+      "base_main_commit": "7dca2a2a3a7ac8660fb4406494164ee29e797a09",
+      "upstream_unchanged_at_final_fetch": true,
+      "relative_links_ast_and_source_notebook_checks": "PASS",
+      "group_coverage_and_weighted_mae_checks": "PASS",
+      "no_model_zip_raw_or_prediction_deliverables": "PASS"
+    }
+  },
+  "pending_review": [
+    "G3 primary/backup system confirmation; B2 groups use current Dat reference",
+    "Train-only Std75 threshold is an explicit descriptive convention",
+    "Some predictions cross round4 boundaries despite max error below8e-6; dev metrics4-decimal/fallback checks pass"
+  ],
+  "overleaf_deferred": true,
+  "commit_created": false,
+  "push_executed": false,
+  "files": {
+    "analyze_dev.py": {
+      "bytes": 12725,
+      "sha256": "6207bfd32b6638ca20209f0c6ef0285c8e22840516a626b1299a97108411a747"
+    },
+    "build_notebook.py": {
+      "bytes": 9284,
+      "sha256": "13accdd5ac810fd50e4677dedc62649951fb7f2cb9efc54cbe816a1cfa0e4ef0"
+    },
+    "README.md": {
+      "bytes": 5480,
+      "sha256": "ff773f8b135b120f39bcf77f903c25d12e4560c27171c2bdcb929ad012fc95fe"
+    },
+    "NN_B1_DEV_kaggle.ipynb": {
+      "bytes": 93277,
+      "sha256": "49b459838e7087c9208c20f1f25f8854f12b07805229157b10929eaf4d0f7f82"
+    },
+    "groups.csv": {
+      "bytes": 2612,
+      "sha256": "8c86251cb9a0fea907dba58b95c7d161d7b5db64feb131b27abb8490a90b4ab4"
+    },
+    "test_week9.py": {
+      "bytes": 5624,
+      "sha256": "11c7b7837ac116a1b3868b559a369728e8d9235eebdf1489aef72ccf95a8683a"
+    },
+    "dev_metrics.csv": {
+      "bytes": 1728,
+      "sha256": "e62a34b98544c8200193eab01cb1f69776ee273550e00c4c45f5af7c093d0794"
+    }
+  },
+  "final_checkpoint_verification": {
+    "version": "week9-final-checkpoint-identity-v1",
+    "observed_on": "2026-12-27",
+    "runs": [
+      {
+        "seed": 42,
+        "archive": "NN_DeBERTaV3_B1_seed42_full_complete.zip",
+        "archive_bytes": 2944147520,
+        "members": 32,
+        "inventory_layout_and_sizes_verified": true,
+        "task_model_seed_config_manifest_verified": true,
+        "best_epoch_0based": 5,
+        "dev_bundle_identical_to_received_final": true,
+        "files": [
+          {
+            "name": "best.pt",
+            "bytes": 735409413,
+            "sha256": "baa2ef335e511a27455ad54bea531b9aea5dc0a73254a5bb27d213621c3cca96",
+            "grid_sha256": "baa2ef335e511a27455ad54bea531b9aea5dc0a73254a5bb27d213621c3cca96",
+            "identical": true
+          },
+          {
+            "name": "config.json",
+            "bytes": 335,
+            "sha256": "ca9c125eb019e14abf98820d5cf0c53616c329416674085fbd3a6da471ec55ec",
+            "grid_sha256": "fe365504fadb3cac50f99284f0a1dbc9955500e30ef899582562d5dca972148a",
+            "identical": false
+          },
+          {
+            "name": "encoder_config/config.json",
+            "bytes": 858,
+            "sha256": "b9a3aca9ba46061b29a40e546f72cfbacd416300bf12b9cf13279e75fcd7b256",
+            "grid_sha256": "b9a3aca9ba46061b29a40e546f72cfbacd416300bf12b9cf13279e75fcd7b256",
+            "identical": true
+          },
+          {
+            "name": "tokenizer/tokenizer.json",
+            "bytes": 8339876,
+            "sha256": "e9ddd853a4a31023721c993458663f2019e3154a05dacf0d2b3c217e53d9bdc8",
+            "grid_sha256": "e9ddd853a4a31023721c993458663f2019e3154a05dacf0d2b3c217e53d9bdc8",
+            "identical": true
+          },
+          {
+            "name": "tokenizer/tokenizer_config.json",
+            "bytes": 538,
+            "sha256": "0dbe41323167ba5f2e1e876ccd05068318dd2378b922bdfd924a389dba3bcc7a",
+            "grid_sha256": "0dbe41323167ba5f2e1e876ccd05068318dd2378b922bdfd924a389dba3bcc7a",
+            "identical": true
+          }
+        ],
+        "all_inference_files_identical": false,
+        "crc_scope": "Selected inference/metadata/dev members read with ZIP CRC; resume and full-archive CRC not checked",
+        "resume_extracted": false,
+        "internal_test_predictions_read": false,
+        "config_json_values_identical": true,
+        "config_json_key_order_identical": false,
+        "verified_same_inference_model": true,
+        "interpretation": "Weights, tokenizer and encoder config byte-identical; config.json differs in serialization/key order only"
+      },
+      {
+        "seed": 43,
+        "archive": "NN_DeBERTaV3_B1_seed43_full_complete.zip",
+        "archive_bytes": 2944147213,
+        "members": 32,
+        "inventory_layout_and_sizes_verified": true,
+        "task_model_seed_config_manifest_verified": true,
+        "best_epoch_0based": 6,
+        "dev_bundle_identical_to_received_final": true,
+        "files": [
+          {
+            "name": "best.pt",
+            "bytes": 735409413,
+            "sha256": "555c70b25eec970f6bf7eb464701f7e81ab12bc9017bc608e3bcfe6741d7ed3c",
+            "grid_sha256": "555c70b25eec970f6bf7eb464701f7e81ab12bc9017bc608e3bcfe6741d7ed3c",
+            "identical": true
+          },
+          {
+            "name": "config.json",
+            "bytes": 335,
+            "sha256": "097c46112e4968cba64a16e1d6ec86420c207fee407301c7db97ebf55872f2a5",
+            "grid_sha256": "c39efb0a849d73e5b94ff0f7a9a09a6ae3ebfb3e8b82ad88e28a4c56fed1d3a8",
+            "identical": false
+          },
+          {
+            "name": "encoder_config/config.json",
+            "bytes": 858,
+            "sha256": "b9a3aca9ba46061b29a40e546f72cfbacd416300bf12b9cf13279e75fcd7b256",
+            "grid_sha256": "b9a3aca9ba46061b29a40e546f72cfbacd416300bf12b9cf13279e75fcd7b256",
+            "identical": true
+          },
+          {
+            "name": "tokenizer/tokenizer.json",
+            "bytes": 8339876,
+            "sha256": "e9ddd853a4a31023721c993458663f2019e3154a05dacf0d2b3c217e53d9bdc8",
+            "grid_sha256": "e9ddd853a4a31023721c993458663f2019e3154a05dacf0d2b3c217e53d9bdc8",
+            "identical": true
+          },
+          {
+            "name": "tokenizer/tokenizer_config.json",
+            "bytes": 538,
+            "sha256": "0dbe41323167ba5f2e1e876ccd05068318dd2378b922bdfd924a389dba3bcc7a",
+            "grid_sha256": "0dbe41323167ba5f2e1e876ccd05068318dd2378b922bdfd924a389dba3bcc7a",
+            "identical": true
+          }
+        ],
+        "all_inference_files_identical": false,
+        "crc_scope": "Selected inference/metadata/dev members read with ZIP CRC; resume and full-archive CRC not checked",
+        "resume_extracted": false,
+        "internal_test_predictions_read": false,
+        "config_json_values_identical": true,
+        "config_json_key_order_identical": false,
+        "verified_same_inference_model": true,
+        "interpretation": "Weights, tokenizer and encoder config byte-identical; config.json differs in serialization/key order only"
+      }
+    ],
+    "neural_inference_rerun": false
+  },
+  "publication_scope": "Validation/precommit snapshot; current commit/push status is determined by Git refs"
+}
