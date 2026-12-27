@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.23.0}
+\rhead{Implementation Report v0.23.1}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.23.0 --- Cập nhật lần cuối: 26/12/2026}
+\date{Phiên bản 0.23.1 --- Cập nhật lần cuối: 28/12/2026}
 
 \begin{document}
 \maketitle
@@ -59,6 +59,9 @@
 \paragraph{PREDICT 3 seed, v0.23.0.}
 \code{notebooks/PREDICT_kaggle.ipynb} nạp checkpoint B2 seed 42/43/44 (NN DeBERTa-v3, PV BERT),
 lấy trung bình và xuất file nộp cho cả hai task. Đã chạy bằng checkpoint thật trên Kaggle T4 và CPU với dev không gold. Chi tiết ở entry v0.23.0 cuối báo cáo.
+
+\paragraph{Bàn giao của Phát, v0.23.1.}
+Bốn smoke B1 trên bundle 505 NN / 236 PV đã đạt. Báo cáo cá nhân ghi saved versions, fallback và truncation. Recipe của nhóm dùng split 504/231.
 
 \paragraph{Trạng thái tuần 8, v0.21.0.}
 Recipe đã được Khang duyệt ở \code{plan/recipe\_final.md}: NN dùng DeBERTa-v3,
@@ -1571,6 +1574,18 @@ rehearsal lên official platform khi chưa được yêu cầu.
 \textbf{Known limitations.} Chưa PR/peer review hoặc recipe-final/final-run/PREDICT parity của nhóm. Các bảng chỉ là dev trên dataset Đạt được người dùng chọn. Hai checkpoint tests còn skip vì thiếu PyTorch/Transformers; Overleaf tạm hoãn.
 
 \textbf{Next action.} Review PR khi được mở; tiếp tục bảng final/test sau khi nhận merged recipe và artifacts hợp lệ. Giữ internal test đóng cho tới bước được xác nhận.
+
+\subsection*{2026-12-28 --- v0.23.1 --- Tích hợp báo cáo tuần 6 của Phát}
+
+\textbf{Scope.} Tích hợp bằng chứng bốn smoke B1 NN/PV cho RoBERTa và DeBERTa-v3 trên split 505/236. Bốn Version~\#1 trên Kaggle có gate và kiểm artifact PASS theo báo cáo gốc. Mỗi run dùng một epoch trên mẫu tối đa 16 dòng mỗi partition.
+
+\textbf{Files.} Bốn notebook source ở \code{scripts/week6/phat/}, saved versions và fallback/truncation ở \code{reports/week6/Phat.md}, trạng thái bàn giao ở \code{handoff/week6/phat.md}.
+
+\textbf{Evidence.} Kiểm notebook sạch output, biên dịch cell Python và xác nhận cấu hình B1, smoke, seed 42 và internal test đóng. Handoff của Phát ngày 24/12 ghi 9 ZIP đã chia sẻ với Cương qua Drive và sheet nhóm.
+
+\textbf{Artifact.} \code{reports/week6/Phat.md}, 2804 byte.
+
+\textbf{Known limitations and next action.} Xác nhận việc Cương đã tải ZIP nếu cần đối soát. Bảng chọn backbone của nhóm dùng 504/231 và recipe đã duyệt ghi trong \code{plan/recipe\_final.md}.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
