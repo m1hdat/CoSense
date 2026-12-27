@@ -129,9 +129,33 @@ Mở http://localhost:8501. Data explorer đọc TSV; Results explorer upload ha
 
 ## 5. Chuẩn bị official submission — còn phải làm
 
+### PREDICT 3 seed (tuần 9, bản hiện hành)
+
+[PREDICT_kaggle.ipynb](../notebooks/PREDICT_kaggle.ipynb) chạy ba checkpoint seed 42/43/44 của từng task, lấy trung bình điểm và xuất file nộp. NN dùng DeBERTa-v3 B2, PV dùng BERT B2.
+
+| Task | Dataset Kaggle (version 1) | Thư mục model trong Dataset |
+|---|---|---|
+| NN | [minhdat27/nn-b2-output](https://www.kaggle.com/datasets/minhdat27/nn-b2-output) | `NN_DeBERTaV3_B2_seed{42,43,44}_full/` |
+| PV | [jamel27/pv-b2-output](https://www.kaggle.com/datasets/jamel27/pv-b2-output) | `PV_BERT_B2_seed{42,43,44}_full/` |
+
+Kaggle đã giải nén model ZIP thành thư mục. Đây là checkpoint grid tuần 7; seed 44 có `best.pt` trùng hash với final run tuần 8 ([NN](https://www.kaggle.com/datasets/minhdat27/nn-b2-deberta-seed44), [PV](https://www.kaggle.com/datasets/jamel27/pv-b2-bert-seed44)).
+
+1. Add Input hai Dataset trên và Dataset chứa TSV không có cột gold/Std. Bật GPU; Internet cần khi phải cài thêm thư viện.
+2. Điền `INPUT_PATHS` ở ô đầu; để trống task không chạy. Notebook tự tìm model; dùng ZIP hoặc checkpoint khác thì điền `MODEL_PATHS`.
+3. Run All, chờ `SUBMISSION_VALID` cho từng task và `SUBMISSION_ZIP`. Output ở `/kaggle/working/ensemble/`: `{nn,pv}/en-{nn,pv}-pred.tsv`, `submission.zip`, và file nộp từng seed trong `seed42/`, `seed43/`, `seed44/`.
+
+Muốn kiểm nhanh trên dev mà không điền đường dẫn: chạy [PREDICT_3SEED_DEV_kaggle.ipynb](../scripts/week9/dat/PREDICT_3SEED_DEV_kaggle.ipynb), Add Input thêm `minhdat27/cosense-data`.
+
+| Thời gian 3 seed (nạp model, tokenize, inference) | NN 504 dòng dev | PV 231 dòng dev |
+|---|---|---|
+| CPU máy cá nhân, 5 luồng, 26/12/2026 | 7,3 phút | 1,9 phút |
+| Kaggle T4, 26/12/2026 | 66 giây | 18 giây |
+
+Số T4 bên dưới (khoảng 11 giây mỗi task) là của một seed BERT tuần 4, không dùng thay cho bản 3 seed. So sánh trung bình với từng seed trên dev: [report tuần 9](../reports/week9/Dat.md).
+
 ### PREDICT v0 của Đạt: replay frozen dev lịch sử
 
-Đã có [PREDICT_kaggle.ipynb](../notebooks/PREDICT_kaggle.ipynb) và [hai bản NN/PV riêng](../scripts/week4/dat/). Điền path ở ô code đầu: `MODEL_PATH` là ZIP hoặc thư mục checkpoint/bundle, `INPUT_PATH` là TSV không gold/Std; task mặc định NN, B2 seed43. Output nằm dưới `/kaggle/working`, gồm `en-{task}-pred.tsv`, `predictions.tsv`, `PREDICT_MANIFEST.json`. Chọn đúng checkpoint của task và seed; results ZIP không chứa weights nên không dùng thay model ZIP.
+Bản một seed này nay chỉ còn ở [hai notebook NN/PV riêng](../scripts/week4/dat/). Điền path ở ô code đầu: `MODEL_PATH` là ZIP hoặc thư mục checkpoint/bundle, `INPUT_PATH` là TSV không gold/Std; task mặc định NN, B2 seed43. Output nằm dưới `/kaggle/working`, gồm `en-{task}-pred.tsv`, `predictions.tsv`, `PREDICT_MANIFEST.json`. Chọn đúng checkpoint của task và seed; results ZIP không chứa weights nên không dùng thay model ZIP.
 
 Ngày 04/12/2026 đã kiểm output Kaggle trên Tesla T4: NN504 dev mất 11,04 giây, PV231 dev mất 11,55 giây (trích/load model + tokenize + inference). Cả hai giữ đúng ID/order, fallback NN14/PV43 và khớp chính xác reference predictions, kể cả round 4 số. Hai run NN seed42 envmatch cũng đã hoàn tất; xem [report Đạt](../reports/week4/Dat.md) và [hướng dẫn tái lập](../handoff/week4/dat.md).
 
