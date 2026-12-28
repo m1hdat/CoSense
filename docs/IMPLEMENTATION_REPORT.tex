@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.23.1}
+\rhead{Implementation Report v0.23.2}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.23.1 --- Cập nhật lần cuối: 28/12/2026}
+\date{Phiên bản 0.23.2 --- Cập nhật lần cuối: 28/12/2026}
 
 \begin{document}
 \maketitle
@@ -62,6 +62,9 @@ lấy trung bình và xuất file nộp cho cả hai task. Đã chạy bằng ch
 
 \paragraph{Bàn giao của Phát, v0.23.1.}
 Bốn smoke B1 trên bundle 505 NN / 236 PV đã đạt. Báo cáo cá nhân ghi saved versions, fallback và truncation. Recipe của nhóm dùng split 504/231.
+
+\paragraph{Phân tích lỗi tuần 7 của Phát, v0.23.2.}
+Trên dev 504 NN / 231 PV, B2 giảm MAE trung bình toàn dev ở cả ba output. Riêng nhóm 27 PV tách rời, MAE tăng từ 0,7553 lên 0,8071. Báo cáo ghi quy ước chia nhóm của Phát và Cương, cùng phần tiền xử lý đã đưa vào bản thảo LaTeX.
 
 \paragraph{Trạng thái tuần 8, v0.21.0.}
 Recipe đã được Khang duyệt ở \code{plan/recipe\_final.md}: NN dùng DeBERTa-v3,
@@ -1586,6 +1589,18 @@ rehearsal lên official platform khi chưa được yêu cầu.
 \textbf{Artifact.} \code{reports/week6/Phat.md}, 2804 byte.
 
 \textbf{Known limitations and next action.} Xác nhận việc Cương đã tải ZIP nếu cần đối soát. Bảng chọn backbone của nhóm dùng 504/231 và recipe đã duyệt ghi trong \code{plan/recipe\_final.md}.
+
+\subsection*{2026-12-28 --- v0.23.2 --- Tích hợp phân tích lỗi và tiền xử lý tuần 7}
+
+\textbf{Scope.} Phân tích B1/B2 qua seed 42/43/44 theo recipe đã duyệt. Split dev 504 NN / 231 PV. Kết quả nhóm là thống kê mô tả.
+
+\textbf{Files.} Báo cáo ở \code{reports/week7/Phat.md}, script ở \code{scripts/week7/phat/}, handoff ở \code{handoff/week7/phat.md}. Bản thảo LaTeX nạp \code{preprocessing.tex} để trình bày căn chỉnh, fallback và tỷ lệ theo partition.
+
+\textbf{Evidence.} Nguồn là bốn Dataset v1 của các dev grid. So với bảng tuần 9 của Cương, số dòng fallback B2 và phân nhóm PV khớp. Phát báo mean và SD của MAE qua từng seed. Cương chấm dự đoán trung bình ba seed và dùng ngưỡng khác cho câu ngắn và annotation Std cao.
+
+\textbf{Artifact.} \code{reports/week7/Phat.md}, 5218 byte. Script và bảng chỉ công bố thống kê tổng hợp.
+
+\textbf{Known limitations and next action.} Số liệu dựa trên dev grid. Khi biên tập bài báo, ghi kèm định nghĩa nhóm và cách tổng hợp. Overleaf đang hoãn theo plan tuần 9.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}

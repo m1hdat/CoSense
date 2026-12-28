@@ -12,8 +12,8 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{Draft status.} These sections frame the study. The final recipe,
-internal-test results and submission choice remain to be confirmed. Results below use development data only.
+\noindent\textbf{Draft status.} These sections frame the study. The locked recipe uses DeBERTa-v3 for NN and BERT for PV.
+Results below use development data only.
 
 \section{Introduction}
 
@@ -77,14 +77,16 @@ seeds describe expression-sampling uncertainty conditional on those models;
 they do not estimate variation from future training runs. Development-based
 model selection and unadjusted intervals limit the strength of subsequent claims.
 
+\section{Preprocessing}
+
+\input{preprocessing}
+
 \section{Development analysis (provisional)}
 
 The following development estimates use the user-selected Dat partitions:
 504 noun-compound instances in 67 expression groups and 231 particle-verb
 instances in 24 groups. We use DeBERTa-v3 for noun compounds and BERT for
-particle verbs following the earlier development comparison. The shared final
-recipe is not yet merged, so these estimates do not certify the twelve final
-runs requested by the project plan. B0 means are fitted on the corresponding
+particle verbs following the locked recipe. These estimates use the development grid. B0 means are fitted on the corresponding
 training partitions only.
 
 \input{dev_results}
