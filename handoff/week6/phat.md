@@ -1,11 +1,8 @@
-# Tuần 6, Phát: DeBERTa-v3 B2 seed 43/44 (viết hộ bởi Khang)
+# Tuần 6, Phát · B1 smoke và bàn giao B2
 
-- **Đã làm:** theo audit của Cương, Dataset v1 đã có DeBERTa-v3 B2 seed 42/43/44 cho NN và PV (tức 4 run seed 43/44: NN43, NN44, PV43, PV44), đều qua kiểm inventory, config, checkpoint và tính lại metric. Chưa có xác nhận từ Phát về việc ai chạy và khi nào.
-- **Kaggle:** chưa có link saved version. Chỉ có Dataset v1: [NN B2](https://www.kaggle.com/datasets/minhdat27/nn-b2-output/versions/1), [PV B2](https://www.kaggle.com/datasets/jamel27/pv-b2-output/versions/1).
-- **Số run (T4, phút train; best epoch 1-based):** NN43 10,95 (4), NN44 10,94 (4), PV43 6,34 (5), PV44 4,52 (3).
-- **Fallback và truncation:** như BERT và RoBERTa (NN dev 14/504, PV dev 43/231, truncation 0); bảng ở [reports/week6/Khang.md](../../reports/week6/Khang.md) mục 3.
-- **Kết luận:** DeBERTa tăng Spearman ở mọi output và seed; NN đạt rule đổi backbone, PV chưa (CI chứa 0). Số từng seed ở [backbone.md](../../reports/week6/backbone.md). Report cá nhân của Phát: chưa có.
-- **Còn dở:**
-  - 4 smoke B1 (DeBERTa và RoBERTa, NN và PV): chưa thấy bằng chứng. Recipe chỉ cần B1 DeBERTa NN.
-  - Gửi results ZIP RoBERTa PV và DeBERTa cho Cương: chưa xác nhận; Cương đã có đủ 18 nguồn qua Dataset.
-  - `reports/week6/Phat.md` và link saved version: Phát bổ sung.
+- **Đã làm.** Bốn smoke B1 của RoBERTa và DeBERTa-v3 trên NN/PV đều PASS. Các run dùng bundle 505 NN / 236 PV, seed train và seed split 42, mỗi run một epoch trên mẫu tối đa 16 dòng mỗi partition. [Báo cáo tuần 6](../../reports/week6/Phat.md)
+- **Kaggle.** Version 1 của [NN RoBERTa](https://www.kaggle.com/code/hnphat/cosense-week-6-nn-roberta-b1-seed-42-smoke/output), [NN DeBERTa-v3](https://www.kaggle.com/code/hnphat/cosense-week-6-nn-debertav3-b1-seed-42-smoke/output), [PV RoBERTa](https://www.kaggle.com/code/hnphat/cosense-week-6-pv-roberta-b1-seed-42-smoke/output) và [PV DeBERTa-v3](https://www.kaggle.com/code/hnphat/cosense-week-6-pv-debertav3-b1-seed-42-smoke/output).
+- **Bàn giao B2.** Ngày 24/12, Phát ghi nhận đã tải 9 ZIP lên Drive, ghi link vào sheet nội bộ và xác nhận Cương có quyền xem. Việc tải ZIP của Cương chưa được xác nhận.
+- **Kết luận.** Smoke xác nhận pipeline B1 chạy được trên 505/236. Bảng chọn backbone dùng Dataset v1 trên split 504/231. Recipe đã duyệt chọn DeBERTa-v3 cho NN và BERT cho PV. [Bảng backbone](../../reports/week6/backbone.md) · [Recipe](../../plan/recipe_final.md)
+- **Còn dở.** Xác nhận việc nhận ZIP nếu cần đối soát bàn giao. So sánh của Cương đã có đủ nguồn Dataset v1.
+- **Chạy lại.** Dùng notebook tương ứng trong scripts/week6/phat, gắn dataset hnphat/cosense-semeval-2027-data và dùng GPU. [Notebook và saved versions](../../reports/week6/Phat.md)
