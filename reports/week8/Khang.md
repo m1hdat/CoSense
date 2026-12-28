@@ -1,37 +1,31 @@
 # Report tuần 8: Khang · 4 run cuối (NN B2 DeBERTa, PV B1 BERT; seed 42, 43)
 
-**Kết luận 1 dòng:** 4 run đã xong trên Kaggle và có số dev (NN B2 HeadAvg ρ 0,67, PV B1 ρ 0,35–0,39); số internal test, số Version, GPU, số phút và luật Codabench **chưa có**.
+**Kết luận (28/12):** 4/4 run đã kiểm từ ZIP kết quả, đủ dev và internal test. Cả nhóm đủ 12/12 run.
 
 ## 1. Bảng run
 
-| Task | Model | Seed | GPU | Saved version |
+| Run | GPU / phút train | Version | Dev ρ / RMSE | Test ρ / RMSE |
 |---|---|---|---|---|
-| NN | B2 DeBERTa-v3 | 42 | chưa ghi | 4 |
-| NN | B2 DeBERTa-v3 | 43 | chưa ghi | 1 |
-| PV | B1 BERT | 42 | chưa ghi | 1 |
-| PV | B1 BERT | 43 | chưa ghi | 1 |
+| NN B2 seed 42 ModAvg | T4 / 10,78 | [4](https://www.kaggle.com/code/thaonguyencute/nn-deberta-v3-b2-seed-42) | 0,5279 / 0,7421 | 0,6014 / 0,8746 |
+| NN B2 seed 42 HeadAvg | | | 0,6698 / 0,6629 | 0,5296 / 0,7127 |
+| NN B2 seed 43 ModAvg | T4 / 11,12 | [1](https://www.kaggle.com/code/thaonguyencute/nn-deberta-v3-b2-seed-43) | 0,5379 / 0,7876 | 0,5736 / 0,9235 |
+| NN B2 seed 43 HeadAvg | | | 0,6767 / 0,6376 | 0,5317 / 0,7026 |
+| PV B1 seed 42 Avg | T4 / 1,81 | [1](https://www.kaggle.com/code/thaonguyencute/cosense-pv-b1-seed-42) | 0,3870 / 1,0234 | 0,1925 / 1,0900 |
+| PV B1 seed 43 Avg | T4 / 2,52 | [1](https://www.kaggle.com/code/thaonguyencute/cosense-pv-b1-seed-43) | 0,3463 / 1,0295 | 0,3239 / 1,1177 |
 
-Tất cả `Smoke=False`. Notebook sinh bởi `scripts/week8/khang/build_final_notebooks.py` (`EVALUATE_LOCAL_TEST=True`).
+## 2. Đủ 12 run: mean ± SD của 3 seed (internal test)
 
-## 2. Kết quả dev (Spearman ρ, RMSE)
-
-| Run | Output | N | ρ | RMSE |
+| Output | B1 ρ | B2 ρ | B1 RMSE | B2 RMSE |
 |---|---|---|---|---|
-| NN B2 seed 42 | ModAvg | 504 | 0,5279 | 0,7421 |
-| NN B2 seed 42 | HeadAvg | 504 | 0,6698 | 0,6629 |
-| NN B2 seed 43 | ModAvg | 504 | 0,5379 | 0,7876 |
-| NN B2 seed 43 | HeadAvg | 504 | 0,6767 | 0,6376 |
-| PV B1 seed 42 | Avg | 231 | 0,3870 | 1,0234 |
-| PV B1 seed 43 | Avg | 231 | 0,3463 | 1,0295 |
+| NN ModAvg | 0,582 ± 0,044 | 0,573 ± 0,029 | 0,963 ± 0,064 | 0,899 ± 0,025 |
+| NN HeadAvg | 0,490 ± 0,015 | 0,533 ± 0,004 | 0,748 ± 0,015 | 0,720 ± 0,022 |
+| PV Avg | 0,291 ± 0,086 | 0,594 ± 0,020 | 1,081 ± 0,042 | 0,921 ± 0,047 |
 
-- Trung bình 2 seed (chưa có seed 44, không tính SD): NN ModAvg ρ 0,5329; NN HeadAvg ρ 0,6732; PV ρ 0,3666.
-- Hai seed NN gần nhau (HeadAvg ρ chênh 0,007); hai seed PV chênh 0,041, PV chỉ có 231 dòng nên dao động lớn hơn.
-- Số lấy từ bảng metrics trong output notebook (Khang chụp tay), chưa đối chiếu với `metrics.json` trong ZIP.
+Chỉ mô tả, không dùng để chọn hệ. **Chưa có CI của B2 − B1** (cần dự đoán từng dòng của cả 12 run). [Bảng dev và test](../../scripts/week8/khang/all_runs_summary.csv).
 
-## 3. Chưa có / vướng mắc
+## 3. Kiểm chứng và còn thiếu
 
-- Internal test (`EVALUATE_LOCAL_TEST=True`) chạy nhưng số chưa được ghi; Cương cần cho bảng test.
-- Notebook NN B2 gốc có ba guard chặn internal test và cố định `evaluate_test=False`; bản FINAL đã bỏ guard. Chưa kiểm run đã đánh giá test thật (xem `run_metadata.json`).
-- `Delta_MAE` của hai run PV trùng nhau (0,787848) dù ρ, RMSE khác; có thể là baseline cố định, chưa xác nhận.
-- Chưa tải ZIP về `results/`, chưa upload Drive chung; chưa mở thử run của người khác.
-- Codabench 17971, `plan/task_facts.md` và email BTC (việc 3.1 mục 3, hạn 26/12): chưa làm.
+- Đã kiểm: config đúng `recipe_final.md`, manifest và ID đúng thứ tự, ρ/RMSE tính lại khớp `metrics.json`. [Script](../../scripts/week8/khang/summarize_final_runs.py).
+- Số của Cương và Đạt lấy từ CSV đã commit, lần này không kiểm lại.
+- Chưa đối chiếu gold với dữ liệu gốc; chưa kiểm `best.pt`.
+- Còn thiếu: link saved version có `scriptVersionId`, upload Drive và sheet, Codabench 17971, `task_facts.md`, email BTC.

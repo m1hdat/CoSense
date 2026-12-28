@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.24.2}
+\rhead{Implementation Report v0.25.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.24.2 --- Cập nhật lần cuối: 28/12/2026}
+\date{Phiên bản 0.25.0 --- Cập nhật lần cuối: 28/12/2026}
 
 \begin{document}
 \maketitle
@@ -1607,6 +1607,18 @@ rehearsal lên official platform khi chưa được yêu cầu.
 \textbf{Artifact.} \code{reports/week7/Phat.md}, 5218 byte. Script và bảng chỉ công bố thống kê tổng hợp.
 
 \textbf{Known limitations and next action.} Số liệu dựa trên dev grid. Khi biên tập bài báo, ghi kèm định nghĩa nhóm và cách tổng hợp. Overleaf đang hoãn theo plan tuần 9.
+
+\subsection*{2026-12-28 --- v0.25.0 --- Kiểm bốn final run của Khang, đủ 12 run}
+
+\textbf{Scope.} Kiểm NN B2 DeBERTa-v3 và PV B1 BERT seed 42/43 từ ZIP kết quả; gộp metric dev và internal test của 12 run B1/B2. Không train lại, không đổi recipe, không dùng test để chọn hệ.
+
+\textbf{Files.} Thêm \code{scripts/week8/khang/summarize\_final\_runs.py} và hai CSV aggregate; cập nhật report tuần 8 và 9 của Khang, handoff tuần 8, \code{plan/candidates.md}.
+
+\textbf{Evidence.} Config khớp recipe, manifest và ID đúng thứ tự, Spearman và RMSE tính lại khớp \code{metrics.json}. Số của Cương và Đạt lấy từ CSV đã commit. Đủ ba seed cho mỗi task, model và split.
+
+\textbf{Artifact.} \code{all\_runs\_summary.csv}: mean và SD mẫu qua ba seed. ZIP và dự đoán không đưa vào Git.
+
+\textbf{Known limitations and next action.} Chưa có CI của B2 trừ B1, chưa đối chiếu gold với dữ liệu gốc, chưa kiểm weights. Cần results ZIP của cả nhóm và raw data để chạy \code{build\_test\_tables.py}.
 
 \appendix
 \section{Mẫu entry cho thay đổi tiếp theo}
