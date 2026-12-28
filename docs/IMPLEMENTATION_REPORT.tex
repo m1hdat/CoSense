@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.23.2}
+\rhead{Implementation Report v0.24.2}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.23.2 --- Cập nhật lần cuối: 28/12/2026}
+\date{Phiên bản 0.24.2 --- Cập nhật lần cuối: 28/12/2026}
 
 \begin{document}
 \maketitle
@@ -55,6 +55,9 @@
 \newpage
 
 \section{Tóm tắt điều hành}
+
+\paragraph{Tuần9 Cương,27/12, v0.24.2.}
+Pull main sau khi PR tuần8 Cương và PR tuần9 Đạt đã merge; nhánh làm việc cuong-week9. Đã có bảng dev NN B1 ba seed và mean3,27 nhóm dev của B2 mean3 và đoạn tiền xử lý English. Nạp ba checkpoint NN B1 grid version1 đã kiểm inventory, chạy PREDICT thật trên CPU với input NN504 không gold/Std: file NN đúng IDs/thứ tự và validator repo đạt. Metric Spearman/RMSE khớp4 chữ số, fallback0 mỗi seed; tổng ba lời gọi nạp/tokenize/infer108.26s. Prediction lệch tối đa7.99e-6, một số sát biên làm tròn4 nên không có strict prediction-round4 equality; tiêu chí metric4 chữ số/fallback của plan đạt. Seed44 đã trùng checkpoint final Đạt; sau nhận complete ZIP42/43, best.pt/tokenizer/encoder của cả hai cũng trùng byte với bản grid đã replay, config.json cùng giá trị nhưng khác thứ tự khóa. Đã đóng mục xác minh model42/43; CPU replay giữ nguyên giá trị vì toàn bộ tham số inference tương đương. Rà soát precommit sửa I/O UTF-8/LF, chống lỗi locale ASCII và kiểm notebook tạo sẵn khớp builder; tính lại các CSV vẫn nguyên byte. Phần kỹ thuật Cương đủ bàn giao, G3 và review quy ước nhóm là việc chung. Không train mới, chấm test hoặc chọn hệ từ test. Hồ sơ tuần9 bàn giao theo yêu cầu commit/push; trạng thái công bố tra Git refs. Overleaf tiếp tục hoãn.
 
 \paragraph{PREDICT 3 seed, v0.23.0.}
 \code{notebooks/PREDICT_kaggle.ipynb} nạp checkpoint B2 seed 42/43/44 (NN DeBERTa-v3, PV BERT),
@@ -705,12 +708,13 @@ Aggregate mới có18 point rows và12 summary rows tách dev/test, thêm NN/B0;
 
 \small
 \begin{longtable}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}p{0.16\textwidth}@{}}
-\caption{Trạng thái validation cập nhật ngày 26/12/2026}\\
+\caption{Trạng thái validation cập nhật ngày 27/12/2026}\\
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Core pytest & Suite trước gộp:211 passed/2 failed, lỗi tuần7 tái hiện trên main sạch. Sau gộp metadata46/46 tests tuần8 đạt & \statuspartial \\
+Core pytest & Precommit:235 passed/2 failed, không skip;27 targeted tests đạt, gồm regression locale ASCII. Hai lỗi grid tuần7 giữ nguyên baseline main & \statuspartial \\
 Week7 Cương local &12 sources,9 summary rows và60 CI rows; PDF23/12 build PASS, nhãn theo metadata. Overleaf tạm hoãn theo yêu cầu & \statusok \\
+Week9 model identity & Final42/43 best.pt/tokenizer/encoder trùng bản replay, config cùng JSON values; metadata/source scope đạt & \statusok \\
 Week8 final gate &4/4 run Cương có dev/test artifacts PASS, local4/12 group slots. Chạy hộ đã hủy; còn peer sources/model/table CI & \statuspartial \\
 Week8 artifact audit &Cả4 dev/test pairs và markers PASS; B0 train-only, raw gold/text, metric, B1 invariance và mean/SD đạt; URLs/weights chưa kiểm độc lập & \statusok \\
 Week8 precommit review &Tái audit4 pairs/4 markers;3 CSV và bảng khớp bản4 run; sửa acceptance/review cũ, còn bảng nhóm/CI và model handoff & \statuspartial \\
@@ -734,7 +738,7 @@ RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP q
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
 DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
 DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
-LaTeX build & v0.22.4 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
+LaTeX build & v0.24.2 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -749,9 +753,11 @@ Xác nhận danh sách metric theo ghi nhận RUN\_GUIDE ngày12/11 khác với 
 
 \section{Trạng thái hiện tại và bước tiếp theo}
 
+Ngày27/12 đã pull main chứa PR tuần8 Cương và PR tuần9 Đạt, tạo cuong-week9 từ main mới nhất. Report/handoff tuần9 đã có; bàn giao theo yêu cầu commit/push, trạng thái công bố tra Git refs. Các mốc Git cũ dưới đây giữ theo thời điểm bàn giao từng tuần.
+
 Nhánh \code{week6+7} đã commit/push phần Cương tuần6--7. Ngày25/12 tạo \code{cuong/week8} từ main đã có recipe/plan tuần8; không reset nhánh main local hoặc sửa lịch sử nhánh cũ. Phần tuần8 được đóng gói bàn giao trên cuong/week8 theo yêu cầu commit/push ngày25/12; không ghi tuần8 đã hoàn thành. Trạng thái công bố tra từ Git refs.
 
-Ưu tiên hiện hành là nhận các group sources còn thiếu trên504/231 để hoàn thiện bảng nhóm/CI; cả4 run Cương đã có dev/test results đạt, không chạy lại hai NN. Model delivery và tổng runtime vẫn cần xác nhận. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical lịch sử riêng, không phải điều kiện cho tuần8.
+Ưu tiên hiện hành tuần9 là bàn giao NN B1 CPU replay, dev slices và đoạn tiền xử lý đã làm; chờ G3 primary/backup và review quy ước Std75. Final weights42/43 đã xác minh trùng nguồn replay, không còn là việc thiếu của Cương. Tuần8 còn group final-test sources/CI và model handoff; các grid dev sources dùng tuần9 không tự đóng checklist đó. Cả4 run Cương đã có results, không train lại hai NN. Các việc checkpoint/preprocessing trên505/236 bên dưới thuộc pipeline canonical lịch sử riêng, không phải điều kiện cho tuần8.
 
 \begin{enumerate}
   \item Tuần8: PV B2 seeds42/43 đã nhận và kiểm, không chọn lại seed theo test. Cả4 run Cương đã có results đạt; không cần chạy hộ. Tiếp nhận8 peer outputs Khang/Đạt để tính đủ ba seed/paired CI. Hạn run15:00, report/PR20:00 ngày26/12; Khang merge PR.
@@ -2009,5 +2015,60 @@ Model là version 1 của \code{minhdat27/nn-b2-output} và \code{jamel27/pv-b2-
 Checkpoint seed 42/43 lấy từ grid tuần 7, chưa đối chiếu hash với final run tuần 8. Chưa nộp Codabench. Chưa build PDF.
 
 \textbf{Next action.} Đạt bổ sung link saved version; Khang dùng cho tổng duyệt lần 1.
+
+
+\subsection*{2026-12-27 --- v0.24.0 --- Cương: NN B1 CPU replay và dev error slices}
+
+\textbf{Scope.} Thực hiện plan/week9.md mục3.3 và spec Cương sau khi bản PREDICT của Đạt đã merge. Dùng lại final NN42/43 có sẵn; không train lại hoặc sửa recipe. Grid dev chỉ dùng để phân tích và replay trên504/231, không đổi thành bằng chứng final12 run/test.
+
+\textbf{Files.} Thêm scripts/week9/cuong: analyze\_dev.py, build\_notebook.py, bản copy NN\_B1\_DEV\_kaggle.ipynb, test\_week9.py, hai aggregate CSV, artifacts.json và README. Thêm reports/week9/Cuong.md, Cuong\_analysis.md và handoff/week9/cuong.md. Giữ nguyên shared PREDICT, source neural/metrics, phần peer và plan.
+
+\textbf{Behavior.} Kiểm frozen raw source/manifest/recipe/revision/IDs/gold/text/Std, published metrics và dev-selected checkpoint của9 grid sources. NN42/43 grid predictions khớp toàn bộ final dev Cương; không coi đó là bằng chứng weights cùng file. Tính mean prediction theo ID qua3 seed; B2 mean3 là tham chiếu hiện tại của Đạt, G3 primary/backup chưa xác minh. Nhóm câu ngắn là dưới8 whitespace words, Std cao từ train-only75th percentile theo output, PV separated từ hai unique spans có ký tự từ chen giữa; ambiguous/missing unresolved. Chưa group-approved ngưỡng Std; đây là mô tả, không suy luận nhân quả.
+
+\textbf{Results.} NN B1 mean3 dev ModAvg Spearman0.555513/RMSE0.782917; HeadAvg0.618355/0.720300. HeadAvg rho cao hơn ba seed nhưng RMSE kém42; ModAvg kém43, không kết luận thắng toàn hệ hoặc chọn theo test. Dev cả hai task không có câu dưới8 từ, giữ nhóm0/NA. PV separated27/adjacent161/unresolved43; MAE0.7901/0.7000/0.7521. NN Std cao có MAE cao hơn; PV Std cao57 dòng có MAE0.5346 so174 dòng dưới ngưỡng0.7811. Khác thành phần expression/nhãn và cỡ mẫu, không diễn giải tác động gây ra lỗi. Đoạn tiền xử lý English và bảng đầy đủ ở Cuong\_analysis.md.
+
+\textbf{Inference evidence.} Tải và kiểm3 NN B1 checkpoint từ Dataset grid pin version1; seed44 inventory khớp final Đạt. Giữ helpers PREDICT đã merge, chỉ cấu hình bản copy B1/dev. Chạy CPU với input504 dòng không gold/Std; từng seed44.62/35.28/28.36s, tổng108.26s nạp/tokenize/infer, không là toàn runtime notebook hoặc tải weights. Submission đúng504 IDs/thứ tự và validator repo đạt; metric4 chữ số, fallback0 đều khớp. Max prediction gap7.99e-6; strict round4 prediction equality không đạt ở một số điểm sát biên, được giữ rõ trong artifact. Không tự đổi thành strict prediction parity PASS. Torch2.16.0+cpu, transformers5.27.1, tokenizers0.23.3; không có run Kaggle mới hoặc nộp Codabench.
+
+\textbf{Tests.}26 targeted tests đạt. Full suite gồm tuần8 Cương, tuần9 Cương và tests root:234 passed/2 failed, không skip,119.88s. Hai failures grid tuần7 do zlib.error khi test cố ý làm hỏng ZIP; tái hiện trên current main sạch trong15.71s. Không sửa pipeline/test peer. Kiểm độc lập lại metric bằng SciPy/NumPy từ output CPU, mean serialization, input không gold, output ZIP CRC/inventory và bảo toàn CSV đạt.
+
+\textbf{Artifact.} week9-cuong-artifacts-v1 lưu provenance/checkpoint fingerprints, audit dev và CPU summary.20 dev metric rows,27 slice rows; ba weights735,409,413 bytes mỗi seed giữ ngoài Git. NN-only dev submission14,024 bytes, ZIP nộp rehearsal1,909 bytes; week9\_cuong\_results.zip21,506 bytes. Đây là rehearsal NN trên dev, không phải official full-task submission. PDF v0.24.0 ở \code{results/implementation_v0_24_0/}; trạng thái/kích thước trong artifacts.json. Không model/ZIP/ID predictions hoặc raw contexts được commit.
+
+\textbf{Known limitations.} Model final42/43 của Cương chưa có vị trí/hash để đối chiếu; grid có full dev parity nhưng không thay bằng chứng file identity. Quyết định G3 và ngưỡng phân nhóm cần review. Shared plan còn mô tả NN chưa chạy và API PREDICT cũ; report/README ghi trạng thái/API đã kiểm, không sửa phân công người khác. B2 groups là phân tích từ cached dev, không là B2 inference mới. Hai test lỗi có sẵn trên main còn mở. Overleaf tiếp tục hoãn theo yêu cầu, đoạn bài báo đã ở repo.
+
+\textbf{Next action.} Người dùng review report/provenance và cung cấp vị trí final model nếu đã lưu; Khang/nhóm chốt primary/backup. Bàn giao bằng commit/PR khi được yêu cầu, Khang merge. Không cần train lại NN42/43 hoặc chạy lại CPU chỉ để thêm saved-version URL.
+
+
+\subsection*{2026-12-27 --- v0.24.1 --- Cương: xác minh hai checkpoint final mới tải}
+
+\textbf{Scope.} Người dùng đã tải hai complete ZIP NN B1 DeBERTa-v3 seeds42/43 từ Output final tuần8. Đối chiếu phần inference để đóng thiếu hụt nguồn weights trong báo cáo tuần9; không train hoặc chạy lại neural inference khi các inputs vận hành trùng.
+
+\textbf{Files.} Cập nhật artifacts.json lên week9-cuong-artifacts-v2, thêm receipt xác minh hai archive; sửa report/handoff/README hiện hành và mô tả provenance trong analyze\_dev.py, build\_notebook.py, notebook source. Giữ source-at-CPU-replay fingerprint trong metadata và xác minh chỉ đổi intro/provenance text; toàn bộ input, inference, averaging và scoring operations giữ nguyên. Không thêm JSON rời trong Git hoặc sửa pipeline peer.
+
+\textbf{Evidence.} Hai backups đúng task/model/seed, frozen config/manifest/actual split IDs, best epochs index5/6 và dev bundle trùng results đã nhận. Stream-read best.pt: cả42/43 trùng byte với weights grid đã chạy CPU. Encoder config và hai tokenizer files cũng trùng byte; config.json chỉ khác thứ tự khóa, parsed JSON values bằng nhau và khớp approved recipe. Đối chiếu ZIP inventory names/sizes đủ32 members mỗi archive và CRC của các member được đọc. Không giải nén resume.pt, đọc prediction test hoặc tuyên bố đã kiểm CRC toàn bộ backup.
+
+\textbf{Tests.}26 targeted tests đạt trong6.36s sau cập nhật. Tạo lại audit dev metadata và xác nhận hai aggregate CSV giữ nguyên byte. Full suite234 passed/2 failed trước đó vẫn là bằng chứng riêng; hai lỗi grid tuần7 có sẵn trên main, không chạy lại suite hoặc tuyên bố sửa trong task chỉ xác minh provenance này.
+
+\textbf{Artifact.} Hai complete archives2,944,147,520 và2,944,147,213 bytes giữ ngoài Git. Mỗi best.pt735,409,413 bytes; tổng hai weights1,470,818,826 bytes đã đối chiếu. Receipt week9-final-checkpoint-identity-v1 nằm trong artifacts.json; local receipt tại \code{results/week9_cuong_cpu_20261227/FINAL_CHECKPOINT_VERIFICATION.json}. Giữ NN dev submission14,024 bytes và results ZIP21,506 bytes từ run CPU đã có. PDF v0.24.1 tại \code{results/implementation_v0_24_1/}, trạng thái/kích thước ghi trong artifacts.json.
+
+\textbf{Known limitations.} Hai checkpoint NN42/43 không còn là thiếu hụt. Quyết định G3 primary/backup và review quy ước nhóm còn chờ; Overleaf tiếp tục hoãn. Strict round4 prediction equality ở CPU vẫn có điểm sát biên khác chuỗi, trong khi metric4 chữ số/fallback đạt; không đổi hoặc che kết quả đó. Chưa nộp Codabench và chưa commit/push tuần9.
+
+\textbf{Next action.} Người dùng review báo cáo rồi commit/push và mở PR khi yêu cầu; Khang merge. Không yêu cầu tải lại model, train lại NN hoặc chạy lại CPU cho mục xác minh đã đạt.
+
+
+\subsection*{2026-12-27 --- v0.24.2 --- Cương: rà soát tuần9 trước commit}
+
+\textbf{Scope.} Đối chiếu checklist tuần9, source notebooks, provenance checkpoint và số liệu với report/handoff. Không tạo commit/push trong task chuẩn bị này; không đổi recipe/model/metric hoặc pipeline peer.
+
+\textbf{Files.} Sửa I/O ở analyze\_dev.py và build\_notebook.py thành UTF-8/LF tường minh. Cập nhật test\_week9.py, đồng bộ notebook tạo sẵn và artifacts.json v3; report ghi trực tiếp link/GPU/phút train nguồn, số dòng từng nhóm. README phân biệt prefix folder dấu chấm với ZIP root prefix rỗng và có lệnh kiểm stream checkpoint; cập nhật handoff và tài liệu này. Vẫn giữ đúng8 file trong scripts/week9/cuong, không thêm metadata rời.
+
+\textbf{Evidence/tests.} Trước sửa, CLI builder dưới locale ASCII tái hiện UnicodeDecodeError khi đọc source tiếng Việt; sau sửa chạy đạt. Analyzer cũng chạy đạt dưới locale ASCII và xuất CSV nguyên byte. Regression test kiểm CLI ASCII/UTF-8, cùng assertion notebook tạo sẵn khớp builder.27 targeted tests đạt4.97s. Full suite235 passed/2 failed, không skip,92.36s; hai failures vẫn cùng grid-corruption cases đã tái hiện trên main sạch, không sửa code peer. Các input/inference/scoring helpers giữ nguyên; thay đổi source notebook chỉ là encoding đọc JSON metadata. Không chạy lại neural inference.
+
+\textbf{Data checks.} Đối chiếu fingerprints9 nguồn với receipt download pin version1, tính lại grid dev và hai final NN dev ZIP:20 metric rows và27 slice rows khớp nguyên byte với CSV hiện hữu. Dùng lệnh README để đọc lại actual inference members trong hai final backups và đối chiếu digests/config frozen: đạt. Không đọc test predictions, giải nén resume hoặc thay số liệu/CI. Metric4 chữ số và fallback của run CPU108.26s giữ giá trị; không đổi thành strict prediction-round4 equality.
+
+\textbf{Artifact.} week9-cuong-artifacts-v3 ghi kết quả precommit, source/file fingerprints và model verification. Giữ3 checkpoint nguồn, hai aggregate CSV, NN dev submission14,024 bytes và results ZIP21,506 bytes; binary chỉ ở vùng local ngoài Git. PDF v0.24.2 tại \code{results/implementation_v0_24_2/}; trạng thái, kích thước và số trang ghi artifacts.json.
+
+\textbf{Known limitations.} Full suite chưa xanh do hai lỗi baseline tuần7, không có failure mới quan sát được. G3 primary/backup và review quy ước Std75 chưa được nhóm chốt; B2 là tham chiếu rõ phạm vi và không đặt các quyết định chung thành gate mới cho commit phần Cương. Tổng runtime notebook nguồn chưa đo riêng, báo cáo ghi đúng phút train/inference invocation. Overleaf tiếp tục hoãn; chưa nộp Codabench.
+
+\textbf{Next action.} Stage đúng report/handoff/scripts tuần9 Cương và tài liệu này để người dùng commit khi yêu cầu, rồi push/PR để Khang review và merge. Nếu G3 chọn hệ khác B2 thì cập nhật bảng nhóm; không cần train lại NN42/43.
 
 \end{document}
