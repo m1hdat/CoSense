@@ -47,7 +47,7 @@
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.25.0 --- Cập nhật lần cuối: 28/12/2026}
+\date{Phiên bản 0.26.0 --- Cập nhật lần cuối: 29/12/2026}
 
 \begin{document}
 \maketitle
@@ -2082,5 +2082,17 @@ Checkpoint seed 42/43 lấy từ grid tuần 7, chưa đối chiếu hash với 
 \textbf{Known limitations.} Full suite chưa xanh do hai lỗi baseline tuần7, không có failure mới quan sát được. G3 primary/backup và review quy ước Std75 chưa được nhóm chốt; B2 là tham chiếu rõ phạm vi và không đặt các quyết định chung thành gate mới cho commit phần Cương. Tổng runtime notebook nguồn chưa đo riêng, báo cáo ghi đúng phút train/inference invocation. Overleaf tiếp tục hoãn; chưa nộp Codabench.
 
 \textbf{Next action.} Stage đúng report/handoff/scripts tuần9 Cương và tài liệu này để người dùng commit khi yêu cầu, rồi push/PR để Khang review và merge. Nếu G3 chọn hệ khác B2 thì cập nhật bảng nhóm; không cần train lại NN42/43.
+
+\subsection*{2026-12-29 --- khang/v0.26.0 --- PREDICT tự sinh input; thử trung bình B1+B2 trên dev}
+
+\textbf{Scope.} PREDICT tự sinh input dev/test không gold khi để trống đường dẫn. So trung bình đều B1+B2 (6 bộ dự đoán) với trung bình 3 seed B2, chỉ dev; hệ nộp không đổi.
+
+\textbf{Files.} \code{notebooks/PREDICT\_kaggle.ipynb}, \code{scripts/week9/dat/PREDICT\_3SEED\_DEV\_kaggle.ipynb}, \code{tests/test\_week9\_dat.py}, \code{scripts/week9/khang/compare\_b1b2.py}, \code{handoff/week9/khang.md}.
+
+\textbf{Evidence.} \code{tests/test\_week9\_dat.py}: 5 passed, 1 skipped. Log Kaggle do người dùng cung cấp: PREDICT dev NN 504 / PV 231 hợp lệ, điểm ensemble NN 0,5596 và 0,6893, PV 0,5211 (link: \url{https://www.kaggle.com/code/thaonguyencute/predict}; chưa đối chiếu version và output qua link). Bootstrap 10.000 lần theo expression trên PV BERT: B1+B2 có Spearman 0,4597 so với 0,5211, RMSE 0,9263 so với 0,8884; hai CI95 đều chứa 0.
+
+\textbf{Known limitations.} Results ZIP NN ở máy là BERT, không phải DeBERTa đã chốt, nên chưa đánh giá được B1+B2 cho hệ NN hiện tại (trên BERT: chênh nhỏ, CI chứa 0). CI chưa hiệu chỉnh so sánh bội. Chưa build PDF vì không tìm thấy TeX engine.
+
+\textbf{Next action.} Giữ B2 cho PV. Muốn thử NN: lấy dev predictions DeBERTa B1/B2 seed 42/43/44 rồi so lại.
 
 \end{document}

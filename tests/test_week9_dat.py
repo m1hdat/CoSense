@@ -43,7 +43,7 @@ def make_inputs(tmp_path):
 
 
 def test_blank_inputs_stop(tmp_path):
-    with pytest.raises(ValueError, match='chưa điền'):
+    with pytest.raises(FileNotFoundError, match='Add Input Dataset dữ liệu'):
         exec(config(tmp_path), {})
 
 
