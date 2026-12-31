@@ -196,6 +196,27 @@ def test_llm_member_stops_when_features_do_not_match(lib, tmp_path, monkeypatch)
         run()
 
 
+def test_each_llm_runs_apart_and_its_download_is_deleted(lib, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(lib['tempfile'], 'tempdir', str(tmp_path / 'tmp'))
+    (tmp_path / 'tmp').mkdir()
+    script = tmp_path / 'fake.py'
+    script.write_text("""import json, os, pickle, sys
+from pathlib import Path
+import numpy as np
+job = json.loads(sys.argv[2]); hub = Path(os.environ['HF_HUB_CACHE']); (hub / 'blobs').mkdir(parents=True); (hub / 'blobs' / 'weights').write_bytes(b'x' * 1000)
+assert sys.argv[1] == 'features' and hub.is_relative_to(job['folder'])
+for ds, rows in pickle.loads(Path(job['folder'], 'rows.pkl').read_bytes()).items(): np.savez(Path(job['folder'], ds + '.npz'), ctx=np.array([r['v'] for r in rows]))
+print('FEATURES', job['name']); print('noise'); sys.exit('tải hỏng' if job['name'] == 'bad' else 0)
+""", encoding='utf-8')
+    run = lambda name: lib['llm_features_apart'](name, {'en-pv': [dict(v=3), dict(v=5)]}, torch.device('cpu'), script=script)
+    assert run('good')['en-pv']['ctx'].tolist() == [3, 5]
+    shown = capsys.readouterr().out
+    assert 'FEATURES good' in shown and 'noise' not in shown
+    with pytest.raises(RuntimeError, match='tải hỏng'):
+        run('bad')
+    assert not list((tmp_path / 'tmp').iterdir())  # không còn model hay câu nào sót lại
+
+
 # ---------- notebook ----------
 
 def test_notebooks_are_generated_from_the_current_code():

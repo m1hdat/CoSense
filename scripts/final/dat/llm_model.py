@@ -4,7 +4,9 @@ Ghép sau `pair_model.py` khi sinh notebook (xem build_notebooks.py). LLM đư�
 state ở token cuối của câu hỏi, tại bốn độ sâu. Mỗi câu có hai câu hỏi: 'ctx' kèm câu, 'type' chỉ có cụm từ. Đặc trưng của mọi
 LLM vào chung một ridge cho mỗi output, học cùng lúc tiếng Anh và tiếng Đức. Mỗi LLM góp bao nhiêu do CV trên train chọn.
 """
-import shutil
+import pickle
+import subprocess
+import tempfile
 
 from transformers import AutoModelForCausalLM
 
@@ -62,13 +64,6 @@ def load_llm(name, device, path=None):
     return model, tok
 
 
-def forget(name):
-    """Trên Kaggle: xóa bản tải về của một LLM khi đã dùng xong, vì mọi LLM cộng lại không vừa đĩa tạm."""
-    if not Path('/kaggle/working').exists(): return
-    from huggingface_hub.constants import HF_HUB_CACHE
-    shutil.rmtree(Path(HF_HUB_CACHE)/('models--'+LLMS[name]['repo'].replace('/', '--')), ignore_errors=True); print('ĐĨA TRỐNG', round(shutil.disk_usage(HF_HUB_CACHE).free/1e9), 'GB', flush=True)
-
-
 def extract(model, tok, texts, bs, device, scale=1.):
     """Trả (hidden/scale [n, lớp, d] float16, kỳ vọng điểm [n]) ở token cuối của từng câu hỏi."""
     digits = [tok.encode(str(k), add_special_tokens=False) for k in range(6)]
@@ -110,6 +105,31 @@ def llm_features(name, data, device, path=None):
         print('FEATURES', name, ds, res[ds]['ctx'].shape, flush=True)
     del model; gc.collect(); torch.cuda.empty_cache() if device.type == 'cuda' else None
     return res
+
+
+def llm_features_apart(name, data, device, path=None, script=None):
+    """Như `llm_features`, nhưng LLM chạy trong tiến trình riêng và tải về thư mục tạm riêng, xong thì xóa cả thư mục.
+
+    Bốn LLM tải về hơn 100 GB, vượt đĩa tạm của Kaggle, nên phải xóa từng model. Không xóa trong cache chung của Hugging Face:
+    bản mới để file thật ở kho `blobs` dùng chung, xóa thư mục của model chỉ mất đường dẫn mà không trả lại đĩa.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp, tail = Path(tmp), []; (tmp/'rows.pkl').write_bytes(pickle.dumps(data)); env = dict(os.environ, HF_HUB_CACHE=str(tmp/'hub'), HF_XET_CACHE=str(tmp/'xet'), PYTHONUTF8='1', TOKENIZERS_PARALLELISM='false')
+        job = [sys.executable, '-u', str(script or __file__), 'features', json.dumps(dict(name=name, folder=str(tmp), device=device.type, path=path and str(path)))]
+        with subprocess.Popen(job, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace', env=env) as p:
+            for line in p.stdout:
+                tail = [*tail, line][-60:]
+                if line.startswith(('EXTRACT', 'FEATURES')): print(line.rstrip(), flush=True)
+        if p.returncode: raise RuntimeError(f'LLM {name} dừng với mã {p.returncode}\n'+''.join(tail)[-6000:])
+        used = sum(f.stat().st_size for f in tmp.rglob('*') if f.is_file() and not f.is_symlink()); res = {}
+        for ds in data:
+            with np.load(tmp/f'{ds}.npz') as z: res[ds] = {k: z[k] for k in z.files}
+    print('ĐÃ XÓA', name, round(used/1e9, 1), 'GB tải về', flush=True)
+    return res
+
+
+def run_llm_features(name, folder, device, path=None):
+    for ds, f in llm_features(name, pickle.loads((Path(folder)/'rows.pkl').read_bytes()), torch.device(device), path).items(): np.savez(Path(folder)/f'{ds}.npz', **f)
 
 
 # ---------- ridge ----------
@@ -213,8 +233,9 @@ def llm_predict(names, feature_root, train, tests, device, probe=16, tol=.15, pa
     mỗi bộ và dừng nếu dự đoán từ đặc trưng mới lệch quá `tol` so với đặc trưng đã lưu.
     """
     saved = llm_load(feature_root, names, train); pick = {ds: np.linspace(0, len(train[ds])-1, probe).astype(int) for ds in tests}; fresh = {}
+    features = llm_features_apart if device.type == 'cuda' else llm_features
     for m in names:
-        F = llm_features(m, {ds: rows+[train[ds][i] for i in pick[ds]] for ds, rows in tests.items()}, device, (paths or {}).get(m)); forget(m)
+        F = features(m, {ds: rows+[train[ds][i] for i in pick[ds]] for ds, rows in tests.items()}, device, (paths or {}).get(m))
         fresh[m] = {ds: {k: np.concatenate([F[ds][k], saved[m][ds][k][pick[ds]]]) for k in ('ctx', 'type')} for ds in tests}  # câu test, câu dò mới, câu dò đã lưu
     res = {ds: [] for ds in tests}
     for task in sorted({ds[3:] for ds in tests}):
@@ -270,5 +291,5 @@ def run_llm_job(root, out_dir, name, folds_path, smoke=False, path=None):
     print('JOB_DONE', name, 'sec', round(time.time()-t0), flush=True)
 
 
-if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] in ('llm', 'ridge'):
-    (run_llm_job if sys.argv[1] == 'llm' else run_llm_ridge)(**json.loads(sys.argv[2]))
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] in ('llm', 'ridge', 'features'):
+    {'llm': run_llm_job, 'ridge': run_llm_ridge, 'features': run_llm_features}[sys.argv[1]](**json.loads(sys.argv[2]))

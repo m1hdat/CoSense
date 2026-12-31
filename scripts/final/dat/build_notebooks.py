@@ -102,7 +102,7 @@ LLM_TAIL = '''print(sorted(p.name for p in W.iterdir() if p.suffix in ('.npz', '
 
 PREDICT_INTRO = '''# Hệ dat-final, bước 3: dự đoán file test và ghi `submission.zip`
 
-1. Add Input output của các notebook: {kernels}; và `minhdat27/cosense-data`, `minhdat27/cosense-max-inputs`.
+1. Add Input output của các notebook: {kernels}; Dataset {datasets}; và `minhdat27/cosense-data`, `minhdat27/cosense-max-inputs`.
 2. Add Input Dataset **riêng tư** chứa file test của BTC, tên `[en|de]-[nn|pv]-test.tsv`. Có file nào dự đoán file đó. Tên khác thì điền đường dẫn vào `TEST_FILES`.
 3. Bật **GPU T4 x2** và **Internet**, Run All, chờ dòng `SUBMISSION_READY`. File nộp: `/kaggle/working/submission.zip`.
 
@@ -186,7 +186,7 @@ def build():
     return {
         'DAT_FINAL_TRAIN_kaggle.ipynb': notebook(TRAIN_INTRO, [plain, library(), head(TRAIN_HEAD, pairs), SCHEDULER, TRAIN_TAIL]),
         'DAT_FINAL_LLM_kaggle.ipynb': notebook(LLM_INTRO, [with_llm, library(), head(LLM_HEAD, llms), SCHEDULER, LLM_TAIL]),
-        'DAT_FINAL_PREDICT_kaggle.ipynb': notebook(PREDICT_INTRO.format(kernels=kernels), [with_llm, library(), PREDICT.format(use=SYSTEM['use'], llms=SYSTEM['llms'], runs=sorted(x for v in pairs.values() for x in v))]),
+        'DAT_FINAL_PREDICT_kaggle.ipynb': notebook(PREDICT_INTRO.format(kernels=kernels, datasets=', '.join(f'`{d}`' for d in SYSTEM['datasets'])), [with_llm, library(), PREDICT.format(use=SYSTEM['use'], llms=SYSTEM['llms'], runs=sorted(x for v in pairs.values() for x in v))]),
     }
 
 

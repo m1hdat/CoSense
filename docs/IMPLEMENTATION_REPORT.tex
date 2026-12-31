@@ -42,12 +42,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{CoSense}
-\rhead{Implementation Report v0.27.0}
+\rhead{Implementation Report v0.28.0}
 \cfoot{\thepage}
 
 \title{\textbf{CoSense}\\Báo cáo triển khai, thực nghiệm và đánh giá\\SemEval--2027 Task 5 ComPartMent}
 \author{Nhóm CoSense}
-\date{Phiên bản 0.27.0 --- Cập nhật lần cuối: 31/12/2026}
+\date{Phiên bản 0.28.0 --- Cập nhật lần cuối: 31/12/2026}
 
 \begin{document}
 \maketitle
@@ -56,13 +56,13 @@
 
 \section{Tóm tắt điều hành}
 
-\paragraph{Hệ dat-final của Đạt, 31/12, v0.27.0.}
+\paragraph{Hệ dat-final của Đạt, 31/12, v0.28.0.}
 Nhánh \code{dat-final} dùng một hệ nộp khác recipe đang khóa. Nhánh \code{khang/week9-predict} và
 \code{plan/recipe_final.md} giữ nguyên. Hệ mới lấy trung bình có trọng số của các model đọc cặp (cụm từ, câu) và một hồi quy
 ridge trên hidden state của LLM mở, dự đoán được cả bốn bộ EN/DE. Hai hệ được chấm trên cùng 5 fold chia theo expression
-của tập train, bỏ các expression thuộc internal test. So với hệ khóa (trung bình 3 seed), Spearman NN ModAvg tăng từ 0,592 lên 0,685, NN HeadAvg từ 0,629 lên 0,705, PV từ 0,538 lên 0,788; cả ba CI95 theo expression đều nằm trên 0.
+của tập train, bỏ các expression thuộc internal test. So với hệ khóa (trung bình 3 seed), Spearman NN ModAvg tăng từ 0,592 lên 0,698, NN HeadAvg từ 0,629 lên 0,722, PV từ 0,538 lên 0,813; cả ba CI95 theo expression đều nằm trên 0.
 Đây là điểm ước lượng trên train, chưa có điểm Codabench. Lý do hơn, giới hạn và các bước ngày thi:
-\code{docs/DAT_FINAL.md}. Chi tiết ở entry v0.27.0 cuối báo cáo.
+\code{docs/DAT_FINAL.md}. Chi tiết ở hai entry v0.27.0 và v0.28.0 cuối báo cáo.
 
 \paragraph{Tuần9 Cương,27/12, v0.24.2.}
 Pull main sau khi PR tuần8 Cương và PR tuần9 Đạt đã merge; nhánh làm việc cuong-week9. Đã có bảng dev NN B1 ba seed và mean3,27 nhóm dev của B2 mean3 và đoạn tiền xử lý English. Nạp ba checkpoint NN B1 grid version1 đã kiểm inventory, chạy PREDICT thật trên CPU với input NN504 không gold/Std: file NN đúng IDs/thứ tự và validator repo đạt. Metric Spearman/RMSE khớp4 chữ số, fallback0 mỗi seed; tổng ba lời gọi nạp/tokenize/infer108.26s. Prediction lệch tối đa7.99e-6, một số sát biên làm tròn4 nên không có strict prediction-round4 equality; tiêu chí metric4 chữ số/fallback của plan đạt. Seed44 đã trùng checkpoint final Đạt; sau nhận complete ZIP42/43, best.pt/tokenizer/encoder của cả hai cũng trùng byte với bản grid đã replay, config.json cùng giá trị nhưng khác thứ tự khóa. Đã đóng mục xác minh model42/43; CPU replay giữ nguyên giá trị vì toàn bộ tham số inference tương đương. Rà soát precommit sửa I/O UTF-8/LF, chống lỗi locale ASCII và kiểm notebook tạo sẵn khớp builder; tính lại các CSV vẫn nguyên byte. Phần kỹ thuật Cương đủ bàn giao, G3 và review quy ước nhóm là việc chung. Không train mới, chấm test hoặc chọn hệ từ test. Hồ sơ tuần9 bàn giao theo yêu cầu commit/push; trạng thái công bố tra Git refs. Overleaf tiếp tục hoãn.
@@ -730,8 +730,8 @@ Aggregate mới có18 point rows và12 summary rows tách dev/test, thêm NN/B0;
 \toprule
 Hạng mục & Kết quả & Trạng thái \\
 \midrule
-Hệ dat-final & Toàn bộ \code{tests/}: 204 passed, chia bốn nhóm; gồm test ghép cặp, fold, ridge, định dạng file và đồng bộ notebook & \statusok \\
-Tổng duyệt dat-final & T4 x2, 1.335 câu train bỏ nhãn của bốn bộ, 77 phút: đủ bốn file đúng định dạng, khớp đúng cột nhãn. Lượt chạy dừng ở ngưỡng kiểm cuối (0,8), sau khi đã ghi file; ngưỡng đã sửa thành 0,6 & \statusok \\
+Hệ dat-final & Toàn bộ \code{tests/}: 205 passed, chia bốn nhóm; gồm test ghép cặp, fold, ridge, định dạng file và đồng bộ notebook & \statusok \\
+Tổng duyệt dat-final & T4 x2, 1.335 câu train bỏ nhãn của bốn bộ, đủ bốn LLM, 108 phút: chạy hết luồng, đủ bốn file đúng định dạng, khớp đúng cột nhãn & \statusok \\
 Core pytest (27/12) & Precommit:235 passed/2 failed, không skip;27 targeted tests đạt, gồm regression locale ASCII. Hai lỗi grid tuần7 giữ nguyên baseline main & \statuspartial \\
 Week7 Cương local &12 sources,9 summary rows và60 CI rows; PDF23/12 build PASS, nhãn theo metadata. Overleaf tạm hoãn theo yêu cầu & \statusok \\
 Week9 model identity & Final42/43 best.pt/tokenizer/encoder trùng bản replay, config cùng JSON values; metadata/source scope đạt & \statusok \\
@@ -758,7 +758,7 @@ RoBERTa seeds 43/44 & Version~\#4 và \#5 cùng thành công; sáu results ZIP q
 RoBERTa aggregate & Cùng manifest/config/236 dev IDs; mean, sample SD và paired gain đã sinh; 2 regression tests PASS trong WSL & \statusok \\
 DeBERTa-v3 results & NN/PV results ZIP qua CRC/layout, manifest/config/dev-order parity và metric recomputation; cả ba output \code{better} ở seed 42 & \statusok \\
 DeBERTa-v3 model reload & Hai complete ZIP qua full CRC/layout; embedded results parity; NN/PV best checkpoint strict-load và CPU forward pass hữu hạn & \statusok \\
-LaTeX build & v0.27.0 chưa build vì máy không có TeX engine; v0.24.2 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
+LaTeX build & v0.28.0 chưa build vì máy không có TeX engine; v0.24.2 build PASS bằng Tectonic0.17.0 local, dùng font fallback; còn cảnh báo layout trong log & \statusok \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -773,7 +773,7 @@ Xác nhận danh sách metric theo ghi nhận RUN\_GUIDE ngày12/11 khác với 
 
 \section{Trạng thái hiện tại và bước tiếp theo}
 
-Ngày 31/12, trên nhánh \code{dat-final}: hệ gồm ba model cặp cho EN, hai cho DE và một ridge trên hidden state của ba LLM mở. Đã chấm 5 fold, đã tổng duyệt trên GPU, chưa nộp CodaBench. Đang thử thêm Gemma 31B và một LLM tinh chỉnh bằng LoRA; chỉ thêm nếu điểm ngoài fold tăng.
+Ngày 31/12, trên nhánh \code{dat-final}: hệ gồm ba model cặp cho EN, hai cho DE và một ridge trên hidden state của bốn LLM mở (8, 12, 24, 31 tỷ tham số). Hệ đã chốt, đã chấm 5 fold, kiểm một lần trên internal test và tổng duyệt trên GPU; chưa nộp CodaBench.
 
 Ngày27/12 đã pull main chứa PR tuần8 Cương và PR tuần9 Đạt, tạo cuong-week9 từ main mới nhất. Report/handoff tuần9 đã có; bàn giao theo yêu cầu commit/push, trạng thái công bố tra Git refs. Các mốc Git cũ dưới đây giữ theo thời điểm bàn giao từng tuần.
 
@@ -2130,5 +2130,19 @@ Checkpoint seed 42/43 lấy từ grid tuần 7, chưa đối chiếu hash với 
 \textbf{Known limitations.} Điểm là ước lượng ngoài fold trên train; hệ được ghép và chấm trên cùng năm fold nên có thể hơi lạc quan. Metric phụ (tương quan độ biến thiên theo ngữ cảnh) của HeadAvg thấp hơn hệ khóa. Chưa chấm internal test cho hệ này, chưa chạy evaluation script chính thức, chưa nộp CodaBench. Ngày thi cần GPU T4 x2 và tải LLM từ Hugging Face; không tải được thì dùng \code{PAIRS_ONLY}. Chưa build PDF vì máy không có TeX engine.
 
 \textbf{Next action.} Thử Gemma 31B và LoRA, chỉ nhận khi điểm ngoài fold tăng; tải evaluation script của BTC; khi có test (10/01/2027) làm theo mục Ngày thi trong \code{docs/DAT_FINAL.md}.
+
+\subsection*{2026-12-31 --- dat/v0.28.0 --- Hệ dat-final thêm Gemma 31B}
+
+\textbf{Scope.} Thêm Gemma 4 31B (bản 4-bit) vào thành viên LLM của hệ dat-final, trọng số hồi quy LLM từ ba lên bốn phần. Mỗi LLM chạy trong tiến trình riêng với thư mục tải riêng và được xóa sau khi dùng. Chốt hệ, rồi chấm một lần trên các expression internal test. Không sửa nhánh \code{khang/week9-predict} hay recipe đang khóa.
+
+\textbf{Files.} \code{scripts/final/dat/final_system.json}, \code{scripts/final/dat/build_notebooks.py}, \code{scripts/final/dat/llm_model.py}, \code{tests/test_dat_final.py}, các bảng \code{scripts/final/dat/*.csv}, ba notebook \code{notebooks/DAT_FINAL_*_kaggle.ipynb}, \code{docs/DAT_FINAL.md}.
+
+\textbf{Evidence.} So trên cùng 5 fold theo expression của tập train, bỏ expression thuộc internal test, hệ khóa chạy đủ 3 seed; CI95 từ 2.000 lần bốc lại theo expression. Chênh Spearman: NN ModAvg +0,106 [+0,086; +0,128], NN HeadAvg +0,093 [+0,072; +0,118], PV +0,274 [+0,219; +0,337]. Tiếng Đức chưa có hệ để so: DE NN ModAvg 0,667, HeadAvg 0,874, DE PV 0,795. Tách từng thay đổi, theo thứ tự ModAvg, HeadAvg, PV: đổi BERT sang DeBERTa-v3-base trong thiết kế cũ (chỉ PV) +0,124 [+0,082; +0,168]; thiết kế mới vẫn DeBERTa-v3-base +0,028 [+0,010; +0,047], +0,016 [+0,000; +0,035], +0,062 [+0,035; +0,091]; thêm model cặp lớn +0,024 [+0,011; +0,037], +0,017 [+0,004; +0,029], +0,014 [$-$0,001; +0,030]; thêm LLM +0,054 [+0,038; +0,072], +0,060 [+0,042; +0,081], +0,074 [+0,054; +0,098]. Trên các expression internal test, chấm một lần sau khi chốt hệ: NN ModAvg 0,581 lên 0,747, +0,166 [+0,093; +0,247]; NN HeadAvg 0,576 lên 0,641, +0,066 [+0,013; +0,119]; PV 0,555 lên 0,855, +0,300 [+0,181; +0,446]. Tổng duyệt trên Kaggle T4 x2 với 1.335 câu train bỏ nhãn, đủ bốn LLM, 108 phút: model cặp dự đoán lại lệch trung bình không quá 0,0012 so với lúc huấn luyện, đặc trưng LLM trích lại làm dự đoán lệch lớn nhất 0,006; bốn file đúng định dạng, tương quan với đúng cột nhãn 0,79 đến 0,94, với cột kia không quá 0,16. Lượt tổng duyệt ngay trước đó bị Kaggle ngắt mà không có log; kiểm riêng cho thấy lệnh xóa LLM cũ không trả lại đĩa, nên nguyên nhân được suy ra là đầy đĩa. Test: 205 passed. \code{git diff --check} đạt.
+
+\textbf{Artifact.} Bảng chấm \code{scripts/final/dat/results_*.csv} và \code{explain.csv} (dưới 6 KB mỗi file, không có câu). \code{rehearsal.zip} 11,7 KB chỉ giữ ở máy. 50 checkpoint model cặp và đặc trưng LLM nằm trong output các notebook Kaggle riêng tư ghi ở \code{docs/DAT_FINAL.md}, không commit.
+
+\textbf{Known limitations.} Điểm là ước lượng ngoài fold trên train; hệ được ghép và chấm trên cùng năm fold nên có thể hơi lạc quan. Chưa chạy evaluation script chính thức, chưa nộp CodaBench. Ngày thi cần GPU T4 x2 và tải LLM từ Hugging Face; không tải được thì dùng \code{PAIRS_ONLY}. Chưa build PDF vì máy không có TeX engine.
+
+\textbf{Next action.} Tải evaluation script của BTC và chấm thử một file dev; nộp thử practice phase để kiểm định dạng; khi có test (10/01/2027) làm theo mục Ngày thi trong \code{docs/DAT_FINAL.md}.
 
 \end{document}

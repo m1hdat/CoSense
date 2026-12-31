@@ -4,29 +4,30 @@
    "debL_en": 1,
    "debB_en": 1,
    "xlmrL_all": 1,
-   "llm": 3
+   "llm": 4
   },
   "en-pv": {
    "debL_en": 1,
    "debB_en": 1,
    "xlmrL_all": 1,
-   "llm": 3
+   "llm": 4
   },
   "de-nn": {
    "xlmrL_all": 1,
    "gbertL_de": 1,
-   "llm": 3
+   "llm": 4
   },
   "de-pv": {
    "xlmrL_all": 1,
    "gbertL_de": 1,
-   "llm": 3
+   "llm": 4
   }
  },
  "llms": [
   "qwen3-8b",
   "nemo-12b",
-  "small-24b"
+  "small-24b",
+  "gemma4-31b"
  ],
  "pair_runs": {
   "en": [
@@ -85,6 +86,9 @@
   ],
   "24b": [
    "small-24b"
+  ],
+  "31b": [
+   "gemma4-31b"
   ]
  },
  "kernels": [
@@ -94,5 +98,8 @@
   "cosense-max-multi-s43",
   "cosense-llm-probe",
   "cosense-llm-24b"
+ ],
+ "datasets": [
+  "cosense-gemma31-features"
  ]
 }
