@@ -77,7 +77,7 @@ def validate_submission(path,expected_ids,task):
 
 def submission_zip(path,files):
     if not files: raise ValueError('No settings selected')
-    allowed={'en-nn-pred.tsv','en-pv-pred.tsv'}
+    allowed={f'{lang}-{task}-pred.tsv' for lang in ('en','de') for task in SCHEMAS}
     files=[Path(f) for f in files]; names=[f.name for f in files]
     if any(name not in allowed for name in names): raise ValueError('Unexpected submission filename')
     if len(names)!=len(set(names)): raise ValueError('Duplicate submission filename')

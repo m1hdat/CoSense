@@ -1,0 +1,98 @@
+{
+ "use": {
+  "en-nn": {
+   "debL_en": 1,
+   "debB_en": 1,
+   "xlmrL_all": 1,
+   "llm": 3
+  },
+  "en-pv": {
+   "debL_en": 1,
+   "debB_en": 1,
+   "xlmrL_all": 1,
+   "llm": 3
+  },
+  "de-nn": {
+   "xlmrL_all": 1,
+   "gbertL_de": 1,
+   "llm": 3
+  },
+  "de-pv": {
+   "xlmrL_all": 1,
+   "gbertL_de": 1,
+   "llm": 3
+  }
+ },
+ "llms": [
+  "qwen3-8b",
+  "nemo-12b",
+  "small-24b"
+ ],
+ "pair_runs": {
+  "en": [
+   [
+    "debL_en",
+    42
+   ],
+   [
+    "debB_en",
+    42
+   ]
+  ],
+  "multi": [
+   [
+    "xlmrL_all",
+    42
+   ],
+   [
+    "gbertL_de",
+    42
+   ]
+  ],
+  "en_more": [
+   [
+    "debL_en",
+    43
+   ],
+   [
+    "debB_en",
+    43
+   ],
+   [
+    "debL_en",
+    44
+   ],
+   [
+    "debB_en",
+    44
+   ]
+  ],
+  "multi_43": [
+   [
+    "xlmrL_all",
+    43
+   ],
+   [
+    "gbertL_de",
+    43
+   ]
+  ]
+ },
+ "llm_runs": {
+  "8b_12b": [
+   "qwen3-8b",
+   "nemo-12b"
+  ],
+  "24b": [
+   "small-24b"
+  ]
+ },
+ "kernels": [
+  "cosense-max-en",
+  "cosense-max-en-s4344",
+  "cosense-max-multi",
+  "cosense-max-multi-s43",
+  "cosense-llm-probe",
+  "cosense-llm-24b"
+ ]
+}

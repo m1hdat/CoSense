@@ -94,6 +94,10 @@ def test_bundle_and_submission_validation(tmp_path):
     import zipfile
     with zipfile.ZipFile(archive) as z: assert z.namelist()==['en-nn-pred.tsv']
     with pytest.raises(ValueError,match='Duplicate'): submission_zip(archive,[path,path])
+    german=tmp_path/'de-nn-pred.tsv'; german.write_bytes(path.read_bytes()); submission_zip(archive,[path,german])
+    with zipfile.ZipFile(archive) as z: assert z.namelist()==['en-nn-pred.tsv','de-nn-pred.tsv']
+    other=tmp_path/'fr-nn-pred.tsv'; other.write_bytes(path.read_bytes())
+    with pytest.raises(ValueError,match='filename'): submission_zip(archive,[other])
     with pytest.raises(ValueError,match='order'): write_submission(path,r,f,dict(meta,output_order=['HeadAvg','ModAvg']))
     with pytest.raises(ValueError,match='coverage'): write_submission(path,r,f.iloc[1:],meta)
     f.loc[0,'pred_ModAvg']=np.inf

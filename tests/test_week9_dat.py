@@ -43,8 +43,22 @@ def make_inputs(tmp_path):
 
 
 def test_blank_inputs_stop(tmp_path):
-    with pytest.raises(FileNotFoundError, match='Add Input Dataset dữ liệu'):
+    with pytest.raises(ValueError, match='REHEARSAL = True'):  # không tự chạy dev rồi ra submission.zip
         exec(config(tmp_path), {})
+    with pytest.raises(FileNotFoundError, match='Add Input Dataset dữ liệu'):
+        exec(config(tmp_path).replace('REHEARSAL = False', 'REHEARSAL = True'), {})
+
+
+def test_official_test_files_are_found(tmp_path):
+    make_models(tmp_path)
+    nn, _ = make_inputs(tmp_path)
+    official = tmp_path / 'input/official/en-nn-test.tsv'
+    official.parent.mkdir(parents=True)
+    official.write_bytes(nn.read_bytes())
+    ns = {}
+    exec(config(tmp_path), ns)
+    assert ns['INPUT_PATHS'] == {'nn': str(official), 'pv': ''} and ns['TASKS'] == ['nn']
+    assert not any(ns['DEV_LABELED_PATHS'].values())
 
 
 def test_missing_seed_stops(tmp_path):

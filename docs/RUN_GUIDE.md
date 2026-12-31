@@ -6,6 +6,7 @@
 
 | File/thư mục | Dùng lúc nào? |
 |---|---|
+| `notebooks/DAT_FINAL_{TRAIN,LLM,PREDICT}_kaggle.ipynb` | Hệ nộp của nhánh `dat-final`, đủ tiếng Anh và tiếng Đức. Hệ gồm gì, vì sao hơn hệ đang khóa, các bước ngày thi: [DAT_FINAL.md](DAT_FINAL.md) |
 | `notebooks/B1_kaggle.ipynb`, `B2_kaggle.ipynb` | Sửa code training trực tiếp, import lên Kaggle |
 | `notebooks/PV_RoBERTa_B1_B2_seed42_kaggle.ipynb` | Pilot RoBERTa PV seed 42; gate toàn bộ preprocessing rồi chạy B1/B2 tuần tự |
 | `notebooks/{NN,PV}_DeBERTaV3_B2_seed42_kaggle.ipynb` | Pilot tuần 5 DeBERTa-v3 B2; mặc định smoke, gate chỉ train/dev |
@@ -129,7 +130,11 @@ Mở http://localhost:8501. Data explorer đọc TSV; Results explorer upload ha
 
 ## 5. Chuẩn bị official submission — còn phải làm
 
-### PREDICT 3 seed (tuần 9, bản hiện hành)
+### Hệ dat-final (hệ nộp của nhánh này)
+
+Làm theo mục "Ngày thi" trong [DAT_FINAL.md](DAT_FINAL.md). Notebook: [DAT_FINAL_PREDICT_kaggle.ipynb](../notebooks/DAT_FINAL_PREDICT_kaggle.ipynb).
+
+### PREDICT 3 seed (tuần 9, hệ đang khóa, chỉ tiếng Anh)
 
 [PREDICT_kaggle.ipynb](../notebooks/PREDICT_kaggle.ipynb) chạy ba checkpoint seed 42/43/44 của từng task, lấy trung bình điểm và xuất file nộp. NN dùng DeBERTa-v3 B2, PV dùng BERT B2.
 
@@ -141,7 +146,7 @@ Mở http://localhost:8501. Data explorer đọc TSV; Results explorer upload ha
 Kaggle đã giải nén model ZIP thành thư mục. Đây là checkpoint grid tuần 7; seed 44 có `best.pt` trùng hash với final run tuần 8 ([NN](https://www.kaggle.com/datasets/minhdat27/nn-b2-deberta-seed44), [PV](https://www.kaggle.com/datasets/jamel27/pv-b2-bert-seed44)).
 
 1. Add Input hai Dataset trên và Dataset chứa TSV không có cột gold/Std. Bật GPU; Internet cần khi phải cài thêm thư viện.
-2. Điền `INPUT_PATHS` ở ô đầu; để trống task không chạy. Notebook tự tìm model; dùng ZIP hoặc checkpoint khác thì điền `MODEL_PATHS`.
+2. Ngày thi: gắn Dataset có `en-nn-test.tsv`/`en-pv-test.tsv` (tự tìm) hoặc điền `INPUT_PATHS`; task không có file thì không chạy, không có file nào thì notebook dừng. Tổng duyệt: đặt `REHEARSAL = True`, output là `rehearsal.zip`. Notebook tự tìm model; dùng ZIP hoặc checkpoint khác thì điền `MODEL_PATHS`.
 3. Run All, chờ `SUBMISSION_VALID` cho từng task và `SUBMISSION_ZIP`. Output ở `/kaggle/working/ensemble/`: `{nn,pv}/en-{nn,pv}-pred.tsv`, `submission.zip`, và file nộp từng seed trong `seed42/`, `seed43/`, `seed44/`.
 
 Muốn kiểm nhanh trên dev mà không điền đường dẫn: chạy [PREDICT_3SEED_DEV_kaggle.ipynb](../scripts/week9/dat/PREDICT_3SEED_DEV_kaggle.ipynb), Add Input thêm `minhdat27/cosense-data`.

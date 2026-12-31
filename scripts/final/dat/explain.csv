@@ -1,0 +1,53 @@
+dataset,output,what,before,after,n,gain,low,high
+en-nn,ModAvg,giữa các cụm,0.733413,0.8314,379,,,
+en-nn,ModAvg,trong cụm,0.277648,0.338525,2983,,,
+en-nn,ModAvg,fold 0,0.548681,0.672978,579,,,
+en-nn,ModAvg,fold 1,0.687579,0.761107,589,,,
+en-nn,ModAvg,fold 2,0.609763,0.660393,558,,,
+en-nn,ModAvg,fold 3,0.558225,0.634684,614,,,
+en-nn,ModAvg,fold 4,0.581957,0.685844,643,,,
+en-nn,ModAvg,hệ khóa tìm được cụm trong câu,0.59104,0.685504,2901,,,
+en-nn,ModAvg,hệ khóa không tìm được cụm,0.659327,0.672054,82,,,
+en-nn,ModAvg,"bước 2: thiết kế mới, vẫn DeBERTa-v3-base, seed 42/43/44",0.592475,0.620554,2983,0.028079,0.01025,0.04659
+en-nn,ModAvg,bước 3: thêm model cặp lớn,0.620554,0.644256,2983,0.023702,0.010616,0.037429
+en-nn,ModAvg,bước 4: thêm LLM,0.644256,0.684824,2983,0.040568,0.025288,0.058106
+en-nn,ModAvg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.636572,0.668859,2983,0.032288,0.015277,0.049684
+en-nn,ModAvg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.636572,0.660395,2983,0.023824,2.4e-05,0.047026
+en-nn,HeadAvg,giữa các cụm,0.800874,0.868241,379,,,
+en-nn,HeadAvg,trong cụm,0.271444,0.32848,2983,,,
+en-nn,HeadAvg,fold 0,0.675548,0.738623,579,,,
+en-nn,HeadAvg,fold 1,0.599953,0.661275,589,,,
+en-nn,HeadAvg,fold 2,0.648359,0.726401,558,,,
+en-nn,HeadAvg,fold 3,0.599353,0.666035,614,,,
+en-nn,HeadAvg,fold 4,0.605127,0.695141,643,,,
+en-nn,HeadAvg,hệ khóa tìm được cụm trong câu,0.631659,0.706751,2901,,,
+en-nn,HeadAvg,hệ khóa không tìm được cụm,0.579464,0.609986,82,,,
+en-nn,HeadAvg,"bước 2: thiết kế mới, vẫn DeBERTa-v3-base, seed 42/43/44",0.629013,0.645467,2983,0.016454,-0.000379,0.034737
+en-nn,HeadAvg,bước 3: thêm model cặp lớn,0.645467,0.662077,2983,0.01661,0.004451,0.028546
+en-nn,HeadAvg,bước 4: thêm LLM,0.662077,0.704577,2983,0.0425,0.026212,0.060744
+en-nn,HeadAvg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.649412,0.691147,2983,0.041735,0.026737,0.058159
+en-nn,HeadAvg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.649412,0.685563,2983,0.036151,0.016179,0.058664
+en-pv,Avg,giữa các cụm,0.64829,0.904535,136,,,
+en-pv,Avg,trong cụm,0.42549,0.655204,1331,,,
+en-pv,Avg,fold 0,0.492245,0.771159,243,,,
+en-pv,Avg,fold 1,0.597123,0.787436,280,,,
+en-pv,Avg,fold 2,0.590631,0.820848,276,,,
+en-pv,Avg,fold 3,0.592436,0.773927,250,,,
+en-pv,Avg,fold 4,0.456261,0.766731,282,,,
+en-pv,Avg,hệ khóa tìm được cụm trong câu,0.57283,0.78343,1127,,,
+en-pv,Avg,hệ khóa không tìm được cụm,0.332281,0.806171,204,,,
+en-pv,Avg,"bước 1: đổi BERT sang DeBERTa-v3-base, thiết kế cũ",0.538367,0.662161,1331,0.123794,0.082082,0.168431
+en-pv,Avg,"bước 2: thiết kế mới, vẫn DeBERTa-v3-base, seed 42/43/44",0.662161,0.724596,1331,0.062435,0.034977,0.090705
+en-pv,Avg,bước 3: thêm model cặp lớn,0.724596,0.738785,1331,0.014189,-0.000676,0.029535
+en-pv,Avg,bước 4: thêm LLM,0.738785,0.78841,1331,0.049625,0.032685,0.06974
+en-pv,Avg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.580435,0.773907,1331,0.193472,0.146423,0.251015
+en-pv,Avg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.580435,0.770878,1331,0.190443,0.142402,0.249259
+de-nn,ModAvg,bước 4: thêm LLM,0.559085,0.648229,3298,0.089144,0.067318,0.113096
+de-nn,ModAvg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.600488,0.638048,3298,0.037561,0.020587,0.055175
+de-nn,ModAvg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.600488,0.625645,3298,0.025157,0.001672,0.05016
+de-nn,HeadAvg,bước 4: thêm LLM,0.828652,0.857557,3298,0.028905,0.015635,0.044956
+de-nn,HeadAvg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.825212,0.846607,3298,0.021394,0.010747,0.03347
+de-nn,HeadAvg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.825212,0.846428,3298,0.021216,0.007218,0.036359
+de-pv,Avg,bước 4: thêm LLM,0.637003,0.749936,1490,0.112933,0.07928,0.14599
+de-pv,Avg,LLM: thêm câu vào câu hỏi chỉ có cụm từ,0.60907,0.753481,1490,0.144411,0.099481,0.194284
+de-pv,Avg,LLM: chỉ câu hỏi có câu so với chỉ có cụm từ,0.60907,0.746459,1490,0.137389,0.087139,0.194339
